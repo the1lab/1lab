@@ -31,7 +31,6 @@ common common
     parsec,
     syb,
   other-modules:
-    Agda,
     HTML.Backend,
     HTML.Base,
     HTML.Render,
@@ -50,7 +49,6 @@ common common
     Shake.SearchData,
     Shake.Highlights,
     Shake.Utils,
-    Agda,
     Macros,
     Timer,
     Definitions

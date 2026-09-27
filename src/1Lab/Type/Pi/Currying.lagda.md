@@ -78,7 +78,7 @@ Curry A ⦃ C ⦄ = (x : Curried.Dom C) → Curried.Cod C x
 {-# NOINLINE Curry #-}
 ```
 
-We also expose the equivlance between the original type and it's
+We also expose the equivalence between the original type and its
 curried form.
 
 ```agda

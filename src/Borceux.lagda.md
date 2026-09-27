@@ -959,7 +959,7 @@ _ = Localisation
 
 * Proposition 5.2.2: `Localisation`{.Agda}
 
-### 5.3 Reflective subcategories as categories of fractinos
+### 5.3 Reflective subcategories as categories of fractions
 
 ### 5.4 The orthogonal subcategory problem
 

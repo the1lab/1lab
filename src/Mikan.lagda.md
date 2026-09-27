@@ -459,7 +459,7 @@ following specific points:
 
 #### Will you change the cubical type theory?
 
-There are a lot of variants of cubical type theory, differring in what
+There are a lot of variants of cubical type theory, differing in what
 structure the interval is equipped with, what structure the cofibration
 classifier is closed under, and what Kan operations are primitives.
 Mikan implements a De Morgan interval, with cofibrations closed under
