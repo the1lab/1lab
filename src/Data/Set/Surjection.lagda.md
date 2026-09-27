@@ -48,7 +48,7 @@ any morphisms, it certainly coequalises its kernel pair.
 
 ```agda
 surjective→regular-epi
-  : ∀ {ℓ} (c d : n-Type ℓ 2) (f : ∣ c ∣ → ∣ d ∣)
+  : ∀ {ℓ} (c d : Set ℓ) (f : ∣ c ∣ → ∣ d ∣)
   → is-surjective f
   → is-regular-epi (Sets ℓ) {c} {d} f
 surjective→regular-epi c _ f x .r = el! (Σ ∣ c ∣ λ x → Σ ∣ c ∣ λ y → f x ≡ f y)
@@ -90,7 +90,7 @@ surjectivity out of the way, we get what we wanted.
 <!--
 ```agda
 surjective→strong-epi
-  : ∀ {ℓ} (c d : n-Type ℓ 2) (f : ∣ c ∣ → ∣ d ∣)
+  : ∀ {ℓ} (c d : Set ℓ) (f : ∣ c ∣ → ∣ d ∣)
   → is-surjective f
   → is-strong-epi (Sets ℓ) {c} {d} f
 surjective→strong-epi c d f f-surj =
@@ -98,7 +98,7 @@ surjective→strong-epi c d f f-surj =
   surjective→regular-epi c d f f-surj
 
 surjective→epi
-  : ∀ {ℓ} (c d : n-Type ℓ 2) (f : ∣ c ∣ → ∣ d ∣)
+  : ∀ {ℓ} (c d : Set ℓ) (f : ∣ c ∣ → ∣ d ∣)
   → is-surjective f
   → Cr.is-epic (Sets ℓ) {c} {d} f
 surjective→epi c d f surj {c = x} =
@@ -195,7 +195,7 @@ inhabited), so it remains to show that any two points are merely equal.
 
 ```agda
 epi→connected-cofibre
-  : ∀ {ℓ} (c d : n-Type ℓ 2) (f : ∣ c ∣ → ∣ d ∣)
+  : ∀ {ℓ} (c d : Set ℓ) (f : ∣ c ∣ → ∣ d ∣)
   → Cr.is-epic (Sets ℓ) {c} {d} f
   → is-connected (Cofibre f)
 epi→connected-cofibre c d f epic = contr (inc tip) $
@@ -239,7 +239,7 @@ all surjections!
 
 ```agda
 epi→surjective
-  : ∀ {ℓ} (c d : n-Type ℓ 2) (f : ∣ c ∣ → ∣ d ∣)
+  : ∀ {ℓ} (c d : Set ℓ) (f : ∣ c ∣ → ∣ d ∣)
   → Cr.is-epic (Sets ℓ) {c} {d} f
   → is-surjective f
 epi→surjective {ℓ} c d f epi x =

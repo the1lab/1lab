@@ -1,5 +1,6 @@
 ---
-description: Using univalence, we compute the h-level of the universe of n types.
+description: |
+  We define the univalent universe of n-types and computes its h-level.
 ---
 <!--
 ```agda
@@ -25,7 +26,7 @@ private variable
 ```
 -->
 
-# Universes of n-types {defines="universes-of-n-types"}
+# Universes of $n$-types {defines="universes-of-n-types"}
 
 A common phenomenon in higher category theory is that the collection of
 all $n$-categories in a given universe $\ell$ assembles into an
@@ -37,9 +38,15 @@ $(n+1)$-category in the successor universe $1+\ell$:
 
 Because of the [[univalence axiom]], the same phenomenon can be observed
 in homotopy type theory: The subuniverse of $\ell$ consisting of all
-$n$-types is a $(n+1)$-type in $1+\ell$. That means: the universe of
+$n$-types is a $(n+1)$-type in $\ell+1$. That means: the universe of
 propositions is a set, the universe of sets is a groupoid, the universe
 of groupoids is a bigroupoid, and so on.
+
+::: warning
+The terminological warning given when introducing h-levels bears
+repeating here: a type of h-level $n$ is an **$(n-2)$-type**, not an
+$n$-type.
+:::
 
 ## h-Levels of equivalences
 

@@ -243,7 +243,7 @@ $\cC(x,x) \to U$, to which we apply the identity morphism.
 ```
 
 Next, we note that we can construct a morphism from any object $x : \cC$
-to it's it's reflection in $U$, as seen through the generic object.
+to its reflection in $U$, as seen through the generic object.
 Furthermore, this morphism is cartesian, and thus invertible.
 
 ```agda

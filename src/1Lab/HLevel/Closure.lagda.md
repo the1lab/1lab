@@ -177,7 +177,7 @@ is-hlevel-ap n f = prop-ext
 ```
 -->
 
-## Functions into n-types
+## Functions into $n$-types
 
 We can now prove that the $n$-types are closed under all type formers
 whose identity types are "self-similar". While we have to handle the
@@ -253,7 +253,7 @@ fun-is-hlevel : ∀ n → is-hlevel B n → is-hlevel (A → B) n
 fun-is-hlevel n hl = Π-is-hlevel n λ _ → hl
 ```
 
-## Sums of n-types
+## Sums of $n$-types
 
 A similar argument, using the fact that `paths between pairs are pairs
 of paths`{.Agda ident=Σ-pathp≃} shows that dependent sums are also

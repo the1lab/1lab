@@ -109,7 +109,7 @@ A × B = Σ[ _ ∈ A ] B
 infixr 5 _×_
 ```
 
-# Auxilliary universes
+# Auxiliary universes
 
 Our type theory has a couple more families of universes that serve to
 support the formalisation. Above, we wrote down a function type where

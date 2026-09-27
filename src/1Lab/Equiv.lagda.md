@@ -1233,7 +1233,7 @@ is-equiv≃fibre-is-contr {f = f} =
     (λ fib-contr → record { is-eqv = fib-contr })
 
 -- This ideally would go in 1Lab.HLevel, but we don't have equivalences
--- defined that early in the bootrapping process.
+-- defined that early in the bootstrapping process.
 is-prop→is-contr-iff-inhabited
   : ∀ {ℓ} {A : Type ℓ}
   → is-prop A

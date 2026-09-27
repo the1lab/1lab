@@ -27,7 +27,7 @@ module _ {o ℓ} (P : Poset o ℓ) where
 # Least upper bounds {defines="least-upper-bound"}
 
 A **lub** $u$ (short for **least upper bound**) for a family of
-elements $(a_i)_{i : I}$ is, as the name implies, a least elemnet among
+elements $(a_i)_{i : I}$ is, as the name implies, a least element among
 the upper boudns of the $a_i$. Being an upper bound means that we have
 $a_i \le u$ for all $i : I$; Being the _least_ upper bound means that
 if we're given some other $l$ satisfying $a_i \le l$ (for each $i$),

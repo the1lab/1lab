@@ -87,7 +87,7 @@ repack-record tm tp = do
     for fields λ (arg field-info field-name) →
       argN <$> reduce (def field-name (argN inst-tm ∷ []))
 
-  -- Builld a pointwise repacking.
+  -- Build a pointwise repacking.
   pure (tel→lam tele (con ctor args))
 
 -- Helper for the 'define' macros; Unifies the given goal with the type
