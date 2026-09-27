@@ -8,9 +8,8 @@ open import Data.Fin.Base public
 
 # Finite sets - index
 
-The natural numbers are constructed in the module
-[`Data.Fin.Base`]. Their arithmetical properties are proved in
-[`Data.Fin.Properties`].
+The finite sets are constructed in the module
+[`Data.Fin.Base`]. Their properties are proved in [`Data.Fin.Properties`].
 
 [`Data.Fin.Base`]: Data.Fin.Base.html
 [`Data.Fin.Properties`]: Data.Fin.Properties.html
