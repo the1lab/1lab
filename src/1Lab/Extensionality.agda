@@ -340,13 +340,20 @@ injection→extensional!
 {-# INLINE injection→extensional! #-}
 injection→extensional! = injection→extensional (hlevel 2)
 
+-- This is defined directly instead of via `embedding→extensional` because
+-- the latter computes poorly.
 Σ-prop-extensional
   : ∀ {ℓ ℓ' ℓr} {A : Type ℓ} {B : A → Type ℓ'}
   → (∀ x → is-prop (B x))
   → Extensional A ℓr
   → Extensional (Σ A B) ℓr
 {-# INLINE Σ-prop-extensional #-}
-Σ-prop-extensional bprop = embedding→extensional (fst , Subset-proj-embedding bprop)
+Σ-prop-extensional bprop ea = record where
+  Pathᵉ x y = ea .Pathᵉ (x .fst) (y .fst)
+  reflᵉ x = ea .reflᵉ (x .fst)
+  idsᵉ = record where
+    to-path x = Σ-prop-path bprop (ea .idsᵉ .to-path x)
+    to-path-over = ea .idsᵉ .to-path-over
 
 instance
   Extensional-Σ-trunc

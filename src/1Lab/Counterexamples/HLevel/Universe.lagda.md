@@ -133,24 +133,16 @@ We start by upgrading `always-loop`{.Agda} to a loop around the identity on
 ```agda
 private
   id≃-loop : id≃ {A = S¹} ≡ id≃
-  id≃-loop = Σ-prop-path is-equiv-is-prop (funext always-loop)
+  id≃-loop = ext always-loop
 ```
 
-We now prove `id≃-loop`{.Agda} to be distinct from `refl`. If the two
-were equal, moving to the first component of the $\Sigma$-type
-`_≃_`{.Agda} and then to homotopies, `always-loop`{.Agda} would
-coincide with `id`{.Agda}. In particular, by evaluating both functions
-at `base`{.Agda}, we would contradict `never-refl`{.Agda}. So
-`id≃-loop`{.Agda} must be distinct from `refl`{.Agda}.
+We now prove that `id≃-loop`{.Agda} is distinct from `refl`{.Agda}. If the two
+were equal, applying the square of equivalences to `base`{.Agda} would
+yield a path between `refl`{.Agda} and `loop`{.Agda}, a contradiction.
 
 ```agda
-  refl≠id≃-loop : id≃-loop ≠ refl
-  refl≠id≃-loop id≃-loop≡refl =
-    let
-      base-path p = happly p base
-      refl-at-base = ap (base-path ∘ fst ∘ fst (Equiv.inverse Σ-pathp≃))
-        id≃-loop≡refl
-    in never-refl base refl-at-base
+  refl≠id≃-loop : refl ≠ id≃-loop
+  refl≠id≃-loop s = refl≠loop (ap-square (_· base) s)
 ```
 
 We can now use the circle to refute the idea that the univalent universe
@@ -169,7 +161,7 @@ This contradicts our observation above.
       S¹≃S¹-is-set = Equiv→is-hlevel 2 n-univalence $
         Groupoid₀-is-groupoid (el! S¹) (el! S¹)
       id≃≡id≃-is-prop = S¹≃S¹-is-set id≃ id≃
-    in refl≠id≃-loop $ id≃≡id≃-is-prop id≃-loop refl
+    in refl≠id≃-loop $ id≃≡id≃-is-prop refl id≃-loop
 ```
 
 We use the same argument as before to generalize to an arbitrary
