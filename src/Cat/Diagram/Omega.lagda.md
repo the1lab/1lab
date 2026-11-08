@@ -221,7 +221,7 @@ a monomorphism (hence, an embedding).
 
 ```agda
   unbox : ∀ {A : Set ℓ} (m : Subobject A) {x} → □ (fibre (m .map) x) → fibre (m .map) x
-  unbox m = □-out (monic→is-embedding (hlevel 2) (λ {C} g h p → m .monic {C} g h p) _)
+  unbox m = □-out (monic→is-embedding (hlevel 2) (λ {C} C-set g h p → m .monic {el C C-set} g h p) _)
 
   mk : make-subobject-classifier _ _
   mk .make-subobject-classifier.Ω = el! (Lift _ Ω)

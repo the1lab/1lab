@@ -233,8 +233,8 @@ abstract
     → Cat.is-monic (PSh ℓ C) m
     → ∀ {i} → is-embedding (m .η i)
   is-monic→is-embedding-at {Y = Y} {m} mono {i} =
-    monic→is-embedding (hlevel 2) λ {C} g h →
-      right-adjoint→is-monic _ (clo⊣ev i) mono {C} g h
+    monic→is-embedding (hlevel 2) λ {C} C-set g h →
+      right-adjoint→is-monic _ (clo⊣ev i) mono {el C C-set} g h
 ```
 <!--
 ```agda

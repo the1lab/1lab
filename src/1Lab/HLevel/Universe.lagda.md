@@ -4,9 +4,12 @@ description: |
 ---
 <!--
 ```agda
+open import 1Lab.Path.IdentitySystem
+open import 1Lab.Function.Embedding
 open import 1Lab.HLevel.Closure
 open import 1Lab.Type.Sigma
 open import 1Lab.Univalence
+open import 1Lab.Type.Pi
 open import 1Lab.HLevel
 open import 1Lab.Equiv
 open import 1Lab.Path
@@ -148,8 +151,7 @@ Like mentioned in the introduction, the main theorem of this section is
 that `n-Type` is a type of h-level $n+1$. We take a detour first and
 establish a characterisation of paths for `n-Type`{.Agda}: Since
 `is-tr`{.Agda} is a proposition, paths in `n-Type`{.Agda} are determined
-by paths of the underlying types. By univalence, these correspond to
-_equivalences_ of the underlying type:
+by paths of the underlying types.
 
 ```agda
 n-path : {n : Nat} {X Y : n-Type ℓ n} → ∣ X ∣ ≡ ∣ Y ∣ → X ≡ Y
@@ -157,30 +159,27 @@ n-path f i .∣_∣ = f i
 n-path {n = n} {X} {Y} f i .is-tr =
   is-prop→pathp (λ i → is-hlevel-is-prop {A = f i} n) (X .is-tr) (Y .is-tr) i
 
+∣-∣-ids : ∀ {ℓ n} → is-identity-system {A = n-Type ℓ n} (λ A B → ∣ A ∣ ≡ ∣ B ∣) λ _ → refl
+∣-∣-ids .to-path = n-path
+∣-∣-ids .to-path-over p i j = p (i ∧ j)
+
+∣-∣-is-embedding : ∀ {ℓ n} → is-embedding {A = n-Type ℓ n} ∣_∣
+∣-∣-is-embedding = identity-system→embedding ∣_∣ ∣-∣-ids
+```
+
+By univalence, these paths correspond to _equivalences_ of the underlying types:
+
+```agda
 n-ua : {n : Nat} {X Y : n-Type ℓ n} → ∣ X ∣ ≃ ∣ Y ∣ → X ≡ Y
 n-ua f = n-path (ua f)
 
+n-ua-is-equiv : {n : Nat} {X Y : n-Type ℓ n} → is-equiv (n-ua {ℓ} {n} {X} {Y})
+n-ua-is-equiv = ∘-is-equiv
+  (identity-system-gives-path ∣-∣-ids .snd)
+  (inverse-is-equiv univalence)
+
 n-univalence : {n : Nat} {X Y : n-Type ℓ n} → (∣ X ∣ ≃ ∣ Y ∣) ≃ (X ≡ Y)
-n-univalence {n = n} {X} {Y} = n-ua , is-iso→is-equiv isic where
-  inv : ∀ {Y} → X ≡ Y → ∣ X ∣ ≃ ∣ Y ∣
-  inv p = path→equiv (ap ∣_∣ p)
-
-  linv : ∀ {Y} → is-left-inverse (inv {Y}) n-ua
-  linv x = Σ-prop-path is-equiv-is-prop (funext λ x → transport-refl _)
-
-  rinv : ∀ {Y} → is-right-inverse (inv {Y}) n-ua
-  rinv = J (λ y p → n-ua (inv p) ≡ p) path where
-    path : n-ua (inv {X} refl) ≡ refl
-    path i j .∣_∣ = ua.ε {A = ∣ X ∣} refl i j
-    path i j .is-tr = is-prop→squarep
-      (λ i j → is-hlevel-is-prop
-        {A = ua.ε {A = ∣ X ∣} refl i j} n)
-      (λ j → X .is-tr) (λ j → n-ua {X = X} {Y = X} (path→equiv refl) j .is-tr)
-      (λ j → X .is-tr) (λ j → X .is-tr)
-      i j
-
-  isic : is-iso n-ua
-  isic = iso inv rinv (linv {Y})
+n-univalence = n-ua , n-ua-is-equiv
 ```
 
 Since h-levels are closed under equivalence, and we already have an
@@ -218,6 +217,13 @@ n-Lift n ℓ A .is-tr = Lift-is-hlevel n (A .is-tr)
 
 <!--
 ```agda
+n-Lift-is-embedding : ∀ {ℓ} n ℓ' → is-embedding {A = n-Type ℓ n} (n-Lift n ℓ')
+n-Lift-is-embedding n ℓ' = cancellable→embedding λ {A} {B} →
+  n-Lift n ℓ' A ≡ n-Lift n ℓ' B ≃⟨ n-univalence e⁻¹ ⟩
+  Lift ℓ' ∣ A ∣ ≃ Lift ℓ' ∣ B ∣ ≃⟨ ≃-ap Lift-≃ Lift-≃ ⟩
+  ∣ A ∣ ≃ ∣ B ∣                 ≃⟨ n-univalence ⟩
+  A ≡ B                         ≃∎
+
 n-Type-square
   : ∀ {ℓ} {n}
   → {w x y z : n-Type ℓ n}
