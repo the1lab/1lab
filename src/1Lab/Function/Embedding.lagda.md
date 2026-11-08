@@ -8,7 +8,6 @@ description: |
 <!--
 ```agda
 open import 1Lab.Equiv.Fibrewise
-open import 1Lab.HLevel.Universe
 open import 1Lab.HLevel.Closure
 open import 1Lab.Path.Reasoning
 open import 1Lab.Path.Groupoid
@@ -167,11 +166,11 @@ Iso→Embedding f = Equiv→Embedding (Iso→Equiv f)
 monic→is-embedding
   : ∀ {ℓ ℓ' ℓ''} {A : Type ℓ} {B : Type ℓ'} {f : A → B}
   → is-set B
-  → (∀ {C : Set ℓ''} (g h : ∣ C ∣ → A) → f ∘ g ≡ f ∘ h → g ≡ h)
+  → (∀ {C : Type ℓ''} (_ : is-set C) (g h : C → A) → f ∘ g ≡ f ∘ h → g ≡ h)
   → is-embedding f
 monic→is-embedding {f = f} bset monic =
   injective→is-embedding bset _ λ {x} {y} p →
-    happly (monic {C = el (Lift _ ⊤) (λ _ _ _ _ i j → lift tt)} (λ _ → x) (λ _ → y) (funext (λ _ → p))) _
+    happly (monic {C = Lift _ ⊤} (λ _ _ _ _ → refl) (λ _ → x) (λ _ → y) (funext (λ _ → p))) _
 
 right-inverse→injective
   : ∀ {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'}
@@ -301,15 +300,5 @@ Lift-is-embedding ℓ' = cancellable→embedding λ {x} {y} →
   Lift ℓ' x ≃ Lift ℓ' y ≃⟨ ≃-ap Lift-≃ Lift-≃ ⟩
   x ≃ y                 ≃⟨ _ , univalence⁻¹ ⟩
   x ≡ y                 ≃∎
-
-n-Lift-is-embedding : ∀ {ℓ} n ℓ' → is-embedding {A = n-Type ℓ n} (n-Lift n ℓ')
-n-Lift-is-embedding n ℓ' = cancellable→embedding λ {A} {B} →
-  n-Lift n ℓ' A ≡ n-Lift n ℓ' B ≃⟨ n-univalence e⁻¹ ⟩
-  Lift ℓ' ∣ A ∣ ≃ Lift ℓ' ∣ B ∣ ≃⟨ ≃-ap Lift-≃ Lift-≃ ⟩
-  ∣ A ∣ ≃ ∣ B ∣                 ≃⟨ n-univalence ⟩
-  A ≡ B                         ≃∎
-
-∣-∣-is-embedding : ∀ {ℓ n} → is-embedding {A = n-Type ℓ n} ∣_∣
-∣-∣-is-embedding = cancellable→embedding ((_ , univalence) ∙e n-univalence)
 ```
 -->
