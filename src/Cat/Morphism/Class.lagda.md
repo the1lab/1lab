@@ -49,7 +49,12 @@ record Arrows {o ℓ} (C : Precategory o ℓ) (κ : Level) : Type (o ⊔ ℓ ⊔
     arrows : ∀ {x y} → Precategory.Hom C x y → Type κ
     is-tr  : ∀ {x y} {f : Precategory.Hom C x y} → is-prop (arrows f)
 
-open Arrows public
+  op : Arrows (C ^op) κ
+  op = record where
+    arrows = Arrows.arrows
+    is-tr = Arrows.is-tr
+
+open Arrows public renaming (op to arrows-op)
 ```
 
 <!--
