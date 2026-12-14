@@ -317,7 +317,7 @@ $f = r \circ l$ and $R$ is stable, so is $f$!
 ```agda
   L-is-⊥R
     : ∀ {a b} (f : C.Hom a b)
-    → (f ∈ L) ≃ (Orthogonal C f R)
+    → (f ∈ L) ≃ Orthogonal C f R
   L-is-⊥R f = prop-ext! (λ f∈L m m∈R → L⊥R f f∈L m m∈R) (⊥R→L f)
 
   left-cancel→⊥R
@@ -331,8 +331,8 @@ $f = r \circ l$ and $R$ is stable, so is $f$!
       lifting = L⊥R (g ∘ f) gf∈L m m∈R (u ∘ f) v $ extendl sq
 
       lifting' : is-contr $ Lifting C f m (u ∘ f) (v ∘ g)
-      lifting' = L⊥R f f∈L m m∈R (u ∘ f) (v ∘ g) $  sym (assoc _ _ _)
-        ∙ extendl sq
+      lifting' = L⊥R f f∈L m m∈R (u ∘ f) (v ∘ g) $
+        sym (assoc _ _ _) ∙ extendl sq
 
       open Σ (centre lifting) renaming (fst to w)
 
@@ -382,10 +382,10 @@ Any OFS $(L, R)$ on $\cC$ gives an OFS $(R, L)$ on $\cC\op$.
       { Factorisation (factor f) renaming
           (right to left; left to right; right∈R to left∈L; left∈L to right∈R)
       }
-    is-iso→in-L f inv =  is-iso→in-R f $ co-invertible→invertible _ inv
-    L-is-stable _ _ f∈L g∈L =  R-is-stable _ _ g∈L f∈L
-    is-iso→in-R f inv =  is-ofs.is-iso→in-L f $ co-invertible→invertible _ inv
-    R-is-stable _ _ f∈L g∈L =  is-ofs.L-is-stable _ _ g∈L f∈L
+    is-iso→in-L f inv       = is-iso→in-R f $ co-invertible→invertible _ inv
+    L-is-stable _ _ f∈L g∈L = R-is-stable _ _ g∈L f∈L
+    is-iso→in-R f inv       = is-ofs.is-iso→in-L f $ co-invertible→invertible _ inv
+    R-is-stable _ _ f∈L g∈L = is-ofs.L-is-stable _ _ g∈L f∈L
     L⊥R f fr g gl u v sq = Equiv→is-hlevel 0 (Σ-ap-snd λ _ → ×-swap) $
       L⊥R g gl f fr v u $ sym sq
 ```
@@ -393,10 +393,10 @@ Any OFS $(L, R)$ on $\cC$ gives an OFS $(R, L)$ on $\cC\op$.
 <!--
 ```agda
 
-open is-ofs using (
-  factorisation-essentially-unique; L-is-⊥R; in-intersection→is-iso;
-  in-intersection≃is-iso
-  ) public
+open is-ofs 
+  using ( factorisation-essentially-unique ; L-is-⊥R 
+        ; in-intersection→is-iso; in-intersection≃is-iso) 
+  public
 
 module _
   {o ℓ ℓl ℓr}
