@@ -50,7 +50,7 @@ record is-ofs
 
 ```agda
   field
-    factor : ∀ {a b} (f : C.Hom a b) → Factorisation C L R f
+    factor : ∀ {a b} (f : Hom a b) → Factorisation C L R f
 ```
 
 In addition to mandating that every map $f : a \to b$ factors as a map
@@ -64,15 +64,15 @@ the converse is true, too.].
 then $(g \circ f) \in L$, and likewise for $R$.
 
 ```agda
-    is-iso→in-L : ∀ {a b} (f : C.Hom a b) → C.is-invertible f → f ∈ L
+    is-iso→in-L : ∀ {a b} (f : Hom a b) → is-invertible f → f ∈ L
     L-is-stable
-      : ∀ {a b c} (f : C.Hom b c) (g : C.Hom a b) → f ∈ L → g ∈ L
-      → (f C.∘ g) ∈ L
+      : ∀ {a b c} (f : Hom b c) (g : Hom a b) → f ∈ L → g ∈ L
+      → f ∘ g ∈ L
 
-    is-iso→in-R : ∀ {a b} (f : C.Hom a b) → C.is-invertible f → f ∈ R
+    is-iso→in-R : ∀ {a b} (f : Hom a b) → is-invertible f → f ∈ R
     R-is-stable
-      : ∀ {a b c} (f : C.Hom b c) (g : C.Hom a b) → f ∈ R → g ∈ R
-      → (f C.∘ g) ∈ R
+      : ∀ {a b c} (f : Hom b c) (g : Hom a b) → f ∈ R → g ∈ R
+      → f ∘ g ∈ R
 ```
 
 Most importantly, the class $L$ is [[orthogonal|orthogonality]] to $R$, i.e:
@@ -96,11 +96,11 @@ system on a [[regular category]].
 
 <!--
 ```agda
-  id∈L : ∀ {x} → C.id {x} ∈ L
-  id∈L = is-iso→in-L C.id C.id-invertible
+  id∈L : ∀ {x} → id {x} ∈ L
+  id∈L = is-iso→in-L id id-invertible
 
-  id∈R : ∀ {x} → C.id {x} ∈ R
-  id∈R = is-iso→in-R C.id C.id-invertible
+  id∈R : ∀ {x} → id {x} ∈ R
+  id∈R = is-iso→in-R id id-invertible
 
   L-subcat : Wide-subcat C ℓl
   L-subcat .Wide-subcat.P f = f ∈ L
@@ -125,11 +125,11 @@ morphism. We reproduce the proof from [@Borceux:vol1, §5.5].
 
 ```agda
   factorisation-essentially-unique
-    : ∀ {a b} (f : C.Hom a b) (fa1 fa2 : Factorisation C L R f)
-    → Σ[ f ∈ fa1 .mid C.≅ fa2 .mid ]
-        ( (f .C.to C.∘ fa1 .left ≡ fa2 .left)
-        × (fa1 .right C.∘ f .C.from ≡ fa2 .right))
-  factorisation-essentially-unique f fa1 fa2 = C.make-iso (upq .fst) (vp'q' .fst)
+    : ∀ {a b} (f : Hom a b) (fa1 fa2 : Factorisation C L R f)
+    → Σ[ f ∈ fa1 .mid ≅ fa2 .mid ]
+        (f .to ∘ fa1 .left ≡ fa2 .left)
+        × (fa1 .right ∘ f .from ≡ fa2 .right)
+  factorisation-essentially-unique f fa1 fa2 = make-iso (upq .fst) (vp'q' .fst)
     vu=id uv=id , upq .snd .fst , vp'q' .snd .snd
     where
 ```
@@ -169,13 +169,13 @@ and since both $vu$ and the identity are in that diagonal, $uv =
 ~~~
 
 ```agda
-    vu=id : upq .fst C.∘ vp'q' .fst ≡ C.id
+    vu=id : upq .fst ∘ vp'q' .fst ≡ id
     vu=id = ap fst $ is-contr→is-prop
       (L⊥R _ (fa2 .left∈L) _ (fa2 .right∈R) _ _ refl)
-      ( upq .fst C.∘ vp'q' .fst
-      , C.pullr (vp'q' .snd .fst) ∙ upq .snd .fst
-      , C.pulll (upq .snd .snd) ∙ vp'q' .snd .snd
-      ) (C.id , C.idl _ , C.idr _)
+      ( upq .fst ∘ vp'q' .fst
+      , pullr (vp'q' .snd .fst) ∙ upq .snd .fst
+      , pulll (upq .snd .snd) ∙ vp'q' .snd .snd
+      ) (id , idl _ , idr _)
 ```
 
 A dual argument works by making a lifting square with $l'$ and $r'$ as
@@ -185,19 +185,19 @@ morphism are a proposition.
 
 <!--
 ```agda
-    uv=id : vp'q' .fst C.∘ upq .fst ≡ C.id
+    uv=id : vp'q' .fst ∘ upq .fst ≡ id
     uv=id = ap fst $ is-contr→is-prop
       (L⊥R _ (fa1 .left∈L) _ (fa1 .right∈R) _ _ refl)
-      ( vp'q' .fst C.∘ upq .fst
-      , C.pullr (upq .snd .fst) ∙ vp'q' .snd .fst
-      , C.pulll (vp'q' .snd .snd) ∙ upq .snd .snd
-      ) (C.id , C.idl _ , C.idr _)
+      ( vp'q' .fst ∘ upq .fst
+      , pullr (upq .snd .fst) ∙ vp'q' .snd .fst
+      , pulll (vp'q' .snd .snd) ∙ upq .snd .snd
+      ) (id , idl _ , idr _)
 ```
 -->
 
 ```agda
   factorisation-unique
-    : ∀ {a b} (f : C.Hom a b) → is-category C → is-prop (Factorisation C L R f)
+    : ∀ {a b} (f : Hom a b) → is-category C → is-prop (Factorisation C L R f)
   factorisation-unique f c-cat x y = go where
     isop1p2 = factorisation-essentially-unique f x y
 
@@ -215,7 +215,7 @@ morphism are a proposition.
     go i .left∈L  = is-prop→pathp (λ i → is-tr (L · (p i))) (x .left∈L) (y .left∈L) i
     go i .right∈R = is-prop→pathp (λ i → is-tr (R · (q i))) (x .right∈R) (y .right∈R) i
     go i .factors =
-      is-prop→pathp (λ i → C.Hom-set _ _ f (q i C.∘ p i)) (x .factors) (y .factors) i
+      is-prop→pathp (λ i → Hom-set _ _ f (q i ∘ p i)) (x .factors) (y .factors) i
 ```
 -->
 
@@ -226,12 +226,12 @@ orthogonal to itself, hence an isomorphism.
 
 ```agda
   in-intersection→is-iso
-    : ∀ {a b} (f : C.Hom a b) → f ∈ L → f ∈ R → C.is-invertible f
+    : ∀ {a b} (f : Hom a b) → f ∈ L → f ∈ R → is-invertible f
   in-intersection→is-iso f f∈L f∈R = self-orthogonal→invertible C f $ L⊥R f f∈L
     f f∈R
 
   in-intersection≃is-iso
-    : ∀ {a b} (f : C.Hom a b) → C.is-invertible f ≃ (f ∈ L × f ∈ R)
+    : ∀ {a b} (f : Hom a b) → is-invertible f ≃ (f ∈ L × f ∈ R)
   in-intersection≃is-iso f = prop-ext!
     (λ fi → is-iso→in-L f fi , is-iso→in-R f fi)
     λ { (a , b) → in-intersection→is-iso f a b }
@@ -244,7 +244,7 @@ technical one.
 
 ```agda
   ⊥R→L
-    : ∀ {a b} (f : C.Hom a b)
+    : ∀ {a b} (f : Hom a b)
     → Orthogonal C f R
     → f ∈ L
   ⊥R→L f ortho = subst (_∈ L) (sym (fa .factors)) $ L-is-stable _ _ m∈L
@@ -275,7 +275,7 @@ satisfies $gf=e$ and $mg = \id$.
 
 ```agda
       fa = factor f
-      gpq = ortho (fa .right) (fa .right∈R) (fa .left) C.id (C.idl _ ∙ (fa .factors))
+      gpq = ortho (fa .right) (fa .right∈R) (fa .left) id (idl _ ∙ (fa .factors))
 ```
 
 We'll show $gr = \id$ by fitting it into a lifting diagram. But
@@ -297,11 +297,11 @@ needed.
 ~~~
 
 ```agda
-      gm=id : gpq .centre .fst C.∘ (fa .right) ≡ C.id
+      gm=id : gpq .centre .fst ∘ (fa .right) ≡ id
       gm=id = ap fst $ is-contr→is-prop
         (L⊥R _ (fa .left∈L) _ (fa .right∈R) _ _ refl)
-        ( _ , C.pullr (sym (fa .factors)) ∙ gpq .centre .snd .fst
-        , C.cancell (gpq .centre .snd .snd)) (C.id , C.idl _ , C.idr _)
+        ( _ , pullr (sym (fa .factors)) ∙ gpq .centre .snd .fst
+        , cancell (gpq .centre .snd .snd)) (id , idl _ , idr _)
 ```
 
 Think back to the conclusion we wanted to reach: $r$ is in $L$, so since
@@ -310,19 +310,19 @@ $f = r \circ l$ and $R$ is stable, so is $f$!
 ```agda
       m∈L : fa .right ∈ L
       m∈L = is-iso→in-L (fa .right) $
-        C.make-invertible (gpq .centre .fst) (gpq .centre .snd .snd) gm=id
+        make-invertible (gpq .centre .fst) (gpq .centre .snd .snd) gm=id
 ```
 
 <!--
 ```agda
   L-is-⊥R
-    : ∀ {a b} (f : C.Hom a b)
-    → (f ∈ L) ≃ Orthogonal C f R
+    : ∀ {a b} (f : Hom a b)
+    → f ∈ L ≃ Orthogonal C f R
   L-is-⊥R f = prop-ext! (λ f∈L m m∈R → L⊥R f f∈L m m∈R) (⊥R→L f)
 
   left-cancel→⊥R
     : ∀ {a b c} {f : Hom a b} {g : Hom b c}
-    → (g ∘ f) ∈ L
+    → g ∘ f ∈ L
     → f ∈ L
     → Orthogonal C g R
   left-cancel→⊥R {f = f} {g} gf∈L f∈L m m∈R u v sq = contr sol  λ l →
@@ -349,7 +349,7 @@ $f = r \circ l$ and $R$ is stable, so is $f$!
           .snd .snd → sym sq
       sol .snd .snd = lifting .centre .snd .snd
 
-      is-ctr : (l : Lifting C g m u v) → w ≡ (l .fst)
+      is-ctr : (l : Lifting C g m u v) → w ≡ l .fst
       is-ctr l =  ap fst $ lifting .paths λ where
         .fst → l .fst
         .snd .fst → pulll $ l .snd .fst
@@ -365,7 +365,7 @@ $f$, then it must also contain $g$.
 ```agda
   L-cancelr
     : ∀ {a b c} {f : Hom a b} {g : Hom b c}
-    → (g ∘ f) ∈ L
+    → g ∘ f ∈ L
     → f ∈ L
     → g ∈ L
   L-cancelr {f = f} {g} gf∈L f∈L = ⊥R→L g $ left-cancel→⊥R gf∈L f∈L
@@ -378,24 +378,23 @@ Any OFS $(L, R)$ on $\cC$ gives an OFS $(R, L)$ on $\cC\op$.
 ```agda
   op : is-ofs (C ^op) R.op L.op
   op = record where
-    factor f = record
-      { Factorisation (factor f) renaming
-          (right to left; left to right; right∈R to left∈L; left∈L to right∈R)
-      }
+    factor f = record where
+      open Factorisation (factor f) using (factors) renaming
+        (right to left; left to right; right∈R to left∈L; left∈L to right∈R)
     is-iso→in-L f inv       = is-iso→in-R f $ co-invertible→invertible _ inv
     L-is-stable _ _ f∈L g∈L = R-is-stable _ _ g∈L f∈L
     is-iso→in-R f inv       = is-ofs.is-iso→in-L f $ co-invertible→invertible _ inv
     R-is-stable _ _ f∈L g∈L = is-ofs.L-is-stable _ _ g∈L f∈L
-    L⊥R f fr g gl u v sq = Equiv→is-hlevel 0 (Σ-ap-snd λ _ → ×-swap) $
+    L⊥R f fr g gl u v sq    = Equiv→is-hlevel 0 (Σ-ap-snd λ _ → ×-swap) $
       L⊥R g gl f fr v u $ sym sq
 ```
 
 <!--
 ```agda
 
-open is-ofs 
-  using ( factorisation-essentially-unique ; L-is-⊥R 
-        ; in-intersection→is-iso; in-intersection≃is-iso) 
+open is-ofs
+  using ( factorisation-essentially-unique ; L-is-⊥R
+        ; in-intersection→is-iso; in-intersection≃is-iso)
   public
 
 module _
@@ -418,10 +417,10 @@ morphisms in $R$ are precisely those orthogonal to $L$ and that $R$ has
 the left cancellation property.
 
 ```agda
-  R-is-⊥L : (f : C.Hom a b) → (f ∈ R) ≃ (Orthogonal C L f)
+  R-is-⊥L : (f : Hom a b) → f ∈ R ≃ Orthogonal C L f
   R-cancell
     : {f : Hom a b} {g : Hom b c}
-    → (g ∘ f) ∈ R
+    → g ∘ f ∈ R
     → g ∈ R
     → f ∈ R
 ```
@@ -466,7 +465,7 @@ module _
 
 <!--
 ```agda
-    module C = Cat.Reasoning C
+    open Cat.Reasoning C
     module D where
       open Cat.Reasoning D public
       open is-ofs D-ofs public
@@ -485,15 +484,15 @@ and inverses, as $\iota$ preserves isomorphisms and is functorial.
 
 ```agda
     is-iso→in-ι^*L
-      : ∀ {a b} (f : C.Hom a b)
-      → C.is-invertible f
+      : ∀ {a b} (f : Hom a b)
+      → is-invertible f
       → ι.₁ f ∈ L
     is-iso→in-ι^*L f f-inv = D.is-iso→in-L (ι.F₁ f) (ι.F-map-invertible f-inv)
 
     ι^*L-is-stable
-      : ∀ {a b c} (f : C.Hom b c) (g : C.Hom a b)
+      : ∀ {a b c} (f : Hom b c) (g : Hom a b)
       → ι.₁ f ∈ L → ι.₁ g ∈ L
-      → ι.₁ (f C.∘ g) ∈ L
+      → ι.₁ (f ∘ g) ∈ L
     ι^*L-is-stable f g ι[f]∈L ι[g]∈L =
       subst (_∈ L) (sym (ι.F-∘ f g)) $
       D.L-is-stable (ι.F₁ f) (ι.F₁ g) ι[f]∈L ι[g]∈L
@@ -504,15 +503,15 @@ closed under composition and inverses.
 
 ```agda
     is-iso→in-ι^*R
-      : ∀ {a b} (f : C.Hom a b)
-      → C.is-invertible f
+      : ∀ {a b} (f : Hom a b)
+      → is-invertible f
       → ι.₁ f ∈ R
     is-iso→in-ι^*R f f-inv = D.is-iso→in-R (ι.F₁ f) (ι.F-map-invertible f-inv)
 
     ι^*R-is-stable
-      : ∀ {a b c} (f : C.Hom b c) (g : C.Hom a b)
+      : ∀ {a b c} (f : Hom b c) (g : Hom a b)
       → ι.₁ f ∈ R → ι.₁ g ∈ R
-      → ι.₁ (f C.∘ g) ∈ R
+      → ι.₁ (f ∘ g) ∈ R
     ι^*R-is-stable f g ι[f]∈R ι[g]∈R =
       subst (_∈ R) (sym (ι.F-∘ f g)) $
       D.R-is-stable (ι.F₁ f) (ι.F₁ g) ι[f]∈R ι[g]∈R
@@ -522,10 +521,10 @@ Next, recall that if $r \dashv \iota$ is reflective, then the counit
 of the adjunction must be invertible.
 
 ```agda
-    ε-inv : ∀ (x : C.Ob) → C.is-invertible (ε x)
+    ε-inv : ∀ (x : Ob) → is-invertible (ε x)
     ε-inv x = is-reflective→counit-is-invertible r⊣ι ι-ff
 
-    module ε (x : C.Ob) = C.is-invertible (ε-inv x)
+    module ε (x : Ob) = is-invertible (ε-inv x)
 ```
 
 With those preliminaries out of the way, we can get into the meat of the proof.
@@ -563,18 +562,18 @@ we can transpose $u$ to a map in $\cC$ via $r(u) \circ \eps^{-1} : \cC(a, r(x))$
 
       f-factor : Factorisation C (F-restrict-arrows ι L) (F-restrict-arrows ι R) f
       f-factor .mid = r.₀ ι[f].mid
-      f-factor .left = r.₁ ι[f].left C.∘ ε.inv a
-      f-factor .right = ε b C.∘ r.₁ ι[f].right
+      f-factor .left = r.₁ ι[f].left ∘ ε.inv a
+      f-factor .right = ε b ∘ r.₁ ι[f].right
 ```
 
 A bit of quick algebra shows that these two transposes actually factor $f$.
 
 ```agda
       f-factor .factors =
-        f                                                        ≡⟨ C.intror (ε.invl a) ⟩
-        f C.∘ ε _ C.∘ ε.inv a                                    ≡⟨ C.extendl (sym $ counit.is-natural a b f) ⟩
-        ε b C.∘ r.F₁ (ι.₁ f) C.∘ ε.inv a                         ≡⟨ C.push-inner (r.expand ι[f].factors) ⟩
-        (ε b C.∘ r.₁ ι[f].right) C.∘ (r.₁ ι[f].left C.∘ ε.inv a) ∎
+        f                                                  ≡⟨ intror (ε.invl a) ⟩
+        f ∘ ε _ ∘ ε.inv a                                  ≡⟨ extendl (sym $ counit.is-natural a b f) ⟩
+        ε b ∘ r.F₁ (ι.₁ f) ∘ ε.inv a                       ≡⟨ push-inner (r.expand ι[f].factors) ⟩
+        (ε b ∘ r.₁ ι[f].right) ∘ (r.₁ ι[f].left ∘ ε.inv a) ∎
 ```
 
 Finally, we need to show that $\iota(r(u) \circ \eps^{-1}) \in L$ and
