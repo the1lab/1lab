@@ -54,7 +54,7 @@ record Arrows {o ℓ} (C : Precategory o ℓ) (κ : Level) : Type (o ⊔ ℓ ⊔
     arrows = Arrows.arrows
     is-tr = Arrows.is-tr
 
-open Arrows public renaming (op to arrows-op)
+open Arrows public hiding (op)
 ```
 
 <!--
