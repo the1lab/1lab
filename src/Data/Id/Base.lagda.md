@@ -44,7 +44,7 @@ _identity type_.
 
 ```agda
 data _≡ᵢ_ {ℓ} {A : Type ℓ} (x : A) : A → Type ℓ where
-  reflᵢ : x ≡ᵢ x
+  instance reflᵢ : x ≡ᵢ x
 
 {-# BUILTIN EQUALITY _≡ᵢ_ #-}
 ```
