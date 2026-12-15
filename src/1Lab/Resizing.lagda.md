@@ -159,84 +159,30 @@ _ = record where
 ```
 -->
 
-<details warning id=violence>
-<summary>One may rightly wonder what sort of chaos is unleashed on the
-type theory by forcing the definitions of `Ω`{.Agda} and `□`{.Agda} to
-be accepted. This is a slight digression to address that.</summary>
+::: {.warning #violence}
+
+<!--
+```agda
+_ = Nat
+```
+-->
 
 We believe that constructing `Ω`{.Agda} and `□`{.Agda} as above does not
-affect the *consistency* of our type theory; in addition to convenience,
-their design was also motivated to preserve *closed* computation.
-However, in an inconsistent context, *both* `Ω`{.Agda} and `□`{.Agda}
-allow replaying the construction of the `V` type from [[Russell's
-paradox]] resulting in a contradiction $h' : \bot$ whose evaluation does
-not depend on the assumed inconsistency, thus producing a function $\bot
-\to \bot$ that has no normal form. To wit:
+affect the *consistency* of our type theory; however, exposing a means
+of cramming large universes into small types with definitional
+computation rules *does* break important metatheoretic properties, like
+normalisation, and even canonicity. In addition, in our implementation,
+a failure of normalisation for `Nat`{.Agda} also implies a failure of
+decidability of conversion (hence, of type checking).
 
-<!--
-```agda
-private module _ where private
-```
--->
+In practice, obtaining a looping term with `Ω`{.Agda} and `□`{.Agda}
+requires sufficiently adversarial usage, so we believe the increase in
+usability brought on by the possibility of constructing inhabitants of
+`Ω`{.Agda} with chosen decodings under `∣_∣`{.Agda} is worth the
+trade-off.
 
-*
-    Using only `Ω`{.Agda}, we can define the type of trees with
-    propositions as their branching factor. The (false!) assumption that
-    this type of trees is a proposition finishes the construction of the
-    Russell set in this `V`.
+:::
 
-```agda
-  data V : Type where
-    set : (A : Ω) → (∣ A ∣ → V) → V
-
-  _∈_ : V → V → Type
-  x ∈ set A f = Σ[ i ∈ ∣ A ∣ ] f i ≡ x
-
-  R : is-prop V → V
-  R h = set (el (Σ[ x ∈ V ] ¬ x ∈ x) (Σ-is-hlevel 1 h λ _ → hlevel 1)) fst
-```
-
-<!--
-```agda
-private module _ where private
-```
--->
-
-*
-    Using only `□`{.Agda}, and under the absurd assumption that
-    `Type`{.Agda} is a proposition, we can define the type of trees
-    whose branching factor is a *squashed* type. Since the projection
-    from $\Box A$ to $A$ computes on the constructor `inc`{.Agda}
-    regardless of the witness of $A$'s propositionality, the
-    construction of the Russell set in this `V` is also accepted.
-
-```agda
-  data V (tp : is-prop Type) : Type where
-    set : (A : □ Type) → (□-rec tp id A → V tp) → V tp
-
-  _∈_ : ∀ {h} → V h → V h → Type
-  x ∈ set A f = Σ _ λ i → f i ≡ x
-
-  R : ∀ {h} → V h
-  R = set (inc (Σ[ x ∈ V _ ] ¬ x ∈ x)) fst
-```
-
-<!--
-```agda
-_ = absurd
-```
--->
-
-Adapting the rest of the proof to either construction is a matter of
-propagating the necessary inconsistent assumptions, resulting in
-refutations of the propositionality of `Type`{.Agda} and of `V`.
-However, unlike typical refutations (whose normal form is some neutral
-headed by the assumption), continuing either of the arguments above
-results in a term that loops forever; subsequently applying the
-eliminator `absurd`{.Agda} to one of these terms produces a looping
-inhabitant of an arbitrarily chosen type.
-
-</details>
 
 The definition of the type `Ω`{.Agda} is essentially identical to that
 of `Prop`{.Agda}, again differing only by universe level, so these types
