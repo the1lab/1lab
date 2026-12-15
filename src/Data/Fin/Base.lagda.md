@@ -90,8 +90,7 @@ fsuc (fin n ⦃ x ⦄) = fin (suc n) ⦃ Nat.s≤s x ⦄
 <!--
 ```agda
 from-nat : ∀ (n : Nat) → Fin (suc n)
-from-nat zero = fzero
-from-nat (suc n) = fsuc (from-nat n)
+from-nat n = fin n
 
 module _ {m n : Nat} (p : m ≡ n) (x : Fin m) where
   _ : subst (Fin ∘ suc) p (fsuc x) ≡ fsuc (subst Fin p x)
