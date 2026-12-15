@@ -340,7 +340,7 @@ interpretations of the base types and base terms, then $\cD$ has a
 We can recover a more traditional initiality result for
 `Free-ccc`{.Agda} by following the general pattern for deriving
 [initiality from induction]. Specifically, if $\cC$ is a (non-displayed)
-Cartesian closed category, then the [[chaotic bifibration]] $\cC
+Cartesian closed category, then the [[constant bifibration]] $\cC
 \liesover \Syn_\Sigma$ provides the "generic" inputs to our induction
 principle, and supposing we additionally have a model of $\Sigma$ in
 $\cC$, the resulting section is exactly a Cartesian closed functor

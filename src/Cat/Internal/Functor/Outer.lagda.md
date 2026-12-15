@@ -338,9 +338,7 @@ unquoteDecl H-Level-=>o = declare-record-hlevel 2 H-Level-=>o (quote _=>o_)
 
 One important outer functor is the **constant outer functor** on an
 object $X : \cC$, which can be constructed if $\cC$ has products. This
-is the internalized version of the [chaotic bifibration].
-
-[chaotic bifibration]: Cat.Displayed.Instances.Chaotic.html
+is the internalized version of the [[constant bifibration]].
 
 <!--
 ```agda
