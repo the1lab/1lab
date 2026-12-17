@@ -101,8 +101,8 @@ image-unique
 image-unique f m g g-covers com =
   let
     f-fac = factorisation (m .dom) g (m .map) g-covers (λ {c} → m .monic {c}) com
-    is , _ , is-com = factorisation-essentially-unique C _ _
-      strong-epi-mono-is-ofs f (factor f) f-fac
+    is , _ , is-com = factorisation-essentially-unique strong-epi-mono-is-ofs f
+      (factor f) f-fac
   in Sub-cod-conservative _ (iso→invertible is)
 ```
 
