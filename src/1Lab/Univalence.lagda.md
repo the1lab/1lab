@@ -76,15 +76,15 @@ private variable
 
 private primitive
   primGlue : (A : Type ℓ) {φ : I}
-            → (T : Partial φ (Type ℓ')) → (e : PartialP φ (λ o → T o ≃ A))
-            → Type ℓ'
+            → (T : Partial φ (Type ℓ)) → (e : PartialP φ (λ o → T o ≃ A))
+            → Type ℓ
 
   prim^glue : {A : Type ℓ} {φ : I}
-            → {T : Partial φ (Type ℓ')} → {e : PartialP φ (λ o → T o ≃ A)}
+            → {T : Partial φ (Type ℓ)} → {e : PartialP φ (λ o → T o ≃ A)}
             → PartialP φ T → A → primGlue A T e
 
   prim^unglue : {A : Type ℓ} {φ : I}
-              → {T : Partial φ (Type ℓ')} → {e : PartialP φ (λ o → T o ≃ A)}
+              → {T : Partial φ (Type ℓ)} → {e : PartialP φ (λ o → T o ≃ A)}
               → primGlue A T e → A
 
 open import Prim.HCompU
@@ -94,7 +94,7 @@ open import 1Lab.Equiv.FromPath
 
 ```agda
 Glue
-  : (A : Type ℓ) {φ : I} (Te : Partial φ (Σ[ T ∈ Type ℓ' ] T ≃ A)) → Type ℓ'
+  : (A : Type ℓ) {φ : I} (Te : Partial φ (Σ[ T ∈ Type ℓ ] T ≃ A)) → Type ℓ
 ```
 
 The public interface of `Glue`{.Agda} demands a type $A$, called the
@@ -131,13 +131,13 @@ Glue A {φ} Te = primGlue A tys eqvs module glue-sys where
   eqvs (φ = i1) = Te 1=1 .snd
 
 unattach
-  : {A : Type ℓ} (φ : I) {T : Partial φ (Type ℓ')}
+  : {A : Type ℓ} (φ : I) {T : Partial φ (Type ℓ)}
     {e : PartialP φ (λ o → T o ≃ A)}
   → primGlue A T e → A
 unattach φ = prim^unglue {φ = φ}
 
 attach
-  : {A : Type ℓ} (φ : I) {T : Partial φ (Type ℓ')} {e : PartialP φ (λ o → T o ≃ A)}
+  : {A : Type ℓ} (φ : I) {T : Partial φ (Type ℓ)} {e : PartialP φ (λ o → T o ≃ A)}
   → (p : PartialP φ T)
   → A [ φ ↦ (λ o → e o .fst (p o)) ]
   → primGlue A T e
@@ -742,8 +742,8 @@ Map-classifier {ℓ = ℓ} {B = B} P =
 module ua {ℓ} {A B : Type ℓ} = Equiv (ua {A = A} {B} , univalence⁻¹)
 
 unglue-is-equiv
-  : ∀ {ℓ ℓ'} {A : Type ℓ} (φ : I)
-  → {B : Partial φ (Σ (Type ℓ') (_≃ A))}
+  : ∀ {ℓ} {A : Type ℓ} (φ : I)
+  → {B : Partial φ (Σ (Type ℓ) (_≃ A))}
   → is-equiv {A = Glue A B} (unattach φ)
 unglue-is-equiv {A = A} φ {B = B} .is-eqv y = extend→is-contr ctr where
   module _ (ψ : I) (par : Partial ψ (fibre (unattach φ) y)) where
