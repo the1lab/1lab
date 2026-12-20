@@ -427,8 +427,6 @@ again. That finishes the construction:
           (go x) (go y) (λ i → go (p i)) (λ j → go (q j))
           (λ i j → go (α i j)) (λ i j → go (β i j))
           (squash x y p q α β) i j k
-
-  {-# DISPLAY windingⁱ.go _ p = winding p #-}
 ```
 -->
 
@@ -465,6 +463,8 @@ We can then obtain a nice interface for working with `winding`{.Agda}.
 
 <!--
 ```agda
+{-# DISPLAY Deloop-ab.windingⁱ.go _ p = Deloop-ab.winding p #-}
+
 Deloop-is-connected : ∀ {ℓ} {G : Group ℓ} → is-connected∙ (Deloop G , base)
 Deloop-is-connected = Deloop-elim-prop _ _ (λ _ → hlevel 1) (inc refl)
 ```
