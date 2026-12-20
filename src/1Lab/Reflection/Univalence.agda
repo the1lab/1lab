@@ -38,7 +38,7 @@ macro
         (def (quote prim^unglueU)
           (unknown h∷ φ h∷ s h∷ def (quote inS) (b v∷ []) h∷ x v∷ []))
 
-      ty@(def a (_ h∷ _ h∷ _ v∷ φ h∷ _)) → case a ≡? name-of-glue of λ where
+      ty@(def a (_ h∷ _ v∷ φ h∷ _)) → case a ≡? name-of-glue of λ where
         (yes _) → do
           wait-for-type φ
           unify goal (def (quote U.unattach) (φ v∷ x v∷ []))
