@@ -224,9 +224,6 @@ write, is definitionally a linear map --- saving us a bit of effort.
   go-linear : Linear-map (Free-Mod A) N
   go-linear .map = go
   go-linear .lin .linear r s t = refl
-
-{-# DISPLAY fold-free-mod.go = fold-free-mod #-}
-{-# DISPLAY fold-free-mod.go-linear = fold-free-mod #-}
 ```
 
 <!--

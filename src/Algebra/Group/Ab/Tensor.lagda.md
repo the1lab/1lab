@@ -263,7 +263,7 @@ _definitionally_ a group homomorphism.
     go (t-pres-*r {a} {b} {c} i) = Bilinear.pres-*r bilin a b c i
     go (t-pres-*l {a} {b} {c} i) = Bilinear.pres-*l bilin a b c i
 
-  {-# DISPLAY bilinear-map→function.go b = bilinear-map→function b #-}
+{-# DISPLAY bilinear-map→function.go b = bilinear-map→function b #-}
 ```
 
 <!--

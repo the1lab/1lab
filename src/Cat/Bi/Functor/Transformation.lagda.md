@@ -204,9 +204,3 @@ composite constructed above is invertible, too.
     $ CH.invertible-∘ (C.◀.F-map-invertible (α .naturator-inv f))
     $ CH.is-invertible.op (CH.inverses→invertible (C.α≅ .inverses))
 ```
-
-<!--
-```agda
-{-# DISPLAY ∘lx.lx f g = f ∘lx g #-}
-```
--->
