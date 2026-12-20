@@ -16,8 +16,8 @@ let
 
   src = pkgs.fetchgit {
     url             = "https://codeberg.org/1lab/mikan.git";
-    rev             = "2f7dce157928563a52632be23765ae28776c5afe";
-    sha256          = "sha256-xLhTADThpa1WrKrmWPQVQ7hQjthASIQ9NXySt/w7Swo=";
+    rev             = "d910b84df3752cd38fb30830b5abfbc4e19888fe";
+    sha256          = "sha256-Vji2AMcmdchEh76xGMidfsSc/+cJ5XEjoZVCSXpRahc=";
     fetchSubmodules = false;
   };
 
