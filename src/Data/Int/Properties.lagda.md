@@ -30,14 +30,14 @@ no further comments.
 ## Differences
 
 ```agda
-  nat-diff-zero : ∀ x → (x ℕ- x) ≡ 0
-  nat-diff-zero zero    = refl
-  nat-diff-zero (suc x) = nat-diff-zero x
+  nat-diff-self : ∀ x → (x ℕ- x) ≡ 0
+  nat-diff-self zero    = refl
+  nat-diff-self (suc x) = nat-diff-self x
 
-  zero-nat-diff : ∀ a b → a ℕ- b ≡ 0 → a ≡ b
-  zero-nat-diff a zero p          = pos-injective p
-  zero-nat-diff zero (suc b) p    = absurd (negsuc≠pos p)
-  zero-nat-diff (suc a) (suc b) p = ap suc (zero-nat-diff a b p)
+  nat-diff-zero : ∀ a b → a ℕ- b ≡ 0 → a ≡ b
+  nat-diff-zero a zero p          = pos-injective p
+  nat-diff-zero zero (suc b) p    = absurd (negsuc≠pos p)
+  nat-diff-zero (suc a) (suc b) p = ap suc (nat-diff-zero a b p)
 
   sucℤ-nat-diff : ∀ x y → sucℤ (x ℕ- y) ≡ suc x ℕ- y
   sucℤ-nat-diff zero zero          = refl
@@ -112,9 +112,9 @@ no further comments.
 ## Absolute value
 
 ```agda
-  zero-abs : ∀ x → abs x ≡ 0 → x ≡ 0
-  zero-abs (pos x) p = ap pos p
-  zero-abs (negsuc x) p = absurd (suc≠zero p)
+  abs-zero : ∀ x → abs x ≡ 0 → x ≡ 0
+  abs-zero (pos x) p = ap pos p
+  abs-zero (negsuc x) p = absurd (suc≠zero p)
 
   abs-negℤ : ∀ z → abs (negℤ z) ≡ abs z
   abs-negℤ (posz) = refl
@@ -205,13 +205,13 @@ no further comments.
 
   +ℤ-invl : ∀ x → negℤ x +ℤ x ≡ 0
   +ℤ-invl (pos zero)    = refl
-  +ℤ-invl (pos (suc x)) = nat-diff-zero x
-  +ℤ-invl (negsuc x)    = nat-diff-zero x
+  +ℤ-invl (pos (suc x)) = nat-diff-self x
+  +ℤ-invl (negsuc x)    = nat-diff-self x
 
   +ℤ-invr : ∀ x → x +ℤ negℤ x ≡ 0
   +ℤ-invr (pos zero)    = refl
-  +ℤ-invr (pos (suc x)) = nat-diff-zero x
-  +ℤ-invr (negsuc x)    = nat-diff-zero x
+  +ℤ-invr (pos (suc x)) = nat-diff-self x
+  +ℤ-invr (negsuc x)    = nat-diff-self x
 
   +ℤ-commutative : ∀ x y → x +ℤ y ≡ y +ℤ x
   +ℤ-commutative (pos x)    (pos y)    = ap pos (+-commutative x y)
@@ -544,38 +544,38 @@ positive→nonzero .{possuc x} (pos x) p = suc≠zero (pos-injective p)
 ## The abs function
 
 ```agda
-abs-nat-diff-comm : ∀ x y → abs (x ℕ- y) ≡ abs (y ℕ- x)
-abs-nat-diff-comm zero zero       = refl
-abs-nat-diff-comm zero (suc y)    = refl
-abs-nat-diff-comm (suc x) zero    = refl
-abs-nat-diff-comm (suc x) (suc y) = abs-nat-diff-comm x y
+abs-nat-diff-sym : ∀ x y → abs (x ℕ- y) ≡ abs (y ℕ- x)
+abs-nat-diff-sym zero zero       = refl
+abs-nat-diff-sym zero (suc y)    = refl
+abs-nat-diff-sym (suc x) zero    = refl
+abs-nat-diff-sym (suc x) (suc y) = abs-nat-diff-sym x y
 
 abs-nat-diff-zero : ∀ x y → abs (x ℕ- y) ≡ 0 → x ≡ y
-abs-nat-diff-zero x y p = zero-nat-diff x y (zero-abs _ p)
+abs-nat-diff-zero x y p = nat-diff-zero x y (abs-zero _ p)
 
 abs-signum : ∀ x → absℤ x ≡ x *ℤ signum x
 abs-signum posz       = refl
 abs-signum (possuc x) = ap possuc (sym (*-oner x))
 abs-signum (negsuc x) = ap possuc (sym (*-oner x))
 
-distℤ-comm : ∀ x y → distℤ x y ≡ distℤ y x
-distℤ-comm (pos x) posz           = ap pos (+-zeror x) ∙ sym (ap {B = λ _ → Int} Int.pos (ap abs (+ℤ-zerol (negℤ (pos x))) ∙ abs-negℤ (pos x)))
-distℤ-comm posz (possuc y)        = ap possuc (sym (+-zeror y))
-distℤ-comm (possuc x) (possuc y)  = ap pos (abs-nat-diff-comm x y)
-distℤ-comm posz (negsuc y)        = refl
-distℤ-comm (possuc x) (negsuc y)  = ap possuc (+-sucr x y ∙ ap suc (+-commutative x y))
-distℤ-comm (negsuc x) posz        = refl
-distℤ-comm (negsuc x) (possuc y)  = ap possuc (ap suc (+-commutative x y) ∙ sym (+-sucr y x))
-distℤ-comm (negsuc x) (negsuc y)  = ap pos (abs-nat-diff-comm y x)
+distℤ-sym : ∀ x y → distℤ x y ≡ distℤ y x
+distℤ-sym (pos x) posz           = ap pos (+-zeror x) ∙ sym (ap {B = λ _ → Int} Int.pos (ap abs (+ℤ-zerol (negℤ (pos x))) ∙ abs-negℤ (pos x)))
+distℤ-sym posz (possuc y)        = ap possuc (sym (+-zeror y))
+distℤ-sym (possuc x) (possuc y)  = ap pos (abs-nat-diff-sym x y)
+distℤ-sym posz (negsuc y)        = refl
+distℤ-sym (possuc x) (negsuc y)  = ap possuc (+-sucr x y ∙ ap suc (+-commutative x y))
+distℤ-sym (negsuc x) posz        = refl
+distℤ-sym (negsuc x) (possuc y)  = ap possuc (ap suc (+-commutative x y) ∙ sym (+-sucr y x))
+distℤ-sym (negsuc x) (negsuc y)  = ap pos (abs-nat-diff-sym y x)
 
-distℤ-is-zero : ∀ x y → distℤ x y ≡ 0 → x ≡ y
-distℤ-is-zero (pos x) posz          p = ap pos (sym (+-zeror x)) ∙ p
-distℤ-is-zero posz (possuc y)       p = absurd (suc≠zero (pos-injective p))
-distℤ-is-zero (possuc x) (possuc y) p = ap possuc (abs-nat-diff-zero x y (pos-injective p))
-distℤ-is-zero (pos x) (negsuc y)    p = absurd (suc≠zero (pos-injective (ap pos (sym (+-sucr x y)) ∙ p)))
-distℤ-is-zero (negsuc x) posz       p = absurd (suc≠zero (pos-injective p))
-distℤ-is-zero (negsuc x) (possuc y) p = absurd (suc≠zero (pos-injective p))
-distℤ-is-zero (negsuc x) (negsuc y) p = ap negsuc (sym (abs-nat-diff-zero y x (pos-injective p)))
+distℤ-zero : ∀ x y → distℤ x y ≡ 0 → x ≡ y
+distℤ-zero (pos x) posz          p = ap pos (sym (+-zeror x)) ∙ p
+distℤ-zero (possuc x) (possuc y) p = ap possuc (abs-nat-diff-zero x y (pos-injective p))
+distℤ-zero (negsuc x) (negsuc y) p = ap negsuc (sym (abs-nat-diff-zero y x (pos-injective p)))
+distℤ-zero posz (possuc y)       p = absurd (suc≠zero (pos-injective p))
+distℤ-zero (pos x) (negsuc y)    p = absurd (suc≠zero (pos-injective (ap pos (sym (+-sucr x y)) ∙ p)))
+distℤ-zero (negsuc x) posz       p = absurd (suc≠zero (pos-injective p))
+distℤ-zero (negsuc x) (possuc y) p = absurd (suc≠zero (pos-injective p))
 
 distℤ-+ℤʳ : ∀ x y r → distℤ (x +ℤ r) (y +ℤ r) ≡ distℤ x y
 distℤ-+ℤʳ x y r = ap (λ e → Int.pos (abs e)) p where
@@ -589,8 +589,8 @@ distℤ-+ℤʳ x y r = ap (λ e → Int.pos (abs e)) p where
     x +ℤ negℤ y                    ≡⟨⟩
     x -ℤ y                         ∎
 
-distℤ-zero : ∀ x → distℤ x x ≡ 0
-distℤ-zero posz       = refl
-distℤ-zero (possuc x) = ap pos (ap abs (nat-diff-zero x))
-distℤ-zero (negsuc x) = ap pos (ap abs (nat-diff-zero x))
+distℤ-self : ∀ x → distℤ x x ≡ 0
+distℤ-self posz       = refl
+distℤ-self (possuc x) = ap absℤ (nat-diff-self x)
+distℤ-self (negsuc x) = ap absℤ (nat-diff-self x)
 ```
