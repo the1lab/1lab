@@ -3,6 +3,8 @@
 open import 1Lab.Prelude
 
 open import Data.Set.Coequaliser
+
+open is-iso
 ```
 -->
 
@@ -98,9 +100,26 @@ n(y)$.
   reflects x y p = represents x ∙ᶜ reflᶜ' p ∙ᶜ symᶜ (represents y)
 ```
 
-Finally, we show that any splitting of the quotient map generates a
-normalisation procedure in the above sense: if we have a map $c : A/{\sim}
-\to A$, we define the normalisation procedure to be $n(x) = c[x]$.
+The lemmas above show that the quotient $A/{\sim}$ is equivalently
+obtained as the set of fixed points of the normalisation function.
+
+```agda
+  _ : Congruence.quotient R ≃ (Σ[ a ∈ A ] (normalise a ≡ a))
+  _ = Iso→Equiv λ where
+    .fst c             →
+      let
+        rem₁ : ∀ c → normalise (choose c) ≡ choose c
+        rem₁ = elim! normalises
+      in choose c , rem₁ c
+    .snd .from (a , _) → inc a
+    .snd .rinv → elim! λ _ p → p ,ₚ prop!
+    .snd .linv → elim! λ x   → quot (symᶜ (represents x))
+```
+
+Finally, we show that any splitting of the quotient map for a particular
+congruence generates a normalisation procedure for it in the above
+sense: if we have a map $c : A/{\sim} \to A$, we define the
+normalisation procedure to be $n(x) = c[x]$.
 
 ```agda
 split-surjection→is-split-congruence
