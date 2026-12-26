@@ -49,7 +49,7 @@ private
 
 <!--
 ```agda
-  module ℤ = CRing ℤ-comm hiding (has-is-set ; magma-hlevel)
+  module ℤ = CRing ℤ-comm hiding (has-is-set)
 
 open Algebra.Ring.Localisation using (module Fraction) public
 
@@ -382,11 +382,11 @@ itself nonzero, a fact we'll need later.
 ```agda
   rem₁ : y/g ≠ 0
   rem₁ y/g=0 with y/g | y/g=0 | y/g*g=y
-  ... | zero  | y/g=0 | q = positive→nonzero p (abs-positive y (sym q))
+  ... | zero  | y/g=0 | q = positive→nonzero p (zero-abs y (sym q))
   ... | suc n | y/g=0 | q = absurd (suc≠zero y/g=0)
 
   rem₂ : g ≠ 0
-  rem₂ g=0 = positive→nonzero p (abs-positive y (sym (sym (*-zeror y/g) ∙ ap (y/g *_) (sym g=0) ∙ y/g*g=y)))
+  rem₂ g=0 = positive→nonzero p (zero-abs y (sym (sym (*-zeror y/g) ∙ ap (y/g *_) (sym g=0) ∙ y/g*g=y)))
 ```
 
 Finally, we must quickly mention the issue of signs. Since `gcd`{.Agda}
@@ -454,7 +454,7 @@ reduce-*r x y s p q = Fraction-path (ap₂ assign sgn num) (ap Int.pos denom) wh
 
   instance
     _ : Data.Nat.Base.Positive (abs s)
-    _ = nonzero→positive (λ p → positive→nonzero q (abs-positive s p))
+    _ = nonzero→positive (λ p → positive→nonzero q (zero-abs s p))
 
     _ : Data.Nat.Base.Positive m.g
     _ = nonzero→positive m.rem₂
@@ -711,5 +711,19 @@ inc x /ℚ inc y = inc x *ℚ invℚ (inc y)
 abstract
   from-same-denom : ∀ {x y d} ⦃ p : Positive d ⦄ → x / d ≡ y / d → x ≡ y
   from-same-denom {x} {y} {d} p = *ℤ-injectiver d x y (positive→nonzero auto) (from-same-rational (unquotℚ p))
+
+absℚ : Ratio → Ratio
+absℚ (inc x) = Ratio.constructor $ ℚ-rec absᶠ absᶠ-resp (inc x) where
+  absᶠ : Fraction → _
+  absᶠ (x / s [ p ]) = inc (pos (abs x) / s [ p ])
+
+  absᶠ-resp : ∀ x y → x ≈ y → absᶠ x ≡ absᶠ y
+  absᶠ-resp (pos x / possuc s [ p ]) (pos y / possuc t [ q ]) α = quot α
+  absᶠ-resp (pos x / possuc s [ p ]) (negsuc y / possuc t [ q ]) α = absurd (pos≠negsuc (sym (assign-pos (x * suc t)) ∙ from-same-rational α))
+  absᶠ-resp (negsuc x / possuc s [ p ]) (pos y / possuc t [ q ]) α = absurd (negsuc≠pos (from-same-rational α ∙ assign-pos (y * suc s)))
+  absᶠ-resp (negsuc x / possuc s [ p ]) (negsuc y / possuc t [ q ]) α = quot (to-same-rational (ap possuc (negsuc-injective (from-same-rational α))))
+
+distℚ : Ratio → Ratio → Ratio
+distℚ x y = absℚ (x -ℚ y)
 ```
 -->

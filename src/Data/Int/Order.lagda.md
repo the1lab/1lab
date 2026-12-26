@@ -1,5 +1,6 @@
 <!--
 ```agda
+open import 1Lab.Reflection.Marker
 open import 1Lab.HLevel.Closure
 open import 1Lab.HLevel
 open import 1Lab.Path
@@ -35,6 +36,7 @@ pos x    ≤? negsuc y = false
 negsuc x ≤? pos y    = true
 negsuc x ≤? negsuc y = y Nat.≤? x
 
+infix 6.5 _≤_ _<_
 record _≤_ (x y : Int) : Type where
   constructor lift
   field
@@ -257,7 +259,7 @@ abstract
   rotℤ≤l (negsuc (suc k)) x y p = pred-≤ _ _ (rotℤ≤l (negsuc k) x y p)
 
 abstract
-  +ℤ-preserves-≤l : ∀ k x y → x ≤ y → (k +ℤ x) ≤ (k +ℤ y)
+  +ℤ-preserves-≤l : ∀ k x y → x ≤ y → k +ℤ x ≤ k +ℤ y
   +ℤ-preserves-≤l k x y p = transport
     (sym (ap₂ _≤_ (rot-is-add k x) (rot-is-add k y)))
     (rotℤ≤l k x y p)
@@ -280,7 +282,7 @@ abstract
     subst₂ _≤_ (negℤ-negℤ x) (negℤ-negℤ y)
     $ negℤ-anti (negℤ y) (negℤ x) -x≤-y
 
-  *ℤ-cancel-≤r : ∀ {x y z} ⦃ _ : Positive x ⦄ → (y *ℤ x) ≤ (z *ℤ x) → y ≤ z
+  *ℤ-cancel-≤r : ∀ {x y z} ⦃ _ : Positive x ⦄ → y *ℤ x ≤ z *ℤ x → y ≤ z
   *ℤ-cancel-≤r {possuc x} {y = pos y} {pos z} ⦃ pos _ ⦄ p = pos≤pos
     (Nat.*-reflects-≤r (suc x) (unapos≤apos p))
   *ℤ-cancel-≤r {possuc x} {y = pos y} {negsuc z} ⦃ pos _ ⦄ p = absurd (¬pos≤neg (≤-trans (≤-refl' (sym (assign-pos (y * suc x)))) p))
@@ -288,21 +290,21 @@ abstract
   *ℤ-cancel-≤r {possuc x} {y = negsuc y} {negsuc z} ⦃ pos _ ⦄ p = neg≤neg
     (Nat.*-reflects-≤r (suc x) (Nat.+-reflects-≤l (z * suc x) (y * suc x) x (unneg≤neg p)))
 
-  *ℤ-cancel-≤l : ∀ {x y z} ⦃ _ : Positive x ⦄ → (x *ℤ y) ≤ (x *ℤ z) → y ≤ z
+  *ℤ-cancel-≤l : ∀ {x y z} ⦃ _ : Positive x ⦄ → x *ℤ y ≤ x *ℤ z → y ≤ z
   *ℤ-cancel-≤l {x} {y} {z} p = *ℤ-cancel-≤r {x} {y} {z} (≤-trans (≤-refl' (*ℤ-commutative y x)) (≤-trans p (≤-refl' (*ℤ-commutative x z))))
 
-  *ℤ-preserves-≤r : ∀ {x y} z ⦃ _ : Positive z ⦄ → x ≤ y → (x *ℤ z) ≤ (y *ℤ z)
+  *ℤ-preserves-≤r : ∀ {x y} z ⦃ _ : Positive z ⦄ → x ≤ y → x *ℤ z ≤ y *ℤ z
   *ℤ-preserves-≤r {pos x} {pos y} (possuc z) ⦃ pos z ⦄ p = apos≤apos {x * suc z} {y * suc z} (Nat.*-preserves-≤r x y (suc z) (unpos≤pos p))
   *ℤ-preserves-≤r {negsuc x} {pos y} (possuc z) ⦃ pos z ⦄ p = ≤-trans neg≤pos (≤-refl' (sym (assign-pos (y * suc z))))
   *ℤ-preserves-≤r {negsuc x} {negsuc y} (possuc z) ⦃ pos z ⦄ p = neg≤neg (Nat.+-preserves-≤l (y * suc z) (x * suc z) z (Nat.*-preserves-≤r y x (suc z) (unneg≤neg p)))
 
-  *ℤ-nonnegative : ∀ {x y} → 0 ≤ x → 0 ≤ y → 0 ≤ (x *ℤ y)
+  *ℤ-nonnegative : ∀ {x y} → 0 ≤ x → 0 ≤ y → 0 ≤ x *ℤ y
   *ℤ-nonnegative {pos x} {pos y} 0≤x 0≤y = ≤-trans posz≤pos (≤-refl' (sym (assign-pos (x * y))))
 
   positive→nonnegative : ∀ {x} → Positive x → 0 ≤ x
   positive→nonnegative (pos x) = pos≤pos Nat.0≤x
 
-  -ℕ-nonnegative : ∀ {x y} → y Nat.≤ x → 0 ≤ (x ℕ- y)
+  -ℕ-nonnegative : ∀ {x y} → y Nat.≤ x → 0 ≤ x ℕ- y
   -ℕ-nonnegative {x} {zero} y≤x = posz≤pos
   -ℕ-nonnegative {suc x} {suc y} y≤x = -ℕ-nonnegative (Nat.≤-peel y≤x)
 
@@ -415,44 +417,59 @@ abstract
   <-trans : ∀ {x y z} → x < y → y < z → x < z
   <-trans x<y y<z = <-≤-trans x<y (<-weaken y<z)
 
-  nat-diff-<-possuc : ∀ k x → (k ℕ- x) < possuc k
+  nat-diff-<-possuc : ∀ k x → k ℕ- x < possuc k
   nat-diff-<-possuc zero zero = pos<pos (Nat.s≤s Nat.0≤x)
   nat-diff-<-possuc zero (suc x) = neg<pos
   nat-diff-<-possuc (suc k) zero = pos<pos Nat.≤-refl
   nat-diff-<-possuc (suc k) (suc x) = <-trans (nat-diff-<-possuc k x) (pos<pos Nat.≤-refl)
 
-  nat-diff-<-pos : ∀ k x → (k ℕ- suc x) < pos k
+  nat-diff-<-pos : ∀ k x → k ℕ- suc x < pos k
   nat-diff-<-pos zero zero = neg<pos
   nat-diff-<-pos zero (suc x) = neg<pos
   nat-diff-<-pos (suc k) zero = pos<pos auto
   nat-diff-<-pos (suc k) (suc x) = nat-diff-<-possuc k (suc x)
 
-  negsuc-<-nat-diff : ∀ k x → negsuc k < (x ℕ- k)
+  negsuc-<-nat-diff : ∀ k x → negsuc k < x ℕ- k
   negsuc-<-nat-diff zero zero = neg<pos
   negsuc-<-nat-diff zero (suc x) = neg<pos
   negsuc-<-nat-diff (suc k) zero = neg<neg auto
   negsuc-<-nat-diff (suc k) (suc x) = <-trans (neg<neg auto) (negsuc-<-nat-diff k x)
 
-  negsuc-≤-nat-diff : ∀ k x → negsuc k ≤ (x ℕ- suc k)
+  negsuc-≤-nat-diff : ∀ k x → negsuc k ≤ x ℕ- suc k
   negsuc-≤-nat-diff zero zero = neg≤neg Nat.0≤x
   negsuc-≤-nat-diff zero (suc x) = neg≤pos
   negsuc-≤-nat-diff (suc k) zero = neg≤neg auto
   negsuc-≤-nat-diff (suc k) (suc x) = ≤-trans (neg≤neg Nat.≤-ascend) (negsuc-≤-nat-diff k x)
 
-  nat-diff-preserves-<r : ∀ k {x y} → y Nat.< x → (k ℕ- x) < (k ℕ- y)
+  nat-diff-preserves-<r : ∀ k {x y} → y Nat.< x → k ℕ- x < k ℕ- y
   nat-diff-preserves-<r zero {suc zero} {zero} y<x = neg<pos
   nat-diff-preserves-<r zero {suc (suc x)} {zero} y<x = neg<pos
   nat-diff-preserves-<r zero {suc (suc x)} {suc y} y<x = neg<neg (Nat.≤-peel y<x)
   nat-diff-preserves-<r (suc k) {suc x} {zero} y<x = nat-diff-<-possuc k x
   nat-diff-preserves-<r (suc k) {suc x} {suc y} y<x = nat-diff-preserves-<r k {x} {y} (Nat.≤-peel y<x)
 
-  nat-diff-preserves-<l : ∀ k {x y} → x Nat.< y → (x ℕ- k) < (y ℕ- k)
+  nat-diff-preserves-<l : ∀ k {x y} → x Nat.< y → x ℕ- k < y ℕ- k
   nat-diff-preserves-<l zero {zero} {suc y} x<y = pos<pos (Nat.s≤s Nat.0≤x)
   nat-diff-preserves-<l zero {suc x} {suc y} x<y = pos<pos x<y
   nat-diff-preserves-<l (suc k) {zero} {suc y} x<y = negsuc-<-nat-diff k y
   nat-diff-preserves-<l (suc k) {suc x} {suc y} x<y = nat-diff-preserves-<l k {x} {y} (Nat.≤-peel x<y)
 
-  +ℤ-preserves-<r : ∀ x y z → x < y → (x +ℤ z) < (y +ℤ z)
+  private
+    abs-nat-diff≤suc : ∀ x y → abs (x ℕ- suc y) Nat.≤ suc (x + y)
+    abs-nat-diff≤suc zero    y = Nat.≤-refl
+    abs-nat-diff≤suc (suc x) zero    = Nat.≤-trans Nat.≤-ascend (Nat.≤-trans Nat.≤-ascend (Nat.≤-refl' (ap (2 +_) (sym (Nat.+-zeror x)))))
+    abs-nat-diff≤suc (suc x) (suc y) = Nat.≤-trans (abs-nat-diff≤suc x y) (Nat.s≤s (Nat.≤-trans (Nat.≤-trans Nat.≤-ascend (Nat.≤-refl' (sym (Nat.+-sucr x y)))) Nat.≤-ascend))
+
+  absℤ-triangle : ∀ x y → absℤ (x +ℤ y) ≤ absℤ x +ℤ absℤ y
+  absℤ-triangle (pos x) (pos y) = ≤-refl
+  absℤ-triangle (pos x) (negsuc y) = pos≤pos (subst₂ Nat._≤_ refl (sym (Nat.+-sucr x y)) (abs-nat-diff≤suc x y))
+  absℤ-triangle (negsuc x) (pos y) = pos≤pos (subst₂ Nat._≤_ refl (ap suc (Nat.+-commutative y x)) (abs-nat-diff≤suc y x))
+  absℤ-triangle (negsuc x) (negsuc y) = subst (λ e → possuc e ≤ possuc (x + suc y)) (Nat.+-sucr x y) ≤-refl
+
+  abs-nonnegative : ∀ {x} → 0 ≤ x → absℤ x ≡ x
+  abs-nonnegative {pos x} p = refl
+
+  +ℤ-preserves-<r : ∀ x y z → x < y → x +ℤ z < y +ℤ z
   +ℤ-preserves-<r (pos x) (pos y) (pos z) x<y = pos<pos (Nat.+-preserves-<r _ _ z (unpos<pos x<y))
   +ℤ-preserves-<r (negsuc x) (pos y) (pos z) neg<pos =
     let
@@ -468,21 +485,21 @@ abstract
     in <-≤-trans (neg<neg rem₁) (negsuc-≤-nat-diff z y)
   +ℤ-preserves-<r (negsuc x) (negsuc y) (negsuc z) x<y = neg<neg (Nat.s≤s (Nat.+-preserves-<r _ _ z (unneg<neg x<y)))
 
-  +ℤ-preserves-<l : ∀ x y z → x < y → (z +ℤ x) < (z +ℤ y)
+  +ℤ-preserves-<l : ∀ x y z → x < y → z +ℤ x < z +ℤ y
   +ℤ-preserves-<l x y z p = subst₂ _<_ (+ℤ-commutative x z) (+ℤ-commutative y z) (+ℤ-preserves-<r x y z p)
 
-  +ℤ-preserves-< : ∀ x y x' y' → x < y → x' < y' → (x +ℤ x') < (y +ℤ y')
+  +ℤ-preserves-< : ∀ x y x' y' → x < y → x' < y' → x +ℤ x' < y +ℤ y'
   +ℤ-preserves-< x y x' y' p q = <-trans (+ℤ-preserves-<r x y x' p) (+ℤ-preserves-<l x' y' y q)
 
-  *ℤ-cancel-<r : ∀ {x y z} ⦃ _ : Positive x ⦄ → (y *ℤ x) < (z *ℤ x) → y < z
+  *ℤ-cancel-<r : ∀ {x y z} ⦃ _ : Positive x ⦄ → y *ℤ x < z *ℤ x → y < z
   *ℤ-cancel-<r {x} {y} {z} yx<zx = <-from-≤
     (*ℤ-cancel-≤r {x} {y} {z} (<-weaken yx<zx))
     λ y=z → <-irrefl (ap (_*ℤ x) y=z) yx<zx
 
-  *ℤ-cancel-<l : ∀ {x y z} ⦃ _ : Positive x ⦄ → (x *ℤ y) < (x *ℤ z) → y < z
+  *ℤ-cancel-<l : ∀ {x y z} ⦃ _ : Positive x ⦄ → x *ℤ y < x *ℤ z → y < z
   *ℤ-cancel-<l {x} {y} {z} xy<xz = *ℤ-cancel-<r {x} {y} {z} (subst₂ _<_ (*ℤ-commutative x y) (*ℤ-commutative x z) xy<xz)
 
-  *ℤ-preserves-<r : ∀ {x y} z ⦃ _ : Positive z ⦄ → x < y → (x *ℤ z) < (y *ℤ z)
+  *ℤ-preserves-<r : ∀ {x y} z ⦃ _ : Positive z ⦄ → x < y → x *ℤ z < y *ℤ z
   *ℤ-preserves-<r {x} {y} z x<y = <-from-≤
     (*ℤ-preserves-≤r {x} {y} z (<-weaken x<y))
     λ xz=yz → <-irrefl (*ℤ-injectiver z x y (positive→nonzero auto) xz=yz) x<y
@@ -496,4 +513,27 @@ abstract
 
   negℤ-anti-full-< : ∀ {x y} → negℤ x < negℤ y → y < x
   negℤ-anti-full-< {x} {y} p = subst₂ _<_ (negℤ-negℤ y) (negℤ-negℤ x) (negℤ-anti-< p)
+
+  nat-diff-positive : ∀ x y → y Nat.< x → Positive (x ℕ- y)
+  nat-diff-positive (suc x) zero    p = pos _
+  nat-diff-positive (suc x) (suc y) p = nat-diff-positive x y (Nat.≤-peel p)
+
+  -ℤ-positive : ∀ {x y} → Positive x → y < x → Positive (x -ℤ y)
+  -ℤ-positive {y = negsuc y} (pos x) p = pos _
+  -ℤ-positive {y = posz}     (pos x) p = pos _
+  -ℤ-positive {y = possuc y} (pos x) p = nat-diff-positive _ _ $
+    Nat.≤-peel (unpos<pos p)
+
+  distℤ-triangle : ∀ x y z → distℤ x z ≤ distℤ x y +ℤ distℤ y z
+  distℤ-triangle x y z = ≤-trans (≤-refl' (ap absℤ (sym p))) (absℤ-triangle (x -ℤ y) (y -ℤ z)) where
+    p : x -ℤ y +ℤ (y -ℤ z) ≡ x -ℤ z
+    p =
+      x +ℤ negℤ y +ℤ (y +ℤ negℤ z)     ≡˘⟨ +ℤ-assoc x (negℤ y) (y +ℤ negℤ z) ⟩
+      x +ℤ ⌜ negℤ y +ℤ (y +ℤ negℤ z) ⌝ ≡⟨ ap! (+ℤ-assoc (negℤ y) y (negℤ z)) ⟩
+      x +ℤ (⌜ negℤ y +ℤ y ⌝ -ℤ z)      ≡⟨ ap! (+ℤ-invl y) ⟩
+      x +ℤ ⌜ 0 +ℤ negℤ z ⌝             ≡⟨ ap! (+ℤ-zerol (negℤ z)) ⟩
+      x -ℤ z                           ∎
+
+  distℤ-pos-< : ∀ {x y} ⦃ _ : Positive x ⦄ → y < x → distℤ x y ≡ x -ℤ y
+  distℤ-pos-< y<x = abs-nonnegative (positive→nonnegative (-ℤ-positive auto y<x))
 ```

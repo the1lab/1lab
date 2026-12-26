@@ -168,8 +168,11 @@ in both arguments, and division by a positive integer preserves the
 order.
 
 ```agda
-  common-denominator-≤ : ∀ {x y d} (p : ℤ.Positive d) → x ℤ.≤ y → toℚ (x / d [ p ]) ≤ toℚ (y / d [ p ])
-  common-denominator-≤ {d = d} (pos _) p = inc (ℤ.*ℤ-preserves-≤r d p)
+  common-denom-≤ : ∀ {x y d} {p : ℤ.Positive d} → x ℤ.≤ y → toℚ (x / d [ p ]) ≤ toℚ (y / d [ p ])
+  common-denom-≤ {d = d} {p = pos _} p = inc (ℤ.*ℤ-preserves-≤r d p)
+
+  ≤-common-denom : ∀ {x y d} {p : ℤ.Positive d} → toℚ (x / d [ p ]) ≤ toℚ (y / d [ p ]) → x ℤ.≤ y
+  ≤-common-denom {d = d} {p = pos _} (inc p) = ℤ.*ℤ-cancel-≤r p
 
   +ℚ-preserves-≤   : ∀ {x y a b} → x ≤ y → a ≤ b → (x +ℚ a) ≤ (y +ℚ b)
   *ℚ-nonnegative   : ∀ {x y} → 0 ≤ x → 0 ≤ y → 0 ≤ (x *ℚ y)
@@ -177,11 +180,10 @@ order.
 
   unquoteDef +ℚ-preserves-≤ *ℚ-nonnegative invℚ-nonnegative = do
 
-    by-elim-ℚ +ℚ-preserves-≤ λ d x y a b (inc p) (inc q) →
-      common-denominator-≤ (ℤ.*ℤ-positive auto auto) $
-        x *ℤ d +ℤ a *ℤ d ≤⟨ ℤ.+ℤ-preserves-≤r (a *ℤ d) _ _ p ⟩
-        y *ℤ d +ℤ a *ℤ d ≤⟨ ℤ.+ℤ-preserves-≤l (y *ℤ d) _ _ q ⟩
-        y *ℤ d +ℤ b *ℤ d ≤∎
+    by-elim-ℚ +ℚ-preserves-≤ λ d x y a b (inc p) (inc q) → common-denom-≤ $
+      x *ℤ d +ℤ a *ℤ d ≤⟨ ℤ.+ℤ-preserves-≤r (a *ℤ d) _ _ p ⟩
+      y *ℤ d +ℤ a *ℤ d ≤⟨ ℤ.+ℤ-preserves-≤l (y *ℤ d) _ _ q ⟩
+      y *ℤ d +ℤ b *ℤ d ≤∎
 
     by-elim-ℚ *ℚ-nonnegative λ d x y (inc p) (inc q) → inc
       (ℤ.≤-trans
@@ -340,11 +342,11 @@ abstract
   toℚ< : ∀ {x y} → (↑ x *ℤ ↓ y) ℤ.< (↑ y *ℤ ↓ x) → toℚ x < toℚ y
   toℚ< {record{}} {record{}} p = inc p
 
-  common-denom-< : ∀ {x y d} ⦃ _ : ℤ.Positive d ⦄ → x ℤ.< y → (x / d) < (y / d)
-  common-denom-< {x} {y} {d} p = inc (ℤ.*ℤ-preserves-<r {x} {y} d p)
+  common-denom-< : ∀ {x y d} {p : ℤ.Positive d} → x ℤ.< y → toℚ (x / d [ p ]) < toℚ (y / d [ p ])
+  common-denom-< {x} {y} {d} {p = pos _} p = inc (ℤ.*ℤ-preserves-<r {x} {y} d p)
 
-  <-common-denom : ∀ {x y d} ⦃ _ : ℤ.Positive d ⦄ → (x / d) < (y / d) → x ℤ.< y
-  <-common-denom {x} {y} {d} (inc p) = ℤ.*ℤ-cancel-<r {d} {x} {y} p
+  <-common-denom : ∀ {x y d} {p : ℤ.Positive d} → toℚ (x / d [ p ]) < toℚ (y / d [ p ]) → x ℤ.< y
+  <-common-denom {x} {y} {d} {p = pos _} (inc p) = ℤ.*ℤ-cancel-<r {d} {x} {y} p
 
   <-irrefl     : ∀ {x y} → x ≡ y → ¬ x < y
   <-trans      : ∀ {x y z} → x < y → y < z → x < z
@@ -384,22 +386,31 @@ abstract
   ... | inl x=y = absurd (x≠y x=y)
   ... | inr x<y = x<y
 
+  +ℚ-preserves-<l : ∀ {x y r} → x < y → (r +ℚ x) < (r +ℚ y)
+  unquoteDef +ℚ-preserves-<l = by-elim-ℚ +ℚ-preserves-<l λ where
+    d x y r w → common-denom-< (ℤ.+ℤ-preserves-<l _ _ (r *ℤ d) (w .lower))
+
+  +ℚ-preserves-<r : ∀ {x y r} → x < y → (x +ℚ r) < (y +ℚ r)
+  +ℚ-preserves-<r p = subst₂ _<_ (+ℚ-commutative _ _) (+ℚ-commutative _ _) $ +ℚ-preserves-<l p
+
   *ℚ-cancel-<l : ∀ {x y r} ⦃ _ : Positive r ⦄ → (r *ℚ x) < (r *ℚ y) → x < y
   unquoteDef *ℚ-cancel-<l = do
     by-elim-ℚ *ℚ-cancel-<l λ d x y r ⦃ rpos ⦄ α →
       let instance _ = rpos .lower in
-      common-denom-< (ℤ.*ℤ-cancel-<l {x = r} (<-common-denom ⦃ _ ⦄ α))
+      common-denom-< (ℤ.*ℤ-cancel-<l {x = r} (<-common-denom α))
 
-absℚ : Ratio → Ratio
-absℚ (inc x) = Ratio.constructor $ ℚ-rec absᶠ absᶠ-resp (inc x) where
-  absᶠ : Fraction → _
-  absᶠ (x / s [ p ]) = inc (pos (abs x) / s [ p ])
+  *ℚ-cancel-<r : ∀ {x y z} ⦃ _ : Positive z ⦄ → (x *ℚ z) < (y *ℚ z) → x < y
+  *ℚ-cancel-<r p = *ℚ-cancel-<l $
+    subst₂ _<_ (*ℚ-commutative _ _)  (*ℚ-commutative _ _) p
 
-  absᶠ-resp : ∀ x y → x ≈ y → absᶠ x ≡ absᶠ y
-  absᶠ-resp (pos x / possuc s [ p ]) (pos y / possuc t [ q ]) α = quot α
-  absᶠ-resp (pos x / possuc s [ p ]) (negsuc y / possuc t [ q ]) α = absurd (pos≠negsuc (sym (ℤ.assign-pos (x * suc t)) ∙ from-same-rational α))
-  absᶠ-resp (negsuc x / possuc s [ p ]) (pos y / possuc t [ q ]) α = absurd (negsuc≠pos (from-same-rational α ∙ ℤ.assign-pos (y * suc s)))
-  absᶠ-resp (negsuc x / possuc s [ p ]) (negsuc y / possuc t [ q ]) α = quot (to-same-rational (ap possuc (negsuc-injective (from-same-rational α))))
+  *ℚ-preserves-<r : ∀ {x y z} ⦃ _ : Positive z ⦄ → x < y → (x *ℚ z) < (y *ℚ z)
+  unquoteDef *ℚ-preserves-<r = by-elim-ℚ *ℚ-preserves-<r λ where
+    d x y z ⦃ inc p ⦄ le → common-denom-<
+      (ℤ.*ℤ-preserves-<r z ⦃ p ⦄ (<-common-denom le))
+
+  *ℚ-preserves-<l : ∀ {x y z} ⦃ _ : Positive z ⦄ → x < y → (z *ℚ x) < (z *ℚ y)
+  *ℚ-preserves-<l p = subst₂ _<_ (*ℚ-commutative _ _)  (*ℚ-commutative _ _)
+    (*ℚ-preserves-<r p)
 
 ≤-is-weakly-total : ∀ x y → ¬ (x ≤ y) → y ≤ x
 ≤-is-weakly-total = elim! λ where

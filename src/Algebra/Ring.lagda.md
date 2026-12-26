@@ -92,7 +92,7 @@ record is-ring {ℓ} {R : Type ℓ} (1r : R) (_*_ _+_ : R → R → R) : Type �
 
   module m = Mon multiplicative-monoid
   module a = Abelian-group-on record { has-is-ab = +-group }
-    hiding (_*_ ; 1g ; _⁻¹)
+    hiding (_*_ ; 1g ; _⁻¹ ; magma-hlevel)
 
 record Ring-on {ℓ} (R : Type ℓ) : Type ℓ where
   field
