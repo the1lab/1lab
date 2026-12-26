@@ -283,3 +283,53 @@ abstract
         Ω-suc-naturalP n f i .fst (coe1→i (λ i → ⌞ Ωⁿ-sucP A n i ⌟) i x)
 ```
 -->
+
+## Truncation in terms of loopspaces
+
+When showing that a type $A$ is of [[h-level]] $(n+1)$, it suffices to
+show that its $n$-fold iterated loop spaces $\Omega^n (A, a)$ are
+[[contractible]], at every choice of base point. At higher levels, we
+can show that parallel paths $p, q : a = b$ are identical under the
+assumption that loops are trivial either by path induction (e.g. on $p$,
+leaving us to show $\refl = q$ for $q : a = a$) or by a simple
+calculation ($pq\inv$ is a loop which is trivial precisely if $p = q$).
+
+```agda
+is-contr-Ωⁿ→is-hlevel
+  : ∀ {ℓ} {A : Type ℓ} n
+  → ((a : A) → is-contr ⌞ Ωⁿ n (A , a) ⌟)
+  → is-hlevel A (suc n)
+is-contr-Ωⁿ→is-hlevel zero loops = is-contr-if-inhabited→is-prop loops
+```
+
+At the base case, above, this is precisely the statement that the
+[[propositions]] are those types which are contractible when they are
+inhabited. For the inductive step, we have to slightly adjust the
+loop-trivialising function we are given to account for the recursive
+structure of $\Omega^{(-)} A$.
+
+```agda
+is-contr-Ωⁿ→is-hlevel {A = A} (suc n) loops x y =
+  let
+    loops' : ∀ loop → is-contr ⌞ Ωⁿ n (⌞ Ω¹ (A , x) ⌟ , loop) ⌟
+    loops' loop =
+      let
+        path : Ωⁿ (suc n) (A , x) ≡ Ωⁿ n (⌞ Ω¹ (A , x) ⌟ , loop)
+        path =
+          Ωⁿ (suc n) (A , x)    ≡⟨ Ωⁿ-sucP _ n ⟩
+          Ωⁿ n ⌜ x ≡ x , refl ⌝ ≡⟨ ap! Path-homogeneous ⟩
+          Ωⁿ n (x ≡ x , loop)   ∎
+      in subst (is-contr ∘ ⌞_⌟) path (loops x)
+
+    ih : is-hlevel ⌞ Ω¹ (A , x) ⌟ (suc n)
+    ih = is-contr-Ωⁿ→is-hlevel {A = ⌞ Ω¹ (A , x) ⌟} n loops'
+  in is-hlevel-join n $ J (λ y _ → is-hlevel (x ≡ y) (suc n)) ih
+```
+
+When $n$ is a numeral, the type of `is-contr-Ωⁿ→is-hlevel`{.Agda}
+computes to precisely what one would expect:
+
+```agda
+_ : ∀ {A : Type} → ((a : A) → is-contr (a ≡ a)) → is-set A
+_ = is-contr-Ωⁿ→is-hlevel 1
+```
