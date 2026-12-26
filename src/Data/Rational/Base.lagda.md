@@ -382,11 +382,11 @@ itself nonzero, a fact we'll need later.
 ```agda
   rem₁ : y/g ≠ 0
   rem₁ y/g=0 with y/g | y/g=0 | y/g*g=y
-  ... | zero  | y/g=0 | q = positive→nonzero p (zero-abs y (sym q))
+  ... | zero  | y/g=0 | q = positive→nonzero p (abs-zero y (sym q))
   ... | suc n | y/g=0 | q = absurd (suc≠zero y/g=0)
 
   rem₂ : g ≠ 0
-  rem₂ g=0 = positive→nonzero p (zero-abs y (sym (sym (*-zeror y/g) ∙ ap (y/g *_) (sym g=0) ∙ y/g*g=y)))
+  rem₂ g=0 = positive→nonzero p (abs-zero y (sym (sym (*-zeror y/g) ∙ ap (y/g *_) (sym g=0) ∙ y/g*g=y)))
 ```
 
 Finally, we must quickly mention the issue of signs. Since `gcd`{.Agda}
@@ -454,7 +454,7 @@ reduce-*r x y s p q = Fraction-path (ap₂ assign sgn num) (ap Int.pos denom) wh
 
   instance
     _ : Data.Nat.Base.Positive (abs s)
-    _ = nonzero→positive (λ p → positive→nonzero q (zero-abs s p))
+    _ = nonzero→positive (λ p → positive→nonzero q (abs-zero s p))
 
     _ : Data.Nat.Base.Positive m.g
     _ = nonzero→positive m.rem₂

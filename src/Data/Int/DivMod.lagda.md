@@ -141,7 +141,7 @@ hence it must be zero.
   same-r : r ≡ r'
   same-r = dec→dne λ r≠r' → Nat.<-≤-asym
     (s≤s (nat-diff-bounded r' r b' (≤-peel s') (≤-peel s)))
-    (m∣ℤsn→m≤sn (λ k → r≠r' (sym (zero-nat-diff r' r k))) b∣r'-r)
+    (m∣ℤsn→m≤sn (λ k → r≠r' (sym (nat-diff-zero r' r k))) b∣r'-r)
 ```
 
 Since the remainders are equal, we have $q * b = a - r = a - r' = q' * b$;

@@ -250,57 +250,57 @@ abstract
     absℚ ((x ℤ.- y) / d)   ≡⟨⟩
     distℤ x y / d         ∎
 
-  distℚ-comm : ∀ {x y} → distℚ x y ≡ distℚ y x
-  unquoteDef distℚ-comm = by-elim-ℚ distℚ-comm λ d x y →
-    distℚ (x / d) (y / d) ≡⟨ distℚ-common-denom d x y ⟩
-    distℤ x y / d         ≡⟨ ap (_/ d) (ℤ.distℤ-comm x y) ⟩
-    distℤ y x / d         ≡˘⟨ distℚ-common-denom d y x ⟩
-    distℚ (y / d) (x / d) ∎
+  distℚ-sym   : ∀ {x y} → distℚ x y ≡ distℚ y x
+  distℚ-zero  : ∀ {x y} → distℚ x y ≡ 0 → x ≡ y
+  distℚ-self  : ∀ {x}   → distℚ x x ≡ 0
+  distℚ-triangle : ∀ {x y z} → distℚ x z ≤ (distℚ x y +ℚ distℚ y z)
 
-  distℚ-is-zero : ∀ {x y} → distℚ x y ≡ 0 → x ≡ y
-  distℚ-zero    : ∀ {x} → distℚ x x ≡ 0
-  distℚ-pos-<   : ∀ {x y} ⦃ _ : Positive x ⦄ → y < x → distℚ x y ≡ x -ℚ y
-  distℚ-+ℚʳ     : ∀ {x y r} → distℚ (x +ℚ r) (y +ℚ r) ≡ distℚ x y
+  unquoteDef distℚ-triangle distℚ-sym distℚ-self distℚ-zero = do
+    by-elim-ℚ distℚ-sym λ d x y →
+      distℚ (x / d) (y / d) ≡⟨ distℚ-common-denom d x y ⟩
+      distℤ x y / d         ≡⟨ ap (_/ d) (ℤ.distℤ-sym x y) ⟩
+      distℤ y x / d         ≡˘⟨ distℚ-common-denom d y x ⟩
+      distℚ (y / d) (x / d) ∎
 
-  unquoteDef distℚ-pos-< distℚ-zero distℚ-is-zero distℚ-+ℚʳ = do
+    by-elim-ℚ distℚ-self λ d x →
+      distℚ (x / d) (x / d) ≡⟨ distℚ-common-denom d x x ⟩
+      distℤ x x / d         ≡⟨ ap (_/ d) (ℤ.distℤ-self x) ⟩
+      0 / d                 ≡⟨ ext refl ⟩
+      0                     ∎
+
+    by-elim-ℚ distℚ-zero λ d x y p →
+      let
+        q = distℤ x y / d         ≡˘⟨ distℚ-common-denom d x y ⟩
+            distℚ (x / d) (y / d) ≡⟨ p ⟩
+            0                     ≡⟨ ext refl ⟩
+            0 / d                 ∎
+      in ap (_/ d) (ℤ.distℤ-zero _ _ (from-same-denom q))
+
+    by-elim-ℚ distℚ-triangle λ d x y z →
+      let open Pos Ratio-poset in
+      distℚ (x / d) (z / d)                          =⟨ distℚ-common-denom d x z ⟩
+      distℤ x z / d                                  ≤⟨ common-denom-≤ (ℤ.distℤ-triangle x y z) ⟩
+      (distℤ x y ℤ.+ distℤ y z) / d                  =˘⟨ +ℚ-common-denom d (distℤ x y) (distℤ y z) ⟩
+      (distℤ x y / d) +ℚ (distℤ y z / d)             =˘⟨ ap₂ _+ℚ_ (distℚ-common-denom d x y) (distℚ-common-denom d y z) ⟩
+      distℚ (x / d) (y / d) +ℚ distℚ (y / d) (z / d) ≤∎
+
+  distℚ-pos-< : ∀ {x y} ⦃ _ : Positive x ⦄ → y < x → distℚ x y ≡ x -ℚ y
+  distℚ-+ℚʳ   : ∀ {x y r} → distℚ (x +ℚ r) (y +ℚ r) ≡ distℚ x y
+
+  unquoteDef distℚ-pos-< distℚ-+ℚʳ = do
     by-elim-ℚ distℚ-pos-< λ d x y ⦃ (inc p) ⦄ y/d<x/d →
       distℚ (x / d) (y / d) ≡⟨ distℚ-common-denom d x y ⟩
       ⌜ distℤ x y ⌝ / d     ≡⟨ ap! (ℤ.distℤ-pos-< ⦃ p ⦄ (<-common-denom y/d<x/d)) ⟩
       (x ℤ.- y) / d         ≡˘⟨ -ℚ-common-denom d x y ⟩
       x / d -ℚ y / d        ∎
 
-    by-elim-ℚ distℚ-zero λ d x →
-      distℚ (x / d) (x / d) ≡⟨ distℚ-common-denom d x x ⟩
-      distℤ x x / d         ≡⟨ ap (_/ d) (ℤ.distℤ-zero x) ⟩
-      0 / d                 ≡⟨ ext refl ⟩
-      0                     ∎
-
-    by-elim-ℚ distℚ-is-zero λ d x y p →
-      let
-        q = distℤ x y / d         ≡˘⟨ distℚ-common-denom d x y ⟩
-            distℚ (x / d) (y / d) ≡⟨ p ⟩
-            0                     ≡⟨ ext refl ⟩
-            0 / d                 ∎
-      in ap (_/ d) (ℤ.distℤ-is-zero _ _ (from-same-denom q))
-
     by-elim-ℚ distℚ-+ℚʳ λ d x y r →
       distℚ (x / d +ℚ r / d) (y / d +ℚ r / d) ≡⟨ ap₂ distℚ (+ℚ-common-denom d x r) (+ℚ-common-denom d y r) ⟩
-      distℚ ((x ℤ.+ r) / d)   ((y ℤ.+ r) / d)   ≡⟨ distℚ-common-denom d (x ℤ.+ r) (y ℤ.+ r) ⟩
-      distℤ (x ℤ.+ r) (y ℤ.+ r) / d             ≡⟨ ap (_/ d) (ℤ.distℤ-+ℤʳ x y r) ⟩
+      distℚ ((x ℤ.+ r) / d)   ((y ℤ.+ r) / d) ≡⟨ distℚ-common-denom d (x ℤ.+ r) (y ℤ.+ r) ⟩
+      distℤ (x ℤ.+ r) (y ℤ.+ r) / d           ≡⟨ ap (_/ d) (ℤ.distℤ-+ℤʳ x y r) ⟩
       distℤ x y / d                           ≡˘⟨ distℚ-common-denom d x y ⟩
       distℚ (x / d) (y / d)                   ∎
 
-  distℚ-triangle : ∀ {x y z} → distℚ x z ≤ (distℚ x y +ℚ distℚ y z)
-  unquoteDef distℚ-triangle = by-elim-ℚ distℚ-triangle λ d x y z →
-    let open Pos Ratio-poset in
-    distℚ (x / d) (z / d)                          =⟨ distℚ-common-denom d x z ⟩
-    distℤ x z / d                                  ≤⟨ common-denom-≤ (ℤ.distℤ-triangle x y z) ⟩
-    (distℤ x y ℤ.+ distℤ y z) / d                  =˘⟨ +ℚ-common-denom d (distℤ x y) (distℤ y z) ⟩
-    (distℤ x y / d) +ℚ (distℤ y z / d)             =˘⟨ ap₂ _+ℚ_ (distℚ-common-denom d x y) (distℚ-common-denom d y z) ⟩
-    distℚ (x / d) (y / d) +ℚ distℚ (y / d) (z / d) ≤∎
-
-
   distℚ-+ℚˡ : ∀ {x y r} → distℚ (r +ℚ x) (r +ℚ y) ≡ distℚ x y
   distℚ-+ℚˡ = ap₂ distℚ (+ℚ-commutative _ _) (+ℚ-commutative _ _) ∙ distℚ-+ℚʳ
-
 ```
