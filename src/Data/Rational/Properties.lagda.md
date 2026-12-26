@@ -19,6 +19,7 @@ import Algebra.Ring.Reasoning as Kit
 import Data.Int.Properties as ℤ
 import Data.Int.Order as ℤ
 import Data.Int.Base as ℤ renaming (_+ℤ_ to _+_ ; _-ℤ_ to _-_ ; _*ℤ_ to _*_)
+
 import Order.Reasoning as Pos
 ```
 -->
