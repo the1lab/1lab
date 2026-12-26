@@ -15,7 +15,7 @@ module Algebra.Ring.Reasoning {ℓ} (R : Ring ℓ) where
 
 <!--
 ```agda
-open Ring-on (R .snd) public
+open Ring-on (R .snd) hiding (magma-hlevel) public
 
 private variable
   a b c x y z : ⌞ R ⌟

@@ -349,6 +349,18 @@ minℤ (negsuc x) (pos _)    = negsuc x
 minℤ (negsuc x) (negsuc y) = negsuc (max x y)
 ```
 
+```agda
+absℤ : Int → Int
+absℤ x = pos (abs x)
+
+distℤ : Int → Int → Int
+distℤ x y = absℤ (x -ℤ y)
+
+signum : Int → Int
+signum (pos x)    = 1
+signum (negsuc x) = -1
+```
+
 <!--
 ```agda
 data Positive : Int → Type where
