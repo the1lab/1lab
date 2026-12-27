@@ -38,7 +38,7 @@ associates to every pointed map $f : S^n \to_* S^n$ an integer; we call
 this number the **degree** of $f$.
 
 ```agda
-degree∙ : ∀ n → (Sⁿ (suc n) →∙ Sⁿ (suc n)) → Int
+degree∙ : ∀ n → (S∙ (suc n) →∙ S∙ (suc n)) → Int
 degree∙ n f = πₙSⁿ≃Int n · inc (Ωⁿ≃Sⁿ-map (suc n) · f)
 ```
 
@@ -74,7 +74,7 @@ opaque
   unfolding Ωⁿ≃∙Sⁿ-map
 
   Ωⁿ-suspend-is-Susp-map∙
-    : ∀ {ℓ} (A : Type∙ ℓ) n (f : Sⁿ (suc n) →∙ A)
+    : ∀ {ℓ} (A : Type∙ ℓ) n (f : S∙ (suc n) →∙ A)
     → Ωⁿ≃Sⁿ-map (2 + n) · Susp-map∙ f
     ≡ Ωⁿ-suspend (suc n) _ · (Ωⁿ≃Sⁿ-map (suc n) · f)
   Ωⁿ-suspend-is-Susp-map∙ A n f =
@@ -86,12 +86,12 @@ opaque
       ∎
 
 degree∙-Susp-map∙
-  : ∀ n (f : Sⁿ (suc n) →∙ Sⁿ (suc n))
+  : ∀ n (f : S∙ (suc n) →∙ S∙ (suc n))
   → degree∙ (suc n) (Susp-map∙ f) ≡ degree∙ n f
 degree∙-Susp-map∙ n f =
   πₙSⁿ≃Int (suc n) · ∥_∥₀.inc ⌜ Ωⁿ≃Sⁿ-map (2 + n) · Susp-map∙ f ⌝
-    ≡⟨ ap! (Ωⁿ-suspend-is-Susp-map∙ (Sⁿ (suc n)) n f) ⟩
-  πₙSⁿ≃Int (suc n) · inc (Ωⁿ-suspend (suc n) (Sⁿ (suc n)) · (Ωⁿ≃Sⁿ-map (suc n) · f))
+    ≡⟨ ap! (Ωⁿ-suspend-is-Susp-map∙ (S∙ (suc n)) n f) ⟩
+  πₙSⁿ≃Int (suc n) · inc (Ωⁿ-suspend (suc n) (S∙ (suc n)) · (Ωⁿ≃Sⁿ-map (suc n) · f))
     ≡⟨ πₙSⁿ≃Int-suspend n _ ⟩
   degree∙ n f
     ∎
@@ -108,16 +108,16 @@ opaque
   degree∙-id∙ : ∀ n → degree∙ n id∙ ≡ 1
   degree∙-id∙ zero = refl
   degree∙-id∙ (suc n) =
-    degree∙ (suc n) ⌜ id∙ ⌝                           ≡˘⟨ ap¡ (Susp-map∙-id {A∙ = Sⁿ (suc n)}) ⟩
-    degree∙ (suc n) (Susp-map∙ {A∙ = Sⁿ (suc n)} id∙) ≡⟨ degree∙-Susp-map∙ n id∙ ⟩
+    degree∙ (suc n) ⌜ id∙ ⌝                           ≡˘⟨ ap¡ (Susp-map∙-id {A∙ = S∙ (suc n)}) ⟩
+    degree∙ (suc n) (Susp-map∙ {A∙ = S∙ (suc n)} id∙) ≡⟨ degree∙-Susp-map∙ n id∙ ⟩
     degree∙ n id∙                                     ≡⟨ degree∙-id∙ n ⟩
     1                                                 ∎
 
   degree∙-zero∙ : ∀ n → degree∙ n zero∙ ≡ 0
   degree∙-zero∙ zero = refl
   degree∙-zero∙ (suc n) =
-    degree∙ (suc n) ⌜ zero∙ ⌝                           ≡˘⟨ ap¡ (Susp-map∙-zero {A∙ = Sⁿ (suc n)}) ⟩
-    degree∙ (suc n) (Susp-map∙ {A∙ = Sⁿ (suc n)} zero∙) ≡⟨ degree∙-Susp-map∙ n zero∙ ⟩
+    degree∙ (suc n) ⌜ zero∙ ⌝                           ≡˘⟨ ap¡ (Susp-map∙-zero {A∙ = S∙ (suc n)}) ⟩
+    degree∙ (suc n) (Susp-map∙ {A∙ = S∙ (suc n)} zero∙) ≡⟨ degree∙-Susp-map∙ n zero∙ ⟩
     degree∙ n zero∙                                     ≡⟨ degree∙-zero∙ n ⟩
     0                                                   ∎
 ```
@@ -137,13 +137,13 @@ $(f, q)$ are merely equal.
 ```agda
 Sⁿ-unpoint
   : ∀ n
-  → ∥ (Sⁿ (suc n) →∙ Sⁿ (suc n)) ∥₀
-  → ∥ (⌞ Sⁿ (suc n) ⌟ → ⌞ Sⁿ (suc n) ⌟) ∥₀
+  → ∥ (S∙ (suc n) →∙ S∙ (suc n)) ∥₀
+  → ∥ (S (suc n) → S (suc n)) ∥₀
 Sⁿ-unpoint n = ∥-∥₀-rec (hlevel 2) λ (f , _) → inc f
 
 Sⁿ-unpoint-injective
   : ∀ n f (p q : f north ≡ north)
-  → ∥ Path (Sⁿ (suc n) →∙ Sⁿ (suc n)) (f , p) (f , q) ∥
+  → ∥ Path (S∙ (suc n) →∙ S∙ (suc n)) (f , p) (f , q) ∥
 ```
 
 There are two cases: when $n = 1$, $S^1$ is a [[concrete abelian group]],
@@ -156,7 +156,7 @@ just the set of pointed maps $S^1 \to_* S^1$.
 Sⁿ-unpoint-injective zero f p q = inc (S¹-cohomology.injective refl)
   where
     Sⁿ⁼¹-concrete : ConcreteGroup lzero
-    Sⁿ⁼¹-concrete .B = Sⁿ 1
+    Sⁿ⁼¹-concrete .B = S∙ 1
     Sⁿ⁼¹-concrete .has-is-connected = connected∙
     Sⁿ⁼¹-concrete .has-is-groupoid = Equiv→is-hlevel 3 SuspS⁰≃S¹ S¹-is-groupoid
 
@@ -185,8 +185,8 @@ pointed, so the map `Sⁿ-unpoint`{.Agda} is also surjective, hence an
 ```agda
 Sⁿ-pointed≃unpointed
   : ∀ n
-  → ∥ (Sⁿ (suc n) →∙ Sⁿ (suc n)) ∥₀
-  ≃ ∥ (⌞ Sⁿ (suc n) ⌟ → ⌞ Sⁿ (suc n) ⌟) ∥₀
+  → ∥ (S∙ (suc n) →∙ S∙ (suc n)) ∥₀
+  ≃ ∥ (S (suc n) → S (suc n)) ∥₀
 Sⁿ-pointed≃unpointed n .fst = Sⁿ-unpoint n
 Sⁿ-pointed≃unpointed n .snd = injective-surjective→is-equiv! (inj _ _) surj
   where
@@ -210,7 +210,7 @@ maps, and show that the degree of a pointed map is the degree of its
 underlying unpointed map.
 
 ```agda
-degree : ∀ n → (⌞ Sⁿ (suc n) ⌟ → ⌞ Sⁿ (suc n) ⌟) → Int
+degree : ∀ n → (S (suc n) → S (suc n)) → Int
 degree n f = ∥-∥₀-rec (hlevel 2) (degree∙ n)
   (Equiv.from (Sⁿ-pointed≃unpointed n) (inc f))
 

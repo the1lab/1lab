@@ -11,7 +11,7 @@ open import Homotopy.Space.Suspension
 module Homotopy.Space.Sphere where
 ```
 
-# The -1 and 0 spheres
+# The $-1$ and $0$-spheres
 
 In classical topology, the _topological space_ $S^n$ is typically
 defined as the subspace of $\bb{R}^{n+1}$ consisting of all points
@@ -54,46 +54,48 @@ SuspS⁻¹≃S⁰ = SuspS⁻¹→S⁰ , is-iso→is-equiv iso-pf where
   iso-pf .linv south = refl
 ```
 
-# n-Spheres {defines="sphere"}
+# $n$-Spheres {defines="sphere"}
 
 The spheres of higher dimension can be defined inductively:
 $S^{n + 1} = \Sigma S^n$, that is, suspending the $n$-sphere constructs
-the $n+1$-sphere.
+the $(n+1)$-sphere.
 
 The spheres are essentially indexed by the natural numbers, except that
-we want to start at $-1$ instead of $0$. To remind ourselves of this,
-we name our spheres with a superscript $^{n-1}$:
+we want to start at $-1$ instead of $0$.
 
 ```agda
 Sⁿ⁻¹ : Nat → Type
 Sⁿ⁻¹ zero = S⁻¹
 Sⁿ⁻¹ (suc n) = Susp (Sⁿ⁻¹ n)
+
+S : Nat → Type
+S n = Sⁿ⁻¹ (suc n)
 ```
 
 By convention, the $n$-sphere (for $n \geq 0$) is considered as a
 [[pointed type]] with base point the north pole $N$.
 
 ```agda
-Sⁿ : Nat → Type∙ lzero
-Sⁿ n = Sⁿ⁻¹ (suc n) , north
+S∙ : Nat → Type∙ lzero
+S∙ n = S n , north
 ```
 
 A slightly less trivial example of definitions lining up is the verification
-that `Sⁿ⁻¹ 2` is equivalent to our previous definition of `S¹`:
+that `S 1` is equivalent to our previous definition of `S¹`:
 
 ```agda
-SuspS⁰≃S¹ : Sⁿ⁻¹ 2 ≃ S¹
+SuspS⁰≃S¹ : S 1 ≃ S¹
 SuspS⁰≃S¹ = SuspS⁰→S¹ , is-iso→is-equiv iso-pf where
 ```
 
-In `Sⁿ⁻¹ 2`, we have two point constructors joined by two paths, while in
+In `S 1`, we have two point constructors joined by two paths, while in
 `S¹` we have a single point constructor and a loop. Geometrically, we
-can picture morphing `Sⁿ⁻¹ 2` into `S¹` by squashing one of the meridians
+can picture morphing `S 1` into `S¹` by squashing one of the meridians
 down to a point, thus bringing `N` and `S` together. This intuition leads
 to a definition:
 
 ```agda
-  SuspS⁰→S¹ : Sⁿ⁻¹ 2 → S¹
+  SuspS⁰→S¹ : S 1 → S¹
   SuspS⁰→S¹ north = base
   SuspS⁰→S¹ south = base
   SuspS⁰→S¹ (merid north i) = base
@@ -102,11 +104,11 @@ to a definition:
 
 In the other direction, we send `base` to `N`, and then need to send
 `loop` to some path `N ≡ N`. Since this map should define an equivalence,
-we make it such that loop wraps around the space `Sⁿ 2` by way of traversing
+we make it such that loop wraps around the space `S 1` by way of traversing
 both meridians.
 
 ```agda
-  S¹→SuspS⁰ : S¹ → Sⁿ⁻¹ 2
+  S¹→SuspS⁰ : S¹ → S 1
   S¹→SuspS⁰ base = north
   S¹→SuspS⁰ (loop i) = (merid south ∙ sym (merid north)) i
 ```
@@ -139,10 +141,10 @@ using lemmas on transport in pathspaces. </summary>
 
 <!--
 ```agda
-SuspS⁰→∙S¹ : Sⁿ 1 →∙ S¹∙
+SuspS⁰→∙S¹ : S∙ 1 →∙ S¹∙
 SuspS⁰→∙S¹ = SuspS⁰≃S¹ .fst , refl
 
-SuspS⁰≃∙S¹ : Sⁿ 1 ≃∙ S¹∙
+SuspS⁰≃∙S¹ : S∙ 1 ≃∙ S¹∙
 SuspS⁰≃∙S¹ = SuspS⁰≃S¹ , refl
 ```
 -->

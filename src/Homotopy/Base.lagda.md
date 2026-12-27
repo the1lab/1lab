@@ -258,7 +258,7 @@ the same thing as points of $A$.
 ```agda
 opaque
 
-  Ωⁿ≃∙Sⁿ-map : ∀ {ℓ} {A : Type∙ ℓ} n → Maps∙ (Sⁿ n) A ≃∙ Ωⁿ n A
+  Ωⁿ≃∙Sⁿ-map : ∀ {ℓ} {A : Type∙ ℓ} n → Maps∙ (S∙ n) A ≃∙ Ωⁿ n A
   Ωⁿ≃∙Sⁿ-map {A = A} zero = Iso→Equiv (from , iso to (λ _ → refl) invr) , refl where
     to : A .fst → ((Susp ⊥ , north) →∙ A)
     to x .fst north = A .snd
@@ -273,12 +273,12 @@ opaque
       λ i j → p (~ i ∨ j)
 
   Ωⁿ≃∙Sⁿ-map {A = A} (suc n) =
-    Maps∙ (Σ¹ (Sⁿ n)) A   ≃∙⟨ Σ-map∙≃∙map∙-Ω ⟩
-    Maps∙ (Sⁿ n) (Ωⁿ 1 A) ≃∙⟨ Ωⁿ≃∙Sⁿ-map n ⟩
+    Maps∙ (Σ¹ (S∙ n)) A   ≃∙⟨ Σ-map∙≃∙map∙-Ω ⟩
+    Maps∙ (S∙ n) (Ωⁿ 1 A) ≃∙⟨ Ωⁿ≃∙Sⁿ-map n ⟩
     Ωⁿ n (Ωⁿ 1 A)         ≃∙˘⟨ Ωⁿ-suc _ n ⟩
     Ωⁿ (suc n) A          ≃∙∎
 
-Ωⁿ≃Sⁿ-map : ∀ {ℓ} {A : Type∙ ℓ} n → (Sⁿ n →∙ A) ≃ Ωⁿ n A .fst
+Ωⁿ≃Sⁿ-map : ∀ {ℓ} {A : Type∙ ℓ} n → (S∙ n →∙ A) ≃ Ωⁿ n A .fst
 Ωⁿ≃Sⁿ-map n = Ωⁿ≃∙Sⁿ-map n .fst
 ```
 
@@ -297,7 +297,7 @@ in $A$:
 ```agda
   Ωⁿ≃Sⁿ-map-natural
     : ∀ {ℓ ℓ'} {A : Type∙ ℓ} {B : Type∙ ℓ'} n
-    → (f : A →∙ B) (l : Sⁿ n →∙ A)
+    → (f : A →∙ B) (l : S∙ n →∙ A)
     → Ωⁿ-map n f · (Ωⁿ≃Sⁿ-map n · l) ≡ Ωⁿ≃Sⁿ-map n · (f ∘∙ l)
 ```
 </summary>

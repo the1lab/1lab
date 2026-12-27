@@ -55,12 +55,12 @@ contractible, whence every function out of it is constant.
 ```agda
 hlevel→hubs-and-spokes
   : ∀ {ℓ} {A : Type ℓ} (n : Nat) → is-hlevel A (suc n)
-  → (sph : Sⁿ n .fst → A)
+  → (sph : S n → A)
   → Σ[ hub ∈ A ] (∀ x → sph x ≡ hub)
 
 hubs-and-spokes→hlevel
   : ∀ {ℓ} {A : Type ℓ} (n : Nat)
-  → ((sph : Sⁿ n .fst → A) → Σ[ hub ∈ A ] (∀ x → sph x ≡ hub))
+  → ((sph : S n → A) → Σ[ hub ∈ A ] (∀ x → sph x ≡ hub))
   → is-hlevel A (suc n)
 ```
 
@@ -71,11 +71,11 @@ hlevel→hubs-and-spokes {A = A} (suc n) h =
   helper λ x y → hlevel→hubs-and-spokes n (h x y)
   where
   helper
-    : ((a b : A) → (sph : Sⁿ⁻¹ (1 + n) → a ≡ b) → Σ _ λ hub → ∀ x → sph x ≡ hub)
-    → (sph : Sⁿ⁻¹ (2 + n) → A)
+    : ((a b : A) → (sph : S n → a ≡ b) → Σ _ λ hub → ∀ x → sph x ≡ hub)
+    → (sph : S (1 + n) → A)
     → Σ _ λ hub → ∀ x → sph x ≡ hub
   helper h f = f north , sym ∘ r where
-    r : (x : Sⁿ⁻¹ (2 + n)) → f north ≡ f x
+    r : (x : S (1 + n)) → f north ≡ f x
     r north = refl
     r south = h (f north) (f south) (λ x i → f (merid x i)) .fst
     r (merid x i) j = hcomp (∂ i ∨ ∂ j) λ where
@@ -87,23 +87,23 @@ hlevel→hubs-and-spokes {A = A} (suc n) h =
 
 hubs-and-spokes→hlevel {A = A} zero spheres x y
   = spheres go .snd north ∙ sym (spheres go .snd south) where
-    go : Sⁿ⁻¹ 1 → A
+    go : S 0 → A
     go north = x
     go south = y
 hubs-and-spokes→hlevel {A = A} (suc n) spheres x y =
   hubs-and-spokes→hlevel n $ helper spheres x y where
   helper
-    : ((sph : Sⁿ⁻¹ (2 + n) → A) → Σ _ λ hub → ∀ x → sph x ≡ hub)
+    : ((sph : S (1 + n) → A) → Σ _ λ hub → ∀ x → sph x ≡ hub)
     → ∀ a b
-    → (sph : Sⁿ⁻¹ (1 + n) → a ≡ b)
+    → (sph : S n → a ≡ b)
     → Σ _ λ hub → ∀ x → sph x ≡ hub
   helper h x y f = _ , r  where
-    f' : Sⁿ⁻¹ (2 + n) → A
+    f' : S (1 + n) → A
     f' north = x
     f' south = y
     f' (merid u i) = f u i
 
-    r : (s : Sⁿ⁻¹ (1 + n)) → f s ≡ h f' .snd north ∙ sym (h f' .snd south)
+    r : (s : S n) → f s ≡ h f' .snd north ∙ sym (h f' .snd south)
     r s i j = hcomp (∂ i ∨ ∂ j) λ where
       k (k = i0) → h f' .snd north (~ i ∨ j)
       k (i = i0) → h f' .snd (merid s j) (~ k)
@@ -156,10 +156,10 @@ Trʰ-elim
   → (∀ x → P (inc x))
   → ∀ x → P x
 Trʰ-elim {A = A} {n} P ptrunc pbase = go where
-  module _ (r : Sⁿ n .fst → Trʰ A (1 + n))
-           (w : (x : Sⁿ n .fst) → P (r x))
+  module _ (r : S n → Trʰ A (1 + n))
+           (w : (x : S n) → P (r x))
     where
-      circle : Sⁿ⁻¹ (1 + n) → P (hub r)
+      circle : S n → P (hub r)
       circle x = subst P (spokes r x) (w x)
 
       hub' = hlevel→hubs-and-spokes n (ptrunc (hub r)) circle .fst
