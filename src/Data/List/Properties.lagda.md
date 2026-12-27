@@ -142,7 +142,7 @@ it into a pair of singletons.
 
 <!--
 ```agda
-_ : ∀ {ℓ} {A : n-Type ℓ 2} → is-hlevel (List ∣ A ∣) 5
+_ : ∀ {ℓ} {A : Set ℓ} → is-hlevel (List ∣ A ∣) 5
 _ = hlevel 5
 ```
 -->

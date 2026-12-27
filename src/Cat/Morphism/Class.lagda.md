@@ -104,7 +104,7 @@ module _ {o ℓ} {C : Precategory o ℓ} where
         (cancellable→embedding
           ( (λ h → ext λ f → n-path λ i → h i f)
           , is-iso→is-equiv (iso (λ x i g → ⌞ x i g ⌟)
-              (λ p i j f → n-Type-square {p = refl} {n-path (λ i → ⌞ p i f ⌟)} {λ i → p i f} {refl} refl i j)
+              (λ p i j f → Typeʰ-square {p = refl} {n-path (λ i → ⌞ p i f ⌟)} {λ i → p i f} {refl} refl i j)
               λ h → refl)
           ))
         (is-equiv→is-embedding (Arrows≃ .snd))

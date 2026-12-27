@@ -32,9 +32,9 @@ instance
   Underlying-Type {ℓ} .ℓ-underlying = ℓ
   Underlying-Type .⌞_⌟ x = x
 
-  Underlying-n-Type : ∀ {ℓ n} → Underlying (n-Type ℓ n)
-  Underlying-n-Type {ℓ} .ℓ-underlying = ℓ
-  Underlying-n-Type .⌞_⌟ x = ∣ x ∣
+  Underlying-Typeʰ : ∀ {ℓ n} → Underlying (Typeʰ n ℓ)
+  Underlying-Typeʰ {ℓ} .ℓ-underlying = ℓ
+  Underlying-Typeʰ .⌞_⌟ x = ∣ x ∣
 
   Underlying-prop : Underlying Ω
   Underlying-prop .ℓ-underlying = lzero

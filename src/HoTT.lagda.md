@@ -252,7 +252,7 @@ _ = Σ-assoc
 
 ## Chapter 3: Sets and Logic
 
-### 3.1: Sets and n-types
+### 3.1: Sets and $n$-types
 
 <!--
 ```agda
@@ -689,16 +689,16 @@ _ = T²≃S¹×S¹
 
 * Exercise 6.3: `T²≃S¹×S¹`{.Agda}
 
-## Chapter 7: Homotopy n-types
+## Chapter 7: Homotopy $n$-types
 
-### 7.1: Definition of n-types
+### 7.1: Definition of $n$-types
 
 <!--
 ```agda
 _ = is-hlevel
 _ = retract→is-hlevel
 _ = Π-is-hlevel
-_ = n-Type-is-hlevel
+_ = Typeʰ-is-hlevel
 ```
 -->
 
@@ -709,7 +709,7 @@ _ = n-Type-is-hlevel
 * Theorem 7.1.8: `Σ-is-hlevel`{.Agda}
 * Theorem 7.1.9: `Π-is-hlevel`{.Agda}
 * Theorem 7.1.10: `is-hlevel-is-prop`{.Agda}
-* Theorem 7.1.11: `n-Type-is-hlevel`{.Agda}
+* Theorem 7.1.11: `Typeʰ-is-hlevel`{.Agda}
 
 ### 7.2: Uniqueness of identity proofs and Hedberg's theorem
 

@@ -337,7 +337,7 @@ xs)$ has to be truncated.
   finset-mem x (∷-dup y xs i) .is-tr = is-prop→pathp
     (λ i → is-prop-is-prop {A = dup (x ≡ᵢ y) ⌞ finset-mem x xs ⌟ i}) squash squash i
   finset-mem x (squash xs ys p q i j) =
-    n-Type-is-hlevel 1
+    Typeʰ-is-hlevel 1
       (finset-mem x xs) (finset-mem x ys)
       (λ i → finset-mem x (p i)) (λ i → finset-mem x (q i)) i j
 

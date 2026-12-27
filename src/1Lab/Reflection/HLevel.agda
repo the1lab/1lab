@@ -106,7 +106,7 @@ record hlevel-projection (proj : Name) : Type where
     --
     -- In most cases, this will be a constant function returning a pure
     -- literal natural number; the extra generality is needed in e.g.
-    -- 'hlevel-proj-n-type' below.
+    -- 'hlevel-proj-Typeʰ' below.
 
 
 {-
@@ -193,13 +193,13 @@ first-visible (_ ∷ as) = first-visible as
 first-visible [] = typeError []
 
 instance
-  hlevel-proj-n-type : hlevel-projection (quote n-Type.∣_∣)
-  hlevel-proj-n-type .has-level = quote n-Type.is-tr
-  hlevel-proj-n-type .get-level ty = do
-    def (quote n-Type) (ell v∷ lv't v∷ []) ← reduce ty
-      where _ → typeError $ "Type of thing isn't n-Type, it is " ∷ termErr ty ∷ []
+  hlevel-proj-Typeʰ : hlevel-projection (quote Typeʰ.∣_∣)
+  hlevel-proj-Typeʰ .has-level = quote Typeʰ.is-tr
+  hlevel-proj-Typeʰ .get-level ty = do
+    def (quote Typeʰ) (lv't v∷ ell v∷ []) ← reduce ty
+      where _ → typeError $ "Type of thing isn't Typeʰ, it is " ∷ termErr ty ∷ []
     normalise lv't
-  hlevel-proj-n-type .get-argument = first-visible
+  hlevel-proj-Typeʰ .get-argument = first-visible
 
 instance
   H-Level-projection
@@ -208,8 +208,8 @@ instance
     → H-Level A n
   H-Level-projection {inst = inst} = hlevel-instance inst
 
-  H-Level-n-Type : ∀ {ℓ n k} ⦃ _ : suc n ≤ k ⦄ → H-Level (n-Type ℓ n) k
-  H-Level-n-Type {n = n} {k} ⦃ le ⦄ = hlevel-instance (is-hlevel-le (suc n) k le (n-Type-is-hlevel n))
+  H-Level-Typeʰ : ∀ {ℓ n k} ⦃ _ : suc n ≤ k ⦄ → H-Level (Typeʰ n ℓ) k
+  H-Level-Typeʰ {n = n} {k} ⦃ le ⦄ = hlevel-instance (is-hlevel-le (suc n) k le (Typeʰ-is-hlevel n))
 
   h-level-is-prop : ∀ {ℓ} {A : Type ℓ} {n : Nat} ⦃ _ : 1 ≤ n ⦄ → H-Level (is-prop A) n
   h-level-is-prop {n = suc n} = hlevel-instance (is-prop→is-hlevel-suc is-prop-is-prop)
@@ -223,7 +223,7 @@ instance
 
 open Data.Nat.Base using (Leq-zero ; Leq-suc-suc ; Leq-refl ; Leq-sucr) public
 
-private module _ {ℓ} {A : n-Type ℓ 2} {B : ∣ A ∣ → n-Type ℓ 3} where
+private module _ {ℓ} {A : Set ℓ} {B : ∣ A ∣ → Groupoid ℓ} where
   some-def = ∣ A ∣
 
   _ : is-hlevel (∣ A ∣ → ∣ A ∣) 2
@@ -241,13 +241,13 @@ private module _ {ℓ} {A : n-Type ℓ 2} {B : ∣ A ∣ → n-Type ℓ 3} where
   _ : is-hlevel ∣ A ∣ 2
   _ = hlevel 2
 
-  _ : ∀ n → is-hlevel (n-Type ℓ n) (suc n)
+  _ : ∀ n → is-hlevel (Typeʰ n ℓ) (suc n)
   _ = λ n → hlevel (suc n)
 
-  _ : ∀ n (x : n-Type ℓ n) → is-hlevel ∣ x ∣ (2 + n)
+  _ : ∀ n (x : Typeʰ n ℓ) → is-hlevel ∣ x ∣ (2 + n)
   _ = λ n x → hlevel (2 + n)
 
-  _ : ∀ k {ℓ} {A : n-Type ℓ k} → is-hlevel ∣ A ∣ (4 + k)
+  _ : ∀ k {ℓ} {A : Typeʰ k ℓ} → is-hlevel ∣ A ∣ (4 + k)
   _ = λ k → hlevel (4 + k)
 
   _ : ∀ {ℓ} {A : Type ℓ} → is-prop ((x : A) → is-prop A)
@@ -270,7 +270,7 @@ helper functions which simplify use sites by hiding the repetitive
 (hlevel n) arguments.
 -}
 
-el! : ∀ {ℓ} (A : Type ℓ) {n} ⦃ hl : H-Level A n ⦄ → n-Type ℓ n
+el! : ∀ {ℓ} (A : Type ℓ) {n} ⦃ hl : H-Level A n ⦄ → Typeʰ n ℓ
 el! A .∣_∣ = A
 el! A {n} .is-tr = hlevel n
 

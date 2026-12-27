@@ -254,7 +254,7 @@ definition by instead mapping into $(1+n)\text{-}\ty$, which _is_ a
 $(2+n)$-type.
 
 ```agda
-  code : (x : A) (y' : n-Tr A (2 + n)) → n-Type _ (suc n)
+  code : (x : A) (y' : n-Tr A (2 + n)) → Typeʰ (suc n) _
   code x = n-Tr-rec! λ y' → el! (n-Tr (Path A x y') (suc n))
 ```
 

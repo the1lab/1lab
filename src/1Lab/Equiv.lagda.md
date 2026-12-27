@@ -1221,6 +1221,15 @@ subst≃ {A = A} {P = P} x = Iso→Equiv (to , iso from invr invl)
 
 <!--
 ```agda
+e⁻¹-is-involutive : (e : A ≃ B) → e e⁻¹ e⁻¹ ≡ e
+e⁻¹-is-involutive e = Σ-path refl (is-equiv-is-prop _ _ _)
+
+e⁻¹-is-equiv : is-equiv (_e⁻¹ {A = A} {B = B})
+e⁻¹-is-equiv = is-iso→is-equiv (iso _e⁻¹ e⁻¹-is-involutive e⁻¹-is-involutive)
+
+e⁻¹≃ : (A ≃ B) ≃ (B ≃ A)
+e⁻¹≃ = _e⁻¹ , e⁻¹-is-equiv
+
 is-equiv≃fibre-is-contr
   : ∀ {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'}
   → {f : A → B}

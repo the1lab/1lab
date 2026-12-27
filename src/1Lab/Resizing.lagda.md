@@ -205,7 +205,7 @@ instance abstract
     (λ r → el ∣ r ∣ (r .is-tr))
     (λ r → el ∣ r ∣ (r .is-tr))
     (λ x → Ω-ua id id)
-    (n-Type-is-hlevel {lzero} 1)
+    (Typeʰ-is-hlevel {lzero} 1)
 ```
 
 <!--
