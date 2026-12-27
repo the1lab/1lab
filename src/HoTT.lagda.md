@@ -733,15 +733,15 @@ _ = hlevel→hubs-and-spokes
 
 <!--
 ```agda
-_ = n-Tr-is-hlevel
-_ = n-Tr-elim
-_ = n-Tr-path-equiv
+_ = Trʰ-is-hlevel
+_ = Trʰ-elim
+_ = Trʰ-path-equiv
 ```
 -->
 
-* Lemma 7.3.1: `n-Tr-is-hlevel`{.Agda}
-* Lemma 7.3.2: `n-Tr-elim`{.Agda}
-* Theorem 7.3.12: `n-Tr-path-equiv`{.Agda}
+* Lemma 7.3.1: `Trʰ-is-hlevel`{.Agda}
+* Lemma 7.3.2: `Trʰ-elim`{.Agda}
+* Theorem 7.3.12: `Trʰ-path-equiv`{.Agda}
 
 ### 7.5: Connectedness
 

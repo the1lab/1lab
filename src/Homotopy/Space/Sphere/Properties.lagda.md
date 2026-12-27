@@ -65,7 +65,7 @@ number $1$ by computation.
 
 ```agda
 private opaque
-  unfolding conj conj-refl π₂S²≅ℤ ΩΣG≃G n-Tr-Ω¹ Ω¹-ap
+  unfolding conj conj-refl π₂S²≅ℤ ΩΣG≃G Trʰ-Ω¹ Ω¹-ap
 
   gen : Path (Path ⌞ Sⁿ 2 ⌟ north north) refl refl
   gen i j = hcomp (∂ i ∨ ∂ j) λ where
@@ -193,26 +193,26 @@ up to truncation inclusion.
 
 ```agda
 opaque
-  Sⁿ-stability-n-Tr
+  Sⁿ-stability-Trʰ
     : ∀ n k (p : suc k ≤ (suc n + suc n))
-    → n-Tr∙ (Sⁿ (1 + n)) (suc k) ≃∙ n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (suc k)
-  Sⁿ-stability-n-Tr n k p =
-    n-Tr∙ (Sⁿ (1 + n)) (suc k)
-      ≃∙˘⟨ n-Tr-Tr (≤-peel p) , refl ⟩
-    n-Tr∙ (n-Tr∙ (Sⁿ (1 + n)) (suc n + suc n)) (suc k)
-      ≃∙⟨ (let e , p = freudenthal-equivalence {A∙ = Sⁿ (suc n)} n (Sⁿ⁻¹-is-connected (2 + n)) in n-Tr-ap {n = k} e , ap n-Tr.inc p) ⟩
-    n-Tr∙ (n-Tr∙ (Ω¹ (Σ¹ (Sⁿ (1 + n)))) (suc n + suc n)) (suc k)
+    → Trʰ∙ (Sⁿ (1 + n)) (suc k) ≃∙ Trʰ∙ (Ω¹ (Sⁿ (2 + n))) (suc k)
+  Sⁿ-stability-Trʰ n k p =
+    Trʰ∙ (Sⁿ (1 + n)) (suc k)
+      ≃∙˘⟨ Trʰ-Tr (≤-peel p) , refl ⟩
+    Trʰ∙ (Trʰ∙ (Sⁿ (1 + n)) (suc n + suc n)) (suc k)
+      ≃∙⟨ (let e , p = freudenthal-equivalence {A∙ = Sⁿ (suc n)} n (Sⁿ⁻¹-is-connected (2 + n)) in Trʰ-ap {n = k} e , ap Trʰ.inc p) ⟩
+    Trʰ∙ (Trʰ∙ (Ω¹ (Σ¹ (Sⁿ (1 + n)))) (suc n + suc n)) (suc k)
       ≃∙⟨⟩
-    n-Tr∙ (n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (suc n + suc n)) (suc k)
-      ≃∙⟨ n-Tr-Tr (≤-peel p) , refl ⟩
-    n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (suc k)
+    Trʰ∙ (Trʰ∙ (Ω¹ (Sⁿ (2 + n))) (suc n + suc n)) (suc k)
+      ≃∙⟨ Trʰ-Tr (≤-peel p) , refl ⟩
+    Trʰ∙ (Ω¹ (Sⁿ (2 + n))) (suc k)
       ≃∙∎
 
-  Sⁿ-stability-n-Tr-suspend
+  Sⁿ-stability-Trʰ-suspend
     : ∀ n k (p : suc k ≤ (suc n + suc n))
-    → Equiv∙.to∙ (Sⁿ-stability-n-Tr n k p) ∘∙ inc∙
+    → Equiv∙.to∙ (Sⁿ-stability-Trʰ n k p) ∘∙ inc∙
     ≡ inc∙ ∘∙ suspend∙ (Sⁿ (1 + n))
-  Sⁿ-stability-n-Tr-suspend n k p = homogeneous-funext∙ λ _ → refl
+  Sⁿ-stability-Trʰ-suspend n k p = homogeneous-funext∙ λ _ → refl
 ```
 
 Thus, by swapping loop spaces and truncations, we obtain
@@ -238,13 +238,13 @@ module _ n k (p : suc k ≤ n + n) where
     Sⁿ-stability =
       ⌞ πₙ₊₁ (1 + k) (Sⁿ (2 + n)) ⌟
         ≃⟨ πₙ-def (Sⁿ (2 + n)) (1 + k) .fst ⟩
-      ⌞ Ωⁿ (2 + k) (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) ⌟
-        ≃⟨ Ωⁿ-suc (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) (1 + k) .fst ⟩
-      ⌞ Ωⁿ (1 + k) (Ω¹ (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟
-        ≃˘⟨ Ωⁿ-ap (1 + k) (n-Tr-Ω¹ (Sⁿ (2 + n)) (k + 2)) .fst ⟩
-      ⌞ Ωⁿ (1 + k) (n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (1 + k + 2)) ⌟
-        ≃˘⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-n-Tr n (k + 2) p') .fst ⟩
-      ⌞ Ωⁿ (1 + k) (n-Tr∙ (Sⁿ (1 + n)) (1 + k + 2)) ⌟
+      ⌞ Ωⁿ (2 + k) (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2)) ⌟
+        ≃⟨ Ωⁿ-suc (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2)) (1 + k) .fst ⟩
+      ⌞ Ωⁿ (1 + k) (Ω¹ (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟
+        ≃˘⟨ Ωⁿ-ap (1 + k) (Trʰ-Ω¹ (Sⁿ (2 + n)) (k + 2)) .fst ⟩
+      ⌞ Ωⁿ (1 + k) (Trʰ∙ (Ω¹ (Sⁿ (2 + n))) (1 + k + 2)) ⌟
+        ≃˘⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-Trʰ n (k + 2) p') .fst ⟩
+      ⌞ Ωⁿ (1 + k) (Trʰ∙ (Sⁿ (1 + n)) (1 + k + 2)) ⌟
         ≃˘⟨ πₙ-def (Sⁿ (1 + n)) k .fst ⟩
       ⌞ πₙ₊₁ k (Sⁿ (1 + n)) ⌟
         ≃∎
@@ -276,27 +276,27 @@ of the equivalence above, which we express as an annoying chain of
         ⌞ πₙ₊₁ k (Sⁿ (1 + n)) ⌟ ,
           inc l
             ≃∙⟨ πₙ-def (Sⁿ (1 + n)) k .fst , πₙ-def-inc _ k l ⟩
-        ⌞ Ωⁿ (1 + k) (n-Tr∙ (Sⁿ (1 + n)) (1 + k + 2)) ⌟ ,
+        ⌞ Ωⁿ (1 + k) (Trʰ∙ (Sⁿ (1 + n)) (1 + k + 2)) ⌟ ,
           Ωⁿ-map (1 + k) inc∙ · l
-            ≃∙⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-n-Tr n (k + 2) p') .fst
-              , (Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (Sⁿ-stability-n-Tr n (k + 2) p')) inc∙ ·ₚ l)
-              ∙ ap (λ x → Ωⁿ-map (1 + k) x · l) (Sⁿ-stability-n-Tr-suspend n (k + 2) p') ⟩
-        ⌞ Ωⁿ (1 + k) (n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (1 + k + 2)) ⌟ ,
+            ≃∙⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-Trʰ n (k + 2) p') .fst
+              , (Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (Sⁿ-stability-Trʰ n (k + 2) p')) inc∙ ·ₚ l)
+              ∙ ap (λ x → Ωⁿ-map (1 + k) x · l) (Sⁿ-stability-Trʰ-suspend n (k + 2) p') ⟩
+        ⌞ Ωⁿ (1 + k) (Trʰ∙ (Ω¹ (Sⁿ (2 + n))) (1 + k + 2)) ⌟ ,
           Ωⁿ-map (1 + k) (inc∙ ∘∙ suspend∙ _) · l
-            ≃∙⟨ Ωⁿ-ap (1 + k) (n-Tr-Ω¹ (Sⁿ (2 + n)) (k + 2)) .fst
-              , Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (n-Tr-Ω¹ _ (k + 2))) _ ·ₚ l ⟩
-        ⌞ Ωⁿ (1 + k) (Ω¹ (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟ ,
-          Ωⁿ-map (1 + k) (Equiv∙.to∙ (n-Tr-Ω¹ _ (k + 2)) ∘∙ inc∙ ∘∙ suspend∙ _) · l
+            ≃∙⟨ Ωⁿ-ap (1 + k) (Trʰ-Ω¹ (Sⁿ (2 + n)) (k + 2)) .fst
+              , Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (Trʰ-Ω¹ _ (k + 2))) _ ·ₚ l ⟩
+        ⌞ Ωⁿ (1 + k) (Ω¹ (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟ ,
+          Ωⁿ-map (1 + k) (Equiv∙.to∙ (Trʰ-Ω¹ _ (k + 2)) ∘∙ inc∙ ∘∙ suspend∙ _) · l
             ≃∙⟨ id≃
               , ap (λ x → Ωⁿ-map (1 + k) x · l)
-                ( sym (∘∙-assoc (Equiv∙.to∙ (n-Tr-Ω¹ _ (k + 2))) inc∙ (suspend∙ _))
-                ∙ ap (_∘∙ suspend∙ _) (n-Tr-Ω¹-inc _ (k + 2)))
+                ( sym (∘∙-assoc (Equiv∙.to∙ (Trʰ-Ω¹ _ (k + 2))) inc∙ (suspend∙ _))
+                ∙ ap (_∘∙ suspend∙ _) (Trʰ-Ω¹-inc _ (k + 2)))
               ∙ sym (Ωⁿ-map-∘ (1 + k) _ _ ·ₚ l) ⟩
-        ⌞ Ωⁿ (1 + k) (Ω¹ (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟ ,
+        ⌞ Ωⁿ (1 + k) (Ω¹ (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟ ,
           Ωⁿ-map (1 + k) (Ω¹-map inc∙) · (Ωⁿ-map (1 + k) (suspend∙ _) · l)
-            ≃∙˘⟨ Ωⁿ-suc (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) (1 + k) .fst
+            ≃∙˘⟨ Ωⁿ-suc (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2)) (1 + k) .fst
                , Ω-suc-natural (1 + k) inc∙ ·ₚ _ ⟩
-        ⌞ Ωⁿ (2 + k) (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) ⌟ ,
+        ⌞ Ωⁿ (2 + k) (Trʰ∙ (Sⁿ (2 + n)) (2 + k + 2)) ⌟ ,
           Ωⁿ-map (2 + k) inc∙ · (Ωⁿ-suspend (suc k) (Sⁿ (suc n)) · l)
             ≃∙˘⟨ πₙ-def (Sⁿ (2 + n)) (1 + k) .fst
                , πₙ-def-inc _ (suc k) _ ⟩

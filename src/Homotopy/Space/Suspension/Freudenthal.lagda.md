@@ -45,7 +45,7 @@ $$\| A \|_{2(n - 1)} \simeq \| \Loop \Susp A \|_{2(n - 1)}$$.
 -- unless it's all together like this :(
 module freudenthal {ℓ} (A∙@(A , a₀) : Type∙ ℓ) (n : Nat) (conn : is-n-connected A (2 + n)) (let 2n = (suc n) + (suc n)) where
   ∥_∥₂ₙ : ∀ {ℓ} → Type ℓ → Type ℓ
-  ∥ A ∥₂ₙ = n-Tr A 2n
+  ∥ A ∥₂ₙ = Trʰ A 2n
 ```
 -->
 
@@ -86,7 +86,7 @@ can easily arrange for those steps to cancel in this case.
       n n conn conn (λ x y → hlevel 2n)
       (λ a q → inc (a , ∙-invr (merid a) ∙ sym (∙-invr (merid a₀)) ∙ q))
       (λ a q → inc (a , q))
-      (funext λ x → ap (λ e → n-Tr.inc {n = 2n} (a₀ , e))
+      (funext λ x → ap (λ e → Trʰ.inc {n = 2n} (a₀ , e))
         (∙-cancell (sym (∙-invr (merid a₀))) x))
 ```
 
@@ -114,7 +114,7 @@ so we are done.
         (λ _ → a₀) (suc n) (point-is-n-connected a₀ n conn)
         (λ x → hlevel (suc n))
 
-      it : ∀ a (t : n-Tr (fibre (suspend A∙) p) 2n)
+      it : ∀ a (t : Trʰ (fibre (suspend A∙) p) 2n)
           → is-contr (fibre (fwd p a₀) t)
       it = elim! λ _ x q →
         subst (λ e → is-contr (fibre e (inc (x , q)))) {x = id} {y = _}
@@ -179,13 +179,13 @@ is showing $\operatorname{encode}(\rm{south}, \merid{a})$ is $(a,
   encode-paths : ∀ p (c : ∥ fibre merid p ∥₂ₙ) → encode south p ≡ c
   encode-paths p = elim! λ a → J (λ p r → encode south p ≡ inc (a , r))
     let
-      gp i = n-Tr (fibre (interpolate a i) (λ j → merid a (i ∧ j))) 2n
+      gp i = Trʰ (fibre (interpolate a i) (λ j → merid a (i ∧ j))) 2n
 
       rem₁ =
         wc.elim refl a a₀ (∙-invr (merid a₀))
           ≡⟨ happly (wc.β₁ refl a) (∙-invr (merid a₀)) ⟩
         inc (a , ∙-invr (merid a) ∙ sym (∙-invr (merid a₀)) ∙ ∙-invr (merid a₀))
-          ≡⟨ ap (λ e → n-Tr.inc (a , e)) (∙-elimr (∙-invl (∙-invr (merid a₀)))) ⟩
+          ≡⟨ ap (λ e → Trʰ.inc (a , e)) (∙-elimr (∙-invl (∙-invr (merid a₀)))) ⟩
         inc (a , ∙-invr (merid a))
           ∎
 
@@ -228,9 +228,9 @@ module
     merid-is-n-connected
 
   freudenthal-equivalence
-    : n-Tr∙ A∙ (suc n + suc n) ≃∙ n-Tr∙ (Ωⁿ 1 (Σ¹ A∙)) (suc n + suc n)
+    : Trʰ∙ A∙ (suc n + suc n) ≃∙ Trʰ∙ (Ωⁿ 1 (Σ¹ A∙)) (suc n + suc n)
   freudenthal-equivalence .fst .fst = _
   freudenthal-equivalence .fst .snd = is-n-connected-map→is-equiv-tr
     _ _ suspend-is-n-connected
-  freudenthal-equivalence .snd = ap n-Tr.inc (∙-invr (merid a₀))
+  freudenthal-equivalence .snd = ap Trʰ.inc (∙-invr (merid a₀))
 ```
