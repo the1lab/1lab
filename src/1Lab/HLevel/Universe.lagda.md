@@ -45,7 +45,7 @@ $n$-types is a $(n+1)$-type in $\ell+1$. That means: the universe of
 propositions is a set, the universe of sets is a groupoid, the universe
 of groupoids is a bigroupoid, and so on.
 
-::: warning
+::: terminology
 The terminological warning given when introducing [[h-levels]] bears
 repeating here: a type of h-level $n$ is an **$(n-2)$-type**, not an
 $n$-type.

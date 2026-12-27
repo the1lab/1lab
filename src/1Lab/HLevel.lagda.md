@@ -173,7 +173,7 @@ is-groupoid : ∀ {ℓ} → Type ℓ → Type ℓ
 is-groupoid A = is-hlevel A 3
 ```
 
-::: warning
+::: terminology
 The traditional numbering for h-levels says that the *sets* are at level
 zero, and that the propositions and contractible types are at negative
 levels (-1 and -2, respectively). While there is no *mathematical*
