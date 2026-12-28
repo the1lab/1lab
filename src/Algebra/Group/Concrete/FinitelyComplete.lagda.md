@@ -44,7 +44,7 @@ groupoids!
 Direct-product-concrete : ConcreteGroup ℓ → ConcreteGroup ℓ → ConcreteGroup ℓ
 Direct-product-concrete G H .B = B G ×∙ B H
 Direct-product-concrete G H .has-is-connected = is-connected→is-connected∙ $
-  ×-is-n-connected 2
+  ×-is-connectedʰ 2
     (is-connected∙→is-connected (G .has-is-connected))
     (is-connected∙→is-connected (H .has-is-connected))
 Direct-product-concrete G H .has-is-groupoid = ×-is-hlevel 3
@@ -79,6 +79,6 @@ Similarly, the [[terminal]] concrete group is just the unit type.
 ```agda
 Terminal-concrete : ConcreteGroup ℓ
 Terminal-concrete .B = Lift _ ⊤ , _
-Terminal-concrete .has-is-connected = is-connected→is-connected∙ (n-connected 2)
+Terminal-concrete .has-is-connected = is-connected→is-connected∙ (connectedʰ 2)
 Terminal-concrete .has-is-groupoid = hlevel 3
 ```

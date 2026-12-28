@@ -31,7 +31,7 @@ homotopy groups below $1 + n$.
 ```agda
 Susp-is-connected
   : ∀ {ℓ} {A : Type ℓ} n
-  → is-n-connected A n → is-n-connected (Susp A) (suc n)
+  → is-connectedʰ A n → is-connectedʰ (Susp A) (suc n)
 Susp-is-connected 0 a-conn = inc north
 Susp-is-connected 1 a-conn = ∥-∥-out! do
   pt ← a-conn
@@ -42,7 +42,7 @@ Susp-is-connected 1 a-conn = ∥-∥-out! do
       (inc refl) (inc (sym (merid pt))) i
 Susp-is-connected {A = A} (suc (suc n)) a-conn =
   Trʰ-elim
-    (λ _ → is-n-connected (Susp A) (3 + n))
+    (λ _ → is-connectedʰ (Susp A) (3 + n))
     (λ _ → is-prop→is-hlevel-suc {n = suc n} (hlevel 1))
     (λ x → contr (inc north) (Trʰ-elim _ (λ _ → is-hlevel-suc (2 + n) (Trʰ-is-hlevel (2 + n) _ _))
       (Susp-elim _ refl (ap Trʰ.inc (merid x)) λ pt →
@@ -50,10 +50,10 @@ Susp-is-connected {A = A} (suc (suc n)) a-conn =
     (conn' .centre)
   where
     conn' : is-contr (Trʰ A (2 + n))
-    conn' = is-n-connected-Tr (1 + n) a-conn
+    conn' = is-connectedʰ-Tr (1 + n) a-conn
 
     rem₁ : is-equiv λ b a → b
-    rem₁ = is-n-connected→n-type-const
+    rem₁ = n-connected→n-type-const
       {B = Trʰ.inc {n = 3 + n} north ≡ inc south} {A = A}
       (suc n) (hlevel (2 + n)) a-conn
 
@@ -65,7 +65,7 @@ As a direct corollary, the $n$-sphere is $(n-1)$-connected (remember that our
 indices are offset by 2).
 
 ```agda
-Sⁿ⁻¹-is-connected : ∀ n → is-n-connected (Sⁿ⁻¹ n) n
+Sⁿ⁻¹-is-connected : ∀ n → is-connectedʰ (Sⁿ⁻¹ n) n
 Sⁿ⁻¹-is-connected zero = _
 Sⁿ⁻¹-is-connected (suc n) = Susp-is-connected n (Sⁿ⁻¹-is-connected n)
 ```

@@ -35,25 +35,25 @@ $n$-connected is contractible.
 
 We give definitions in terms of the [[propositional truncation]] and
 [[set truncation]] for the lower levels, and then defer to the general
-"hubs and spokes" truncation.  Note that our indices are offset by 2,
-just like [[h-levels]].
+"hubs and spokes" truncation.  Note that our indices are offset by 2 in
+the code, just like [[h-levels]].
 
 ```agda
-is-n-connected : ∀ {ℓ} → Type ℓ → Nat → Type _
-is-n-connected A zero = Lift _ ⊤
-is-n-connected A (suc zero) = ∥ A ∥
-is-n-connected A (suc (suc zero)) = is-contr ∥ A ∥₀
-is-n-connected A n@(suc (suc (suc _))) = is-contr (Trʰ A n)
+is-connectedʰ : ∀ {ℓ} → Type ℓ → Nat → Type _
+is-connectedʰ A zero = Lift _ ⊤
+is-connectedʰ A (suc zero) = ∥ A ∥
+is-connectedʰ A (suc (suc zero)) = is-contr ∥ A ∥₀
+is-connectedʰ A n@(suc (suc (suc _))) = is-contr (Trʰ A n)
 ```
 
 Being $n$-connected is a proposition:
 
 ```agda
-is-n-connected-is-prop : (n : Nat) → is-prop (is-n-connected A n)
-is-n-connected-is-prop 0 _ _ = refl
-is-n-connected-is-prop 1     = is-prop-∥-∥
-is-n-connected-is-prop 2     = is-contr-is-prop
-is-n-connected-is-prop (suc (suc (suc n))) = is-contr-is-prop
+is-connectedʰ-is-prop : (n : Nat) → is-prop (is-connectedʰ A n)
+is-connectedʰ-is-prop 0 _ _ = refl
+is-connectedʰ-is-prop 1     = is-prop-∥-∥
+is-connectedʰ-is-prop 2     = is-contr-is-prop
+is-connectedʰ-is-prop (suc (suc (suc n))) = is-contr-is-prop
 ```
 
 For short, we say that a type is **connected** if it is $0$-connected, and
@@ -61,10 +61,10 @@ For short, we say that a type is **connected** if it is $0$-connected, and
 
 ```agda
 is-connected : ∀ {ℓ} → Type ℓ → Type _
-is-connected A = is-n-connected A 2
+is-connected A = is-connectedʰ A 2
 
 is-simply-connected : ∀ {ℓ} → Type ℓ → Type _
-is-simply-connected A = is-n-connected A 3
+is-simply-connected A = is-connectedʰ A 3
 ```
 
 :::{.definition #connected-map}
@@ -72,8 +72,8 @@ Furthermore, we say that a map is $n$-connected if all of its [[fibres]] are
 $n$-connected.
 
 ```agda
-is-n-connected-map : (A → B) → Nat → Type _
-is-n-connected-map f n = ∀ x → is-n-connected (fibre f x) n
+is-connected-mapʰ : (A → B) → Nat → Type _
+is-connected-mapʰ f n = ∀ x → is-connectedʰ (fibre f x) n
 ```
 :::
 
@@ -157,41 +157,41 @@ As a property of types, $n$-connectedness enjoys closure properties very
 similar to those of $n$-truncatedness; and we establish them in much the
 same way, by proving that $n$-connectedness is preserved by retractions.
 
-However, the definition of `is-n-connected`{.Agda}, which uses the
+However, the definition of `is-connectedʰ`{.Agda}, which uses the
 explicit constructions of truncations for the base cases, is slightly
-annoying to work when $n$ is arbitrary: that's the trade-off for it
+annoying to work with when $n$ is arbitrary: that's the trade-off for it
 being easy to work with when $n$ is a known, and usually small, number.
-Therefore, we prove the following lemma by the recursion, establishing
-that the notion of connectedness could very well have been defined using
-the general $n$-truncation uniformly.
+Therefore, we prove the following lemma establishing that the notion of
+connectedness could very well have been defined using the general
+$n$-truncation uniformly.
 
 ```agda
-is-n-connected-Tr : ∀ {ℓ} {A : Type ℓ} n → is-n-connected A (suc n) → is-contr (Trʰ A (suc n))
-is-n-connected-Tr zero a-conn = ∥-∥-out! do
+is-connectedʰ-Tr : ∀ {ℓ} {A : Type ℓ} n → is-connectedʰ A (suc n) → is-contr (Trʰ A (suc n))
+is-connectedʰ-Tr zero a-conn = ∥-∥-out! do
   pt ← a-conn
   pure $ contr (inc pt) (λ x → Trʰ-is-hlevel 0 _ _)
-is-n-connected-Tr (suc zero) a-conn =
+is-connectedʰ-Tr (suc zero) a-conn =
   retract→is-hlevel 0
     (∥-∥₀-rec (Trʰ-is-hlevel 1) inc)
     (Trʰ-rec squash inc)
     (Trʰ-elim _ (λ _ → is-prop→is-set (Trʰ-is-hlevel 1 _ _)) λ _ → refl)
     a-conn
-is-n-connected-Tr (suc (suc n)) a-conn = a-conn
+is-connectedʰ-Tr (suc (suc n)) a-conn = a-conn
 ```
 
 <!--
 ```agda
-is-n-connected-Tr-is-equiv : ∀ {ℓ} {A : Type ℓ} n → is-equiv (is-n-connected-Tr {A = A} n)
-is-n-connected-Tr-is-equiv {A = A} n = prop-ext (is-n-connected-is-prop _) (hlevel 1) _ (from n) .snd where
-  from : ∀ n → is-contr (Trʰ A (suc n)) → is-n-connected A (suc n)
+is-connectedʰ-Tr-is-equiv : ∀ {ℓ} {A : Type ℓ} n → is-equiv (is-connectedʰ-Tr {A = A} n)
+is-connectedʰ-Tr-is-equiv {A = A} n = prop-ext (is-connectedʰ-is-prop _) (hlevel 1) _ (from n) .snd where
+  from : ∀ n → is-contr (Trʰ A (suc n)) → is-connectedʰ A (suc n)
   from zero c = Trʰ-rec! inc (c .centre)
   from (suc zero) = retract→is-hlevel 0 (Trʰ-rec! inc)
     (∥-∥₀-rec (Trʰ-is-hlevel 1) inc)
     (∥-∥₀-elim (λ _ → is-prop→is-set (squash _ _)) λ _ → refl)
   from (suc (suc n)) x = x
 
-module n-connected {ℓ} {A : Type ℓ} (n : Nat) =
-  Equiv (_ , is-n-connected-Tr-is-equiv {A = A} n)
+module connectedʰ {ℓ} {A : Type ℓ} (n : Nat) =
+  Equiv (_ , is-connectedʰ-Tr-is-equiv {A = A} n)
 ```
 -->
 
@@ -202,25 +202,25 @@ retraction $\| A \|_n \to \| B \|_n$, and contractible types are closed
 under retractions.
 
 ```agda
-retract→is-n-connected
+retract→is-connectedʰ
   : (n : Nat) (f : A → B) (g : B → A)
-  → is-left-inverse f g → is-n-connected A n → is-n-connected B n
-retract→is-n-connected 0 = _
-retract→is-n-connected 1 f g h a-conn = f <$> a-conn
-retract→is-n-connected (suc (suc n)) f g h a-conn =
-  n-connected.from (suc n) $ retract→is-contr
+  → is-left-inverse f g → is-connectedʰ A n → is-connectedʰ B n
+retract→is-connectedʰ 0 = _
+retract→is-connectedʰ 1 f g h a-conn = f <$> a-conn
+retract→is-connectedʰ (suc (suc n)) f g h a-conn =
+  connectedʰ.from (suc n) $ retract→is-contr
     (rec! (inc ∘ f))
     (rec! (inc ∘ g))
     (elim! λ x → ap Trʰ.inc (h x))
-    (is-n-connected-Tr (suc n) a-conn)
+    (is-connectedʰ-Tr (suc n) a-conn)
 ```
 
 <!--
 ```agda
-is-n-connected-≃
+is-connectedʰ-≃
   : (n : Nat) (e : A ≃ B)
-  → is-n-connected A n → is-n-connected B n
-is-n-connected-≃ n e = retract→is-n-connected n (e .fst) _ (Equiv.ε e)
+  → is-connectedʰ A n → is-connectedʰ B n
+is-connectedʰ-≃ n e = retract→is-connectedʰ n (e .fst) _ (Equiv.ε e)
 ```
 -->
 
@@ -229,11 +229,11 @@ remarkably similar argument shows that if $A$ and $B$ are $n$-connected,
 then so is $A \times B$.
 
 ```agda
-×-is-n-connected
-  : ∀ n → is-n-connected A n → is-n-connected B n → is-n-connected (A × B) n
-×-is-n-connected 0 = _
-×-is-n-connected (suc n) a-conn b-conn = n-connected.from n $ Equiv→is-hlevel 0
-  Trʰ-product (×-is-hlevel 0 (n-connected.to n a-conn) (n-connected.to n b-conn))
+×-is-connectedʰ
+  : ∀ n → is-connectedʰ A n → is-connectedʰ B n → is-connectedʰ (A × B) n
+×-is-connectedʰ 0 = _
+×-is-connectedʰ (suc n) a-conn b-conn = connectedʰ.from n $ Equiv→is-hlevel 0
+  Trʰ-product (×-is-hlevel 0 (connectedʰ.to n a-conn) (connectedʰ.to n b-conn))
 ```
 
 We can generalise this to $\Sigma$-types: if $A$ is $n$-connected and
@@ -242,12 +242,12 @@ $\|\Sigma_{a : A} B(a)\|_n \simeq \|\Sigma_{a : A} \|B(a)\|_n\|_n
 \simeq \|A\|_n \simeq 1$.
 
 ```agda
-Σ-is-n-connected
-  : ∀ n → is-n-connected A n → (∀ a → is-n-connected (P a) n) → is-n-connected (Σ A P) n
-Σ-is-n-connected 0 = _
-Σ-is-n-connected (suc n) a-conn b-conn = n-connected.from n $ Equiv→is-hlevel 0
-  (Trʰ-Σ ∙e Trʰ-ap (Σ-contr-snd λ _ → n-connected.to n (b-conn _)))
-  (n-connected.to n a-conn)
+Σ-is-connectedʰ
+  : ∀ n → is-connectedʰ A n → (∀ a → is-connectedʰ (P a) n) → is-connectedʰ (Σ A P) n
+Σ-is-connectedʰ 0 = _
+Σ-is-connectedʰ (suc n) a-conn b-conn = connectedʰ.from n $ Equiv→is-hlevel 0
+  (Trʰ-Σ ∙e Trʰ-ap (Σ-contr-snd λ _ → connectedʰ.to n (b-conn _)))
+  (connectedʰ.to n a-conn)
 ```
 
 Finally, we show the dual of two properties of truncations: if $A$ is
@@ -263,33 +263,33 @@ _ = is-hlevel-suc
 -->
 
 ```agda
-Path-is-connected : ∀ n → is-n-connected A (suc n) → is-n-connected (Path A x y) n
+Path-is-connected : ∀ n → is-connectedʰ A (suc n) → is-connectedʰ (Path A x y) n
 Path-is-connected 0 = _
-Path-is-connected {x = x} (suc n) conn = n-connected.from n (contr (ps _ _) $
+Path-is-connected {x = x} (suc n) conn = connectedʰ.from n (contr (ps _ _) $
   Trʰ-elim! _
     (J (λ y p → ps x y ≡ inc p) (Equiv.injective (Equiv.inverse Trʰ-path-equiv)
-      (is-contr→is-set (is-n-connected-Tr _ conn) _ _ _ _))))
+      (is-contr→is-set (is-connectedʰ-Tr _ conn) _ _ _ _))))
   where
     ps : ∀ x y → Trʰ (x ≡ y) (suc n)
-    ps x y = Equiv.to Trʰ-path-equiv (is-contr→is-prop (is-n-connected-Tr _ conn) _ _)
+    ps x y = Equiv.to Trʰ-path-equiv (is-contr→is-prop (is-connectedʰ-Tr _ conn) _ _)
 
 is-connected-suc
   : ∀ {ℓ} {A : Type ℓ} n
-  → is-n-connected A (suc n) → is-n-connected A n
+  → is-connectedʰ A (suc n) → is-connectedʰ A n
 is-connected-suc {A = A} zero _ = _
-is-connected-suc {A = A} (suc n) w = n-connected.from n $ elim!
+is-connected-suc {A = A} (suc n) w = connectedʰ.from n $ elim!
     (λ x → contr (inc x) (elim! (rem₁ n w x)))
-    (is-n-connected-Tr (suc n) w .centre)
+    (is-connectedʰ-Tr (suc n) w .centre)
   where
-    rem₁ : ∀ n → is-n-connected A (2 + n) → ∀ x y → Path (Trʰ A (suc n)) (inc x) (inc y)
+    rem₁ : ∀ n → is-connectedʰ A (2 + n) → ∀ x y → Path (Trʰ A (suc n)) (inc x) (inc y)
     rem₁ zero a-conn x y = Trʰ-is-hlevel 0 _ _
     rem₁ (suc n) a-conn x y = Equiv.from Trʰ-path-equiv
       (Trʰ-rec (is-hlevel-suc _ (Trʰ-is-hlevel n)) inc
-        (is-n-connected-Tr _ (Path-is-connected (2 + n) a-conn) .centre))
+        (is-connectedʰ-Tr _ (Path-is-connected (2 + n) a-conn) .centre))
 
 is-connected-+
   : ∀ {ℓ} {A : Type ℓ} (n k : Nat)
-  → is-n-connected A (k + n) → is-n-connected A n
+  → is-connectedʰ A (k + n) → is-connectedʰ A n
 is-connected-+ n zero w = w
 is-connected-+ n (suc k) w = is-connected-+ n k (is-connected-suc _ w)
 ```
@@ -309,15 +309,15 @@ of *propositional* truncations, with the base case being that all types are
 $(n-2)$-connected:
 
 ```agda
-is-n-connected-∥-∥ : ∀ {ℓ} → Type ℓ → Nat → Type ℓ
-is-n-connected-∥-∥ A zero = Lift _ ⊤
-is-n-connected-∥-∥ A (suc n) =
-  ∥ A ∥ × ∀ (a b : A) → is-n-connected-∥-∥ (a ≡ b) n
+is-connectedʰ-∥-∥ : ∀ {ℓ} → Type ℓ → Nat → Type ℓ
+is-connectedʰ-∥-∥ A zero = Lift _ ⊤
+is-connectedʰ-∥-∥ A (suc n) =
+  ∥ A ∥ × ∀ (a b : A) → is-connectedʰ-∥-∥ (a ≡ b) n
 
-is-n-connected-∥-∥-is-prop : ∀ n → is-prop (is-n-connected-∥-∥ A n)
-is-n-connected-∥-∥-is-prop zero = hlevel 1
-is-n-connected-∥-∥-is-prop (suc n) = ×-is-hlevel 1 (hlevel 1)
-  (Π-is-hlevel² 1 λ _ _ → is-n-connected-∥-∥-is-prop n)
+is-connectedʰ-∥-∥-is-prop : ∀ n → is-prop (is-connectedʰ-∥-∥ A n)
+is-connectedʰ-∥-∥-is-prop zero = hlevel 1
+is-connectedʰ-∥-∥-is-prop (suc n) = ×-is-hlevel 1 (hlevel 1)
+  (Π-is-hlevel² 1 λ _ _ → is-connectedʰ-∥-∥-is-prop n)
 ```
 
 We show that this is equivalent to the $n$-truncation of a type being contractible,
@@ -325,7 +325,7 @@ hence in turn to our first definition.
 
 ```agda
 is-contr-Trʰ→∥-∥
-  : ∀ n → is-contr (Trʰ A (suc n)) → is-n-connected-∥-∥ A (suc n)
+  : ∀ n → is-contr (Trʰ A (suc n)) → is-connectedʰ-∥-∥ A (suc n)
 is-contr-Trʰ→∥-∥ zero h .fst = Trʰ-rec! inc (h .centre)
 is-contr-Trʰ→∥-∥ zero h .snd = _
 is-contr-Trʰ→∥-∥ (suc n) h .fst = Trʰ-rec! inc (h .centre)
@@ -333,31 +333,31 @@ is-contr-Trʰ→∥-∥ (suc n) h .snd a b = is-contr-Trʰ→∥-∥ n
   (Equiv→is-hlevel 0 (Trʰ-path-equiv e⁻¹) (Path-is-hlevel 0 h))
 
 ∥-∥→is-contr-Trʰ
-  : ∀ n → is-n-connected-∥-∥ A (suc n) → is-contr (Trʰ A (suc n))
+  : ∀ n → is-connectedʰ-∥-∥ A (suc n) → is-contr (Trʰ A (suc n))
 ∥-∥→is-contr-Trʰ zero (a , _) = is-prop∙→is-contr (hlevel 1) (rec! inc a)
 ∥-∥→is-contr-Trʰ (suc n) (a , h) = case a of λ a →
   is-prop∙→is-contr
     (elim! λ a b → Equiv.from Trʰ-path-equiv (∥-∥→is-contr-Trʰ n (h a b) .centre))
     (inc a)
 
-is-n-connected→∥-∥
-  : ∀ n → is-n-connected A n → is-n-connected-∥-∥ A n
-is-n-connected→∥-∥ zero _ = _
-is-n-connected→∥-∥ (suc n) h = is-contr-Trʰ→∥-∥ n (n-connected.to n h)
+is-connectedʰ→∥-∥
+  : ∀ n → is-connectedʰ A n → is-connectedʰ-∥-∥ A n
+is-connectedʰ→∥-∥ zero _ = _
+is-connectedʰ→∥-∥ (suc n) h = is-contr-Trʰ→∥-∥ n (connectedʰ.to n h)
 
-∥-∥→is-n-connected
-  : ∀ n → is-n-connected-∥-∥ A n → is-n-connected A n
-∥-∥→is-n-connected zero _ = _
-∥-∥→is-n-connected (suc n) h = n-connected.from n (∥-∥→is-contr-Trʰ n h)
+∥-∥→is-connectedʰ
+  : ∀ n → is-connectedʰ-∥-∥ A n → is-connectedʰ A n
+∥-∥→is-connectedʰ zero _ = _
+∥-∥→is-connectedʰ (suc n) h = connectedʰ.from n (∥-∥→is-contr-Trʰ n h)
 
-is-n-connected≃∥-∥
-  : ∀ n → is-n-connected A n ≃ is-n-connected-∥-∥ A n
-is-n-connected≃∥-∥ {A = A} n = prop-ext
-  (is-n-connected-is-prop {A = A} n) (is-n-connected-∥-∥-is-prop n)
-  (is-n-connected→∥-∥ n) (∥-∥→is-n-connected n)
+is-connectedʰ≃∥-∥
+  : ∀ n → is-connectedʰ A n ≃ is-connectedʰ-∥-∥ A n
+is-connectedʰ≃∥-∥ {A = A} n = prop-ext
+  (is-connectedʰ-is-prop {A = A} n) (is-connectedʰ-∥-∥-is-prop n)
+  (is-connectedʰ→∥-∥ n) (∥-∥→is-connectedʰ n)
 
-module n-connected-∥-∥ {ℓ} {A : Type ℓ} (n : Nat) =
-  Equiv (is-n-connected≃∥-∥ {A = A} n)
+module connectedʰ-∥-∥ {ℓ} {A : Type ℓ} (n : Nat) =
+  Equiv (is-connectedʰ≃∥-∥ {A = A} n)
 ```
 
 ## In relation to truncatedness
@@ -381,12 +381,12 @@ $\| A \|_n \to B$, but this is equivalent to $B$ since $\| A \|_n$ is
 contractible.
 
 ```agda
-is-n-connected→n-type-const
-  : ∀ n → is-hlevel B (suc n) → is-n-connected A (suc n)
+n-connected→n-type-const
+  : ∀ n → is-hlevel B (suc n) → is-connectedʰ A (suc n)
   → is-equiv {B = A → B} (λ b a → b)
-is-n-connected→n-type-const {B = B} {A = A} n B-hl A-conn =
+n-connected→n-type-const {B = B} {A = A} n B-hl A-conn =
   subst is-equiv (λ i x z → transp (λ i → B) i x) $ snd $
-  B                      ≃⟨ Π-contr-eqv (is-n-connected-Tr n A-conn) e⁻¹ ⟩
+  B                      ≃⟨ Π-contr-eqv (is-connectedʰ-Tr n A-conn) e⁻¹ ⟩
   (Trʰ A (suc n) → B)    ≃⟨ Trʰ-univ n B-hl ⟩
   (A → B)                ≃∎
 ```
@@ -406,12 +406,12 @@ But by induction on truncation, this says precisely that any $a : \| A
 $n$-connected.
 
 ```agda
-n-type-const→is-n-connected
+n-type-const→n-connected
   : ∀ {ℓ} {A : Type ℓ} n
   → (∀ {B : Type ℓ} → is-hlevel B (suc n) → is-equiv {B = A → B} (λ b a → b))
-  → is-n-connected A (suc n)
-n-type-const→is-n-connected {A = A} n eqv =
-  n-connected.from n $ contr (rem.from inc) $ Trʰ-elim _
+  → is-connectedʰ A (suc n)
+n-type-const→n-connected {A = A} n eqv =
+  connectedʰ.from n $ contr (rem.from inc) $ Trʰ-elim _
     (λ h → Path-is-hlevel (suc n) (Trʰ-is-hlevel n)) (rem.ε inc $ₚ_)
   where module rem = Equiv (_ , eqv {Trʰ A (suc n)} (hlevel _))
 ```
@@ -434,7 +434,7 @@ these constructors is equivalent to exhibiting it for the whole type.
 ```agda
 relative-n-type-const
   : (P : B → Type ℓ'') (f : A → B)
-  → ∀ n → is-n-connected-map f n
+  → ∀ n → is-connected-mapʰ f n
   → (∀ x → is-hlevel (P x) n)
   → is-equiv {A = (∀ b → P b)} {B = (∀ a → P (f a))} (_∘ f)
 ```
@@ -457,7 +457,7 @@ we have the following chain of equivalences suffices.
 
 ```agda
   rem₁ =
-    ((b : B) → P b)                            ≃⟨ Π-ap-cod (λ x → Π-contr-eqv {B = λ _ → P x} (is-n-connected-Tr _ (n-conn x)) e⁻¹) ⟩
+    ((b : B) → P b)                            ≃⟨ Π-ap-cod (λ x → Π-contr-eqv {B = λ _ → P x} (is-connectedʰ-Tr _ (n-conn x)) e⁻¹) ⟩
     ((b : B) → Trʰ (fibre f b) (suc n) → P b)  ≃⟨ Π-ap-cod (λ x → Trʰ-univ n (phl _)) ⟩
     ((b : B) → fibre f b → P b)                ≃⟨ shuffle ⟩
     ((a : A) → P (f a))                        ≃∎
@@ -501,12 +501,12 @@ expected computation rule.
 ```agda
 module _ n (P : A → Type ℓ) (tr : ∀ x → is-hlevel (P x) n)
            {a₀ : A} (pa₀ : P a₀)
-           (a-conn : is-n-connected A (suc n))
+           (a-conn : is-connectedʰ A (suc n))
   where
 
   connected-elimination-principle : fibre (λ z x → z a₀) (λ _ → pa₀)
   connected-elimination-principle = relative-n-type-const {A = ⊤} P (λ _ → a₀) n
-    (λ x → retract→is-n-connected n (λ p → tt , p) snd (λ _ → refl)
+    (λ x → retract→is-connectedʰ n (λ p → tt , p) snd (λ _ → refl)
       (Path-is-connected n a-conn))
     tr .is-eqv (λ _ → pa₀) .centre
 
@@ -523,28 +523,28 @@ $(A,a_0)$ is $(1+n)$-connected if and only if the inclusion of $a_0$ is
 $n$-connected when considered as a map $\top \to A$.
 
 ```agda
-is-n-connected-point
+is-connectedʰ-point
   : ∀ {ℓ} {A : Type ℓ} (a₀ : A) n
-  → is-n-connected-map {A = ⊤} (λ _ → a₀) n
-  → is-n-connected A (suc n)
-is-n-connected-point {A = A} a₀ n pt-conn = done where
+  → is-connected-mapʰ {A = ⊤} (λ _ → a₀) n
+  → is-connectedʰ A (suc n)
+is-connectedʰ-point {A = A} a₀ n pt-conn = done where
   rem : ∀ {B : Type ℓ} → is-hlevel B (suc n) → ∀ (f : A → B) a → f a₀ ≡ f a
   rem b-hl f = equiv→inverse
     (relative-n-type-const (λ a → f a₀ ≡ f a) _ n pt-conn λ x → Path-is-hlevel' n b-hl _ _)
     (λ _ → refl)
 
-  done : is-n-connected A (suc n)
-  done = n-type-const→is-n-connected n λ hl → is-iso→is-equiv $
+  done : is-connectedʰ A (suc n)
+  done = n-type-const→n-connected n λ hl → is-iso→is-equiv $
     iso (λ f → f a₀) (λ f → funext λ a → rem hl f a) λ _ → refl
 
-point-is-n-connected
+point-is-connectedʰ
   : ∀ {ℓ} {A : Type ℓ} (a₀ : A) n
-  → is-n-connected A (2 + n)
-  → is-n-connected-map {A = ⊤} (λ _ → a₀) (suc n)
-point-is-n-connected a₀ n a-conn =
-  connected-elim (suc n) (λ x → is-n-connected (⊤ × (a₀ ≡ x)) (suc n))
-    (λ x → is-prop→is-hlevel-suc (is-n-connected-is-prop (suc n)))
-    (retract→is-n-connected (suc n) (tt ,_) snd (λ _ → refl)
+  → is-connectedʰ A (2 + n)
+  → is-connected-mapʰ {A = ⊤} (λ _ → a₀) (suc n)
+point-is-connectedʰ a₀ n a-conn =
+  connected-elim (suc n) (λ x → is-connectedʰ (⊤ × (a₀ ≡ x)) (suc n))
+    (λ x → is-prop→is-hlevel-suc (is-connectedʰ-is-prop (suc n)))
+    (retract→is-connectedʰ (suc n) (tt ,_) snd (λ _ → refl)
       (Path-is-connected {y = a₀} (suc n) a-conn))
     a-conn
 ```
@@ -555,7 +555,7 @@ relative-n-type-const-plus
   : ∀ {ℓ ℓ' ℓ''} {A : Type ℓ} {B : Type ℓ'} (P : B → Type ℓ'')
   → (f : A → B)
   → ∀ n k
-  → is-n-connected-map f n
+  → is-connected-mapʰ f n
   → (∀ x → is-hlevel (P x) (k + n))
   → ∀ it → is-hlevel (fibre {A = ((b : B) → P b)} {B = (a : A) → P (f a)} (_∘ f) it) k
 
@@ -599,19 +599,19 @@ relative-n-type-const-plus {A = A} {B = B} P f n (suc k) f-conn P-hl it = done w
       relative-n-type-const-plus (Q x y) f n k f-conn
         (λ x → Path-is-hlevel' (k + n) (P-hl x) _ _) _
 
-is-n-connected-map→is-equiv-tr
+is-connected-mapʰ→is-equiv-tr
   : ∀ {ℓ ℓ'} {A : Type ℓ} {B : Type ℓ'} (f : A → B) n
-  → is-n-connected-map f (suc n)
+  → is-connected-mapʰ f (suc n)
   → is-equiv {A = Trʰ A (suc n)} {B = Trʰ B (suc n)} (Trʰ-map f)
-{-# INLINE is-n-connected-map→is-equiv-tr #-}
-is-n-connected-map→is-equiv-tr {A = A} {B = B} f n p = is-iso→is-equiv λ where
-  .is-iso.from → elim! (λ x → case is-n-connected-Tr n (p x) of λ x → Trʰ-map fst (x .centre))
+{-# INLINE is-connected-mapʰ→is-equiv-tr #-}
+is-connected-mapʰ→is-equiv-tr {A = A} {B = B} f n p = is-iso→is-equiv λ where
+  .is-iso.from → elim! (λ x → case is-connectedʰ-Tr n (p x) of λ x → Trʰ-map fst (x .centre))
   .is-iso.rinv → elim! λ x →
-    case is-n-connected-Tr n (p x) .centre
+    case is-connectedʰ-Tr n (p x) .centre
       return (λ c → Trʰ-map f (Trʰ-map fst c) ≡ inc x)
       of     (λ x p → ap inc p)
   .is-iso.linv → elim! λ x →
-    let c = is-n-connected-Tr n (p (f x))
+    let c = is-connectedʰ-Tr n (p (f x))
      in ap (Trʰ-map fst) (c .paths (inc (x , refl)))
 ```
 -->

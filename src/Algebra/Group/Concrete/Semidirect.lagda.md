@@ -53,7 +53,7 @@ That this is a connected groupoid follows from standard results.
 
 ```agda
   Semidirect-concrete .has-is-connected = is-connected→is-connected∙ $
-    Σ-is-n-connected 2
+    Σ-is-connectedʰ 2
       (is-connected∙→is-connected (G .has-is-connected))
       (λ a → is-connected∙→is-connected (φ a .has-is-connected))
   Semidirect-concrete .has-is-groupoid = Σ-is-hlevel 3

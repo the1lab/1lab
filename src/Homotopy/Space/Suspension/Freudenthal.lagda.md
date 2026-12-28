@@ -43,7 +43,7 @@ $$\| A \|_{2(n - 1)} \simeq \| \Loop \Susp A \|_{2(n - 1)}$$.
 ```agda
 -- this line is unfortunately long but layout stacking doesn't work
 -- unless it's all together like this :(
-module freudenthal {ℓ} (A∙@(A , a₀) : Type∙ ℓ) (n : Nat) (conn : is-n-connected A (2 + n)) (let 2n = (suc n) + (suc n)) where
+module freudenthal {ℓ} (A∙@(A , a₀) : Type∙ ℓ) (n : Nat) (conn : is-connectedʰ A (2 + n)) (let 2n = (suc n) + (suc n)) where
   ∥_∥₂ₙ : ∀ {ℓ} → Type ℓ → Type ℓ
   ∥ A ∥₂ₙ = Trʰ A 2n
 ```
@@ -111,7 +111,7 @@ so we are done.
     let
       eqv = relative-n-type-const
         (λ a → ∀ t → is-contr (fibre (fwd p a) t))
-        (λ _ → a₀) (suc n) (point-is-n-connected a₀ n conn)
+        (λ _ → a₀) (suc n) (point-is-connectedʰ a₀ n conn)
         (λ x → hlevel (suc n))
 
       it : ∀ a (t : Trʰ (fibre (suspend A∙) p) 2n)
@@ -205,8 +205,8 @@ an identification between the fibres of `merid`{.Agda} and those of
 `suspend`{.Agda}.
 
 ```agda
-  merid-is-n-connected : is-n-connected-map merid 2n
-  merid-is-n-connected x = n-connected.from (n + suc n) record
+  merid-is-connectedʰ : is-connected-mapʰ merid 2n
+  merid-is-connectedʰ x = connectedʰ.from (n + suc n) record
     { centre = encode south x
     ; paths  = encode-paths x
     }
@@ -215,22 +215,22 @@ an identification between the fibres of `merid`{.Agda} and those of
 <!--
 ```agda
 module
-  _ {ℓ} {A∙@(A , a₀) : Type∙ ℓ} (n : Nat) (conn : is-n-connected A (2 + n)) where
+  _ {ℓ} {A∙@(A , a₀) : Type∙ ℓ} (n : Nat) (conn : is-connectedʰ A (2 + n)) where
 
   open freudenthal A∙ n conn
 ```
 -->
 
 ```agda
-  suspend-is-n-connected : is-n-connected-map (suspend A∙) (suc n + suc n)
-  suspend-is-n-connected = transport
-    (λ i → is-n-connected-map (λ z → interpolate a₀ (~ i) z) (suc n + suc n))
-    merid-is-n-connected
+  suspend-is-connectedʰ : is-connected-mapʰ (suspend A∙) (suc n + suc n)
+  suspend-is-connectedʰ = transport
+    (λ i → is-connected-mapʰ (λ z → interpolate a₀ (~ i) z) (suc n + suc n))
+    merid-is-connectedʰ
 
   freudenthal-equivalence
     : Trʰ∙ A∙ (suc n + suc n) ≃∙ Trʰ∙ (Ωⁿ 1 (Σ¹ A∙)) (suc n + suc n)
   freudenthal-equivalence .fst .fst = _
-  freudenthal-equivalence .fst .snd = is-n-connected-map→is-equiv-tr
-    _ _ suspend-is-n-connected
+  freudenthal-equivalence .fst .snd = is-connected-mapʰ→is-equiv-tr
+    _ _ suspend-is-connectedʰ
   freudenthal-equivalence .snd = ap Trʰ.inc (∙-invr (merid a₀))
 ```

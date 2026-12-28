@@ -394,5 +394,5 @@ contr-dom-surjective-iff-connected-cod {A = A} {B = B} {f = f} A-contr =
 
 This correspondence is not a coincidence: surjective maps fit into
 a larger family of maps known as [[connected maps]]. In particular,
-a map is surjective exactly when it is (-1)-connected, and this lemma is
-a special case of `is-n-connected-point`{.Agda}.
+a map is surjective exactly when it is $(-1)$-connected, and this lemma is
+a special case of [`is-connectedʰ-point`{.Agda}](Homotopy.Connectedness.html).
