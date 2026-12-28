@@ -35,7 +35,7 @@ module _ {o ℓ} {P : Poset o ℓ} (l : is-join-semilattice P) where
 ```
 -->
 
-# n-Ary joins
+# $n$-Ary joins
 
 Let $P$ be a [[join semilattice]], and let $f$ be a finite family of
 elements of $P$. We can compute joins of $f$ in $P$ via induction on the

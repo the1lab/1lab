@@ -444,7 +444,7 @@ propositions.
 ⋀-elim (there x) p = ⋀-elim x (∧-elim-l p)
 ```
 
-We can also define an n-ary implication connective.
+We can also define an $n$-ary implication connective.
 
 ```agda
 _“⇛”_ : Ctx Γ → Proposition Γ → Proposition Γ

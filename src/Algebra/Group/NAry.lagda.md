@@ -13,11 +13,11 @@ open import Data.Fin
 module Algebra.Group.NAry where
 ```
 
-# n-Ary sums
+# $n$-Ary sums
 
 An important property of [[abelian groups]] (really, of abelian
 _monoids_, but we will only need them for [[groups]]) is that their
-binary operation extends cleanly to an "n-ary" operation, where the
+binary operation extends cleanly to an "$n$-ary" operation, where the
 niceness of the extension is guaranteed by associativity. For a group
 $G$, we define the sum of an $n$-ary sequence of $G$'s elements to be
 the sum "from the left": add the first element then keep going.

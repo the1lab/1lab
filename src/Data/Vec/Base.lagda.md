@@ -36,8 +36,8 @@ private variable
 
 # Vectors
 
-The type `Vec`{.Agda} is a representation of n-ary tuples with
-coordinates drawn from A.
+The type `Vec A n`{.Agda} is a representation of $n$-ary tuples with
+coordinates drawn from $A$.
 
 ```agda
 record Vec {ℓ} (A : Type ℓ) (n : Nat) : Type ℓ where
