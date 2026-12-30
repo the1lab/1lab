@@ -443,6 +443,7 @@ module _ {C : Precategory o h} {D : Precategory o₁ h₁} where
   open is-pseudomonic
 ```
 -->
+
 ```agda
   pseudomonic→postcompose-pseudomonic
     : ∀ {E : Precategory o₂ h₂} {F : Functor C D}
@@ -478,6 +479,7 @@ module _ {C : Precategory o h} {D : Precategory o₁ h₁} where
         ≡˘⟨ F .F-∘ (f-isos-full  e₂ .fst .to) (G .F₁ g)  ⟩
       F .F₁ ((f-isos-full  e₂ .fst .to) C.∘ (G .F₁ g)) ∎
 ```
+
 ## Equivalence on objects functors
 
 A functor $F : \cC \to \cD$ is an **equivalence on objects** if its action
