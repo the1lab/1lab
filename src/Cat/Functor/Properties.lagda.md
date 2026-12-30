@@ -18,10 +18,11 @@ module Cat.Functor.Properties where
 <!--
 ```agda
 private variable
-  o h o₁ h₁ : Level
+  o h o₁ h₁ o₂ h₂ : Level
   B C D : Precategory o h
 open Precategory
 open Functor
+open _=>_
 ```
 -->
 
@@ -86,6 +87,12 @@ module _ {C : Precategory o h} {D : Precategory o₁ h₁} where
     → (f ≡ g) ≃ (F .F₁ f ≡ F .F₁ g)
   faithful→cancellable F F-faithful =
     ap (F .F₁) , embedding→cancellable (faithful→embedding F F-faithful)
+
+  faithful→postcompose-faithful
+    : ∀ {E : Precategory o₂ h₂} (F : Functor C D)
+    → is-faithful F
+    → is-faithful (postcompose F {D = E})
+  faithful→postcompose-faithful F Ff h = Nat-path λ e → Ff λ i → h i .η e
 ```
 -->
 
@@ -415,6 +422,62 @@ essentially injective.
   ff→pseudomonic {F} ff .isos-full f =
     inc (is-ff→essentially-injective {F = F} ff f ,
          ext (equiv→counit ff (D.to f)))
+```
+
+If a functor $F : \cC \to \cD$ is pseudomonic, then the
+postcomposition functor $F \circ (-) : [\cA,\cC] \to [\cA,\cD]$ is pseudomonic
+for every precategory $\cA$.
+
+<!--
+```agda
+module _ {C : Precategory o h} {D : Precategory o₁ h₁} where
+
+  import Cat.Reasoning C as C
+  import Cat.Reasoning D as D
+
+  open C._≅_
+
+  open Cat.Reasoning using (_≅_ ; ≅-path ; Inverses)
+  open _≅_
+  open Inverses
+  open is-pseudomonic
+```
+-->
+
+```agda
+  pseudomonic→postcompose-pseudomonic
+    : ∀ {E : Precategory o₂ h₂} {F : Functor C D}
+    → is-pseudomonic F
+    → is-pseudomonic (postcompose F {D = E})
+  pseudomonic→postcompose-pseudomonic {F = F} pseudo .faithful =
+    faithful→postcompose-faithful F (pseudo .faithful)
+  pseudomonic→postcompose-pseudomonic {F = F} pseudo .isos-full {G} {H} f =
+    inc (to-natural-iso ni , ≅-path _ (Nat-path λ e i → f-isos-full e .snd i .to))
+    where
+    f-isos-full : ∀ e → Σ[ g ∈ G .F₀ e C.≅ H .F₀ e ] (F-map-iso F g ≡ isoⁿ→iso f e)
+    f-isos-full e = ∥-∥-rec (faithful→iso-fibre-prop F (pseudo .faithful)
+      (isoⁿ→iso f e))
+      (λ x → x)
+      (pseudo .isos-full (isoⁿ→iso f e))
+
+    open make-natural-iso
+    ni : make-natural-iso G H
+    ni .eta e = f-isos-full e .fst .to
+    ni .inv e = f-isos-full e .fst .from
+    ni .eta∘inv e = f-isos-full e .fst .invl
+    ni .inv∘eta e = f-isos-full  e .fst .invr
+    ni .natural e₁ e₂ g = pseudo .faithful $
+      F .F₁ ((H .F₁ g) C.∘ f-isos-full e₁ .fst .to)
+        ≡⟨  F .F-∘ (H .F₁ g) (f-isos-full  e₁ .fst .to) ⟩
+      (F .F₁ (H .F₁ g)) D.∘ (F .F₁ (f-isos-full  e₁ .fst .to))
+        ≡⟨ ap (_ D.∘_) (λ i → f-isos-full e₁ .snd i .to) ⟩
+      (F .F₁ (H .F₁ g)) D.∘ f .to .η e₁
+        ≡˘⟨ f .to .is-natural e₁ e₂ g ⟩
+      f .to .η e₂ D.∘ (F .F₁ (G .F₁ g))
+        ≡˘⟨ ap (D._∘ _) (λ i → f-isos-full e₂ .snd i .to) ⟩
+      F .F₁ (f-isos-full e₂ .fst .to) D.∘ F .F₁ (G .F₁ g)
+        ≡˘⟨ F .F-∘ (f-isos-full  e₂ .fst .to) (G .F₁ g)  ⟩
+      F .F₁ ((f-isos-full  e₂ .fst .to) C.∘ (G .F₁ g)) ∎
 ```
 
 ## Equivalence on objects functors
