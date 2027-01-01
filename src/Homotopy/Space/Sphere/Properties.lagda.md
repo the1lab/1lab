@@ -50,7 +50,7 @@ that $\pi_2(S^2) \cong \bZ$.
 open Homotopy.Space.Suspension.Pi2 S¹-concrete HSpace-S¹
 
 opaque
-  π₂S²≅ℤ : πₙ₊₁ 1 (Sⁿ 2) Groups.≅ ℤ
+  π₂S²≅ℤ : πₙ₊₁ 1 (S∙ 2) Groups.≅ ℤ
   π₂S²≅ℤ = π₁S¹≅ℤ
     Groups.∘Iso π₂ΣG≅ΩG
     Groups.∘Iso πₙ₊₁-ap 1 (Susp-ap∙ SuspS⁰≃∙S¹)
@@ -65,11 +65,11 @@ number $1$ by computation.
 
 ```agda
 private opaque
-  unfolding conj conj-refl π₂S²≅ℤ ΩΣG≃G n-Tr-Ω¹ Ω¹-ap
+  unfolding conj conj-refl π₂S²≅ℤ ΩΣG≃G Trʰ-Ω¹ Ω¹-ap
 
-  gen : Path (Path ⌞ Sⁿ 2 ⌟ north north) refl refl
+  gen : Path (Path (S 2) north north) refl refl
   gen i j = hcomp (∂ i ∨ ∂ j) λ where
-    k (k = i0) → merid (suspend (Sⁿ 0) south (~ j)) i
+    k (k = i0) → merid (suspend (S∙ 0) south (~ j)) i
     k (i = i0) → north
     k (i = i1) → merid north (~ k)
     k (j = i0) → merid north (~ k ∧ i)
@@ -129,26 +129,26 @@ is associative, we find that $S^n$ is equivalent to the join of $n+1$
 copies of $S^0$; hence, that $S^n \join S^m$ is equivalent to $S^{n+m+1}$.
 
 ```agda
-join-of-spheres : ∀ {n m} → ⌞ Sⁿ n ⌟ ∗ ⌞ Sⁿ m ⌟ ≃ ⌞ Sⁿ (1 + n + m) ⌟
+join-of-spheres : ∀ {n m} → S n ∗ S m ≃ S (1 + n + m)
 join-of-spheres {zero} {m} =
-  ⌞ Sⁿ 0 ⌟ ∗ ⌞ Sⁿ m ⌟ ≃⟨ join-ap SuspS⁻¹≃S⁰ id≃ ⟩
-  S⁰ ∗ ⌞ Sⁿ m ⌟       ≃⟨ 2∗≡Susp ⟩
-  ⌞ Sⁿ (1 + m) ⌟      ≃∎
+  S 0 ∗ S m ≃⟨ join-ap SuspS⁻¹≃S⁰ id≃ ⟩
+  S⁰ ∗ S m  ≃⟨ 2∗≡Susp ⟩
+  S (1 + m) ≃∎
 join-of-spheres {suc n} {m} =
-  ⌞ Sⁿ (suc n) ⌟ ∗ ⌞ Sⁿ m ⌟  ≃˘⟨ join-ap 2∗≡Susp id≃ ⟩
-  (S⁰ ∗ ⌞ Sⁿ n ⌟) ∗ ⌞ Sⁿ m ⌟ ≃⟨ join-associative ⟩
-  S⁰ ∗ (⌞ Sⁿ n ⌟ ∗ ⌞ Sⁿ m ⌟) ≃⟨ join-ap id≃ (join-of-spheres {n} {m}) ⟩
-  S⁰ ∗ ⌞ Sⁿ (1 + n + m) ⌟    ≃⟨ 2∗≡Susp ⟩
-  ⌞ Sⁿ (2 + n + m) ⌟         ≃∎
+  S (suc n) ∗ S m    ≃˘⟨ join-ap 2∗≡Susp id≃ ⟩
+  (S⁰ ∗ S n) ∗ S m   ≃⟨ join-associative ⟩
+  S⁰ ∗ (S n ∗ S m)   ≃⟨ join-ap id≃ (join-of-spheres {n} {m}) ⟩
+  S⁰ ∗ S (1 + n + m) ≃⟨ 2∗≡Susp ⟩
+  S (2 + n + m)      ≃∎
 ```
 
 We conclude that the total space of the Hopf fibration is $S^3$.
 
 ```agda
-S¹∗S¹≃S³ : S¹ ∗ S¹ ≃ ⌞ Sⁿ 3 ⌟
+S¹∗S¹≃S³ : S¹ ∗ S¹ ≃ S 3
 S¹∗S¹≃S³ = join-ap SuspS⁰≃S¹ SuspS⁰≃S¹ e⁻¹ ∙e join-of-spheres
 
-∫Hopf≃S³ : Σ _ Hopf ≃ ⌞ Sⁿ 3 ⌟
+∫Hopf≃S³ : Σ _ Hopf ≃ S 3
 ∫Hopf≃S³ = ∫Hopf≃join ∙e S¹∗S¹≃S³
 ```
 
@@ -193,26 +193,26 @@ up to truncation inclusion.
 
 ```agda
 opaque
-  Sⁿ-stability-n-Tr
+  Sⁿ-stability-Trʰ
     : ∀ n k (p : suc k ≤ (suc n + suc n))
-    → n-Tr∙ (Sⁿ (1 + n)) (suc k) ≃∙ n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (suc k)
-  Sⁿ-stability-n-Tr n k p =
-    n-Tr∙ (Sⁿ (1 + n)) (suc k)
-      ≃∙˘⟨ n-Tr-Tr (≤-peel p) , refl ⟩
-    n-Tr∙ (n-Tr∙ (Sⁿ (1 + n)) (suc n + suc n)) (suc k)
-      ≃∙⟨ (let e , p = freudenthal-equivalence {A∙ = Sⁿ (suc n)} n (Sⁿ⁻¹-is-connected (2 + n)) in n-Tr-ap {n = k} e , ap n-Tr.inc p) ⟩
-    n-Tr∙ (n-Tr∙ (Ω¹ (Σ¹ (Sⁿ (1 + n)))) (suc n + suc n)) (suc k)
+    → Trʰ∙ (S∙ (1 + n)) (suc k) ≃∙ Trʰ∙ (Ω¹ (S∙ (2 + n))) (suc k)
+  Sⁿ-stability-Trʰ n k p =
+    Trʰ∙ (S∙ (1 + n)) (suc k)
+      ≃∙˘⟨ Trʰ-Tr (≤-peel p) , refl ⟩
+    Trʰ∙ (Trʰ∙ (S∙ (1 + n)) (suc n + suc n)) (suc k)
+      ≃∙⟨ (let e , p = freudenthal-equivalence {A∙ = S∙ (suc n)} n (Sⁿ⁻¹-is-connected (2 + n)) in Trʰ-ap {n = k} e , ap Trʰ.inc p) ⟩
+    Trʰ∙ (Trʰ∙ (Ω¹ (Σ¹ (S∙ (1 + n)))) (suc n + suc n)) (suc k)
       ≃∙⟨⟩
-    n-Tr∙ (n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (suc n + suc n)) (suc k)
-      ≃∙⟨ n-Tr-Tr (≤-peel p) , refl ⟩
-    n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (suc k)
+    Trʰ∙ (Trʰ∙ (Ω¹ (S∙ (2 + n))) (suc n + suc n)) (suc k)
+      ≃∙⟨ Trʰ-Tr (≤-peel p) , refl ⟩
+    Trʰ∙ (Ω¹ (S∙ (2 + n))) (suc k)
       ≃∙∎
 
-  Sⁿ-stability-n-Tr-suspend
+  Sⁿ-stability-Trʰ-suspend
     : ∀ n k (p : suc k ≤ (suc n + suc n))
-    → Equiv∙.to∙ (Sⁿ-stability-n-Tr n k p) ∘∙ inc∙
-    ≡ inc∙ ∘∙ suspend∙ (Sⁿ (1 + n))
-  Sⁿ-stability-n-Tr-suspend n k p = homogeneous-funext∙ λ _ → refl
+    → Equiv∙.to∙ (Sⁿ-stability-Trʰ n k p) ∘∙ inc∙
+    ≡ inc∙ ∘∙ suspend∙ (S∙ (1 + n))
+  Sⁿ-stability-Trʰ-suspend n k p = homogeneous-funext∙ λ _ → refl
 ```
 
 Thus, by swapping loop spaces and truncations, we obtain
@@ -234,19 +234,19 @@ module _ n k (p : suc k ≤ n + n) where
 ```agda
   opaque
     Sⁿ-stability
-      : ⌞ πₙ₊₁ (1 + k) (Sⁿ (2 + n)) ⌟ ≃ ⌞ πₙ₊₁ k (Sⁿ (1 + n)) ⌟
+      : ⌞ πₙ₊₁ (1 + k) (S∙ (2 + n)) ⌟ ≃ ⌞ πₙ₊₁ k (S∙ (1 + n)) ⌟
     Sⁿ-stability =
-      ⌞ πₙ₊₁ (1 + k) (Sⁿ (2 + n)) ⌟
-        ≃⟨ πₙ-def (Sⁿ (2 + n)) (1 + k) .fst ⟩
-      ⌞ Ωⁿ (2 + k) (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) ⌟
-        ≃⟨ Ωⁿ-suc (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) (1 + k) .fst ⟩
-      ⌞ Ωⁿ (1 + k) (Ω¹ (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟
-        ≃˘⟨ Ωⁿ-ap (1 + k) (n-Tr-Ω¹ (Sⁿ (2 + n)) (k + 2)) .fst ⟩
-      ⌞ Ωⁿ (1 + k) (n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (1 + k + 2)) ⌟
-        ≃˘⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-n-Tr n (k + 2) p') .fst ⟩
-      ⌞ Ωⁿ (1 + k) (n-Tr∙ (Sⁿ (1 + n)) (1 + k + 2)) ⌟
-        ≃˘⟨ πₙ-def (Sⁿ (1 + n)) k .fst ⟩
-      ⌞ πₙ₊₁ k (Sⁿ (1 + n)) ⌟
+      ⌞ πₙ₊₁ (1 + k) (S∙ (2 + n)) ⌟
+        ≃⟨ πₙ-def (S∙ (2 + n)) (1 + k) .fst ⟩
+      ⌞ Ωⁿ (2 + k) (Trʰ∙ (S∙ (2 + n)) (2 + k + 2)) ⌟
+        ≃⟨ Ωⁿ-suc (Trʰ∙ (S∙ (2 + n)) (2 + k + 2)) (1 + k) .fst ⟩
+      ⌞ Ωⁿ (1 + k) (Ω¹ (Trʰ∙ (S∙ (2 + n)) (2 + k + 2))) ⌟
+        ≃˘⟨ Ωⁿ-ap (1 + k) (Trʰ-Ω¹ (S∙ (2 + n)) (k + 2)) .fst ⟩
+      ⌞ Ωⁿ (1 + k) (Trʰ∙ (Ω¹ (S∙ (2 + n))) (1 + k + 2)) ⌟
+        ≃˘⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-Trʰ n (k + 2) p') .fst ⟩
+      ⌞ Ωⁿ (1 + k) (Trʰ∙ (S∙ (1 + n)) (1 + k + 2)) ⌟
+        ≃˘⟨ πₙ-def (S∙ (1 + n)) k .fst ⟩
+      ⌞ πₙ₊₁ k (S∙ (1 + n)) ⌟
         ≃∎
 ```
 
@@ -258,7 +258,7 @@ suspension map.
 ```agda
     Sⁿ-stability-suspend
       : Equiv.from Sⁿ-stability ⊙ inc
-      ≡ ∥_∥₀.inc ⊙ Ωⁿ-suspend (suc k) (Sⁿ (suc n)) .fst
+      ≡ ∥_∥₀.inc ⊙ Ωⁿ-suspend (suc k) (S∙ (suc n)) .fst
 ```
 
 This boils down to chasing an element of $\Loop^k S^n$ through every step
@@ -269,39 +269,39 @@ of the equivalence above, which we express as an annoying chain of
 ```agda
     Sⁿ-stability-suspend = ext λ l → trace l .snd where
       trace
-        : (l : ⌞ Ωⁿ (1 + k) (Sⁿ (1 + n)) ⌟)
-        →  (⌞ πₙ₊₁ k (Sⁿ (1 + n)) ⌟ , inc l)
-        ≃∙ (⌞ πₙ₊₁ (1 + k) (Sⁿ (2 + n)) ⌟ , inc (Ωⁿ-suspend (suc k) (Sⁿ (suc n)) · l))
+        : (l : ⌞ Ωⁿ (1 + k) (S∙ (1 + n)) ⌟)
+        →  (⌞ πₙ₊₁ k (S∙ (1 + n)) ⌟ , inc l)
+        ≃∙ (⌞ πₙ₊₁ (1 + k) (S∙ (2 + n)) ⌟ , inc (Ωⁿ-suspend (suc k) (S∙ (suc n)) · l))
       trace l =
-        ⌞ πₙ₊₁ k (Sⁿ (1 + n)) ⌟ ,
+        ⌞ πₙ₊₁ k (S∙ (1 + n)) ⌟ ,
           inc l
-            ≃∙⟨ πₙ-def (Sⁿ (1 + n)) k .fst , πₙ-def-inc _ k l ⟩
-        ⌞ Ωⁿ (1 + k) (n-Tr∙ (Sⁿ (1 + n)) (1 + k + 2)) ⌟ ,
+            ≃∙⟨ πₙ-def (S∙ (1 + n)) k .fst , πₙ-def-inc _ k l ⟩
+        ⌞ Ωⁿ (1 + k) (Trʰ∙ (S∙ (1 + n)) (1 + k + 2)) ⌟ ,
           Ωⁿ-map (1 + k) inc∙ · l
-            ≃∙⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-n-Tr n (k + 2) p') .fst
-              , (Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (Sⁿ-stability-n-Tr n (k + 2) p')) inc∙ ·ₚ l)
-              ∙ ap (λ x → Ωⁿ-map (1 + k) x · l) (Sⁿ-stability-n-Tr-suspend n (k + 2) p') ⟩
-        ⌞ Ωⁿ (1 + k) (n-Tr∙ (Ω¹ (Sⁿ (2 + n))) (1 + k + 2)) ⌟ ,
+            ≃∙⟨ Ωⁿ-ap (1 + k) (Sⁿ-stability-Trʰ n (k + 2) p') .fst
+              , (Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (Sⁿ-stability-Trʰ n (k + 2) p')) inc∙ ·ₚ l)
+              ∙ ap (λ x → Ωⁿ-map (1 + k) x · l) (Sⁿ-stability-Trʰ-suspend n (k + 2) p') ⟩
+        ⌞ Ωⁿ (1 + k) (Trʰ∙ (Ω¹ (S∙ (2 + n))) (1 + k + 2)) ⌟ ,
           Ωⁿ-map (1 + k) (inc∙ ∘∙ suspend∙ _) · l
-            ≃∙⟨ Ωⁿ-ap (1 + k) (n-Tr-Ω¹ (Sⁿ (2 + n)) (k + 2)) .fst
-              , Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (n-Tr-Ω¹ _ (k + 2))) _ ·ₚ l ⟩
-        ⌞ Ωⁿ (1 + k) (Ω¹ (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟ ,
-          Ωⁿ-map (1 + k) (Equiv∙.to∙ (n-Tr-Ω¹ _ (k + 2)) ∘∙ inc∙ ∘∙ suspend∙ _) · l
+            ≃∙⟨ Ωⁿ-ap (1 + k) (Trʰ-Ω¹ (S∙ (2 + n)) (k + 2)) .fst
+              , Ωⁿ-map-∘ (1 + k) (Equiv∙.to∙ (Trʰ-Ω¹ _ (k + 2))) _ ·ₚ l ⟩
+        ⌞ Ωⁿ (1 + k) (Ω¹ (Trʰ∙ (S∙ (2 + n)) (2 + k + 2))) ⌟ ,
+          Ωⁿ-map (1 + k) (Equiv∙.to∙ (Trʰ-Ω¹ _ (k + 2)) ∘∙ inc∙ ∘∙ suspend∙ _) · l
             ≃∙⟨ id≃
               , ap (λ x → Ωⁿ-map (1 + k) x · l)
-                ( sym (∘∙-assoc (Equiv∙.to∙ (n-Tr-Ω¹ _ (k + 2))) inc∙ (suspend∙ _))
-                ∙ ap (_∘∙ suspend∙ _) (n-Tr-Ω¹-inc _ (k + 2)))
+                ( sym (∘∙-assoc (Equiv∙.to∙ (Trʰ-Ω¹ _ (k + 2))) inc∙ (suspend∙ _))
+                ∙ ap (_∘∙ suspend∙ _) (Trʰ-Ω¹-inc _ (k + 2)))
               ∙ sym (Ωⁿ-map-∘ (1 + k) _ _ ·ₚ l) ⟩
-        ⌞ Ωⁿ (1 + k) (Ω¹ (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2))) ⌟ ,
+        ⌞ Ωⁿ (1 + k) (Ω¹ (Trʰ∙ (S∙ (2 + n)) (2 + k + 2))) ⌟ ,
           Ωⁿ-map (1 + k) (Ω¹-map inc∙) · (Ωⁿ-map (1 + k) (suspend∙ _) · l)
-            ≃∙˘⟨ Ωⁿ-suc (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) (1 + k) .fst
+            ≃∙˘⟨ Ωⁿ-suc (Trʰ∙ (S∙ (2 + n)) (2 + k + 2)) (1 + k) .fst
                , Ω-suc-natural (1 + k) inc∙ ·ₚ _ ⟩
-        ⌞ Ωⁿ (2 + k) (n-Tr∙ (Sⁿ (2 + n)) (2 + k + 2)) ⌟ ,
-          Ωⁿ-map (2 + k) inc∙ · (Ωⁿ-suspend (suc k) (Sⁿ (suc n)) · l)
-            ≃∙˘⟨ πₙ-def (Sⁿ (2 + n)) (1 + k) .fst
+        ⌞ Ωⁿ (2 + k) (Trʰ∙ (S∙ (2 + n)) (2 + k + 2)) ⌟ ,
+          Ωⁿ-map (2 + k) inc∙ · (Ωⁿ-suspend (suc k) (S∙ (suc n)) · l)
+            ≃∙˘⟨ πₙ-def (S∙ (2 + n)) (1 + k) .fst
                , πₙ-def-inc _ (suc k) _ ⟩
-        ⌞ πₙ₊₁ (1 + k) (Sⁿ (2 + n)) ⌟ ,
-          inc (Ωⁿ-suspend (suc k) (Sⁿ (suc n)) · l)
+        ⌞ πₙ₊₁ (1 + k) (S∙ (2 + n)) ⌟ ,
+          inc (Ωⁿ-suspend (suc k) (S∙ (suc n)) · l)
             ≃∙∎
 ```
 </details>
@@ -309,9 +309,9 @@ of the equivalence above, which we express as an annoying chain of
 As a corollary, $\pi_n(S^n) \simeq \bZ$.
 
 ```agda
-πₙSⁿ≃Int : ∀ n → ⌞ πₙ₊₁ n (Sⁿ (suc n)) ⌟ ≃ ⌞ ℤ ⌟
+πₙSⁿ≃Int : ∀ n → ⌞ πₙ₊₁ n (S∙ (suc n)) ⌟ ≃ ⌞ ℤ ⌟
 πₙSⁿ≃Int 0 =
-  ∥ ⌞ Ω¹ (Sⁿ 1) ⌟ ∥₀      ≃⟨ ∥-∥₀-ap (Ωⁿ-ap 1 SuspS⁰≃∙S¹ .fst) ⟩
+  ∥ ⌞ Ω¹ (S∙ 1) ⌟ ∥₀      ≃⟨ ∥-∥₀-ap (Ωⁿ-ap 1 SuspS⁰≃∙S¹ .fst) ⟩
   ∥ ⌞ Ω¹ (S¹ , base) ⌟ ∥₀ ≃⟨ Equiv.inverse (_ , ∥-∥₀-idempotent (hlevel 2)) ⟩
   ⌞ Ω¹ (S¹ , base) ⌟      ≃⟨ ΩS¹≃Int ⟩
   Int                     ≃∎
@@ -320,8 +320,8 @@ As a corollary, $\pi_n(S^n) \simeq \bZ$.
   module i = Cat.Reasoning._≅_ (Sets lzero) (F-map-iso (Forget-structure _) π₂S²≅ℤ)
 
 πₙSⁿ≃Int (suc (suc n)) =
-  ⌞ πₙ₊₁ (2 + n) (Sⁿ (3 + n)) ⌟ ≃⟨ Sⁿ-stability (1 + n) (1 + n) (s≤s (+-≤r n (1 + n))) ⟩
-  ⌞ πₙ₊₁ (1 + n) (Sⁿ (2 + n)) ⌟ ≃⟨ πₙSⁿ≃Int (suc n) ⟩
+  ⌞ πₙ₊₁ (2 + n) (S∙ (3 + n)) ⌟ ≃⟨ Sⁿ-stability (1 + n) (1 + n) (s≤s (+-≤r n (1 + n))) ⟩
+  ⌞ πₙ₊₁ (1 + n) (S∙ (2 + n)) ⌟ ≃⟨ πₙSⁿ≃Int (suc n) ⟩
   ⌞ ℤ ⌟                         ≃∎
 ```
 
@@ -348,11 +348,11 @@ opaque
   unfolding π₂S²≅ℤ
 
   πₙSⁿ≃Int-suspend
-    : ∀ n (l : ⌞ Ωⁿ (suc n) (Sⁿ (suc n)) ⌟)
-    → πₙSⁿ≃Int (suc n) · inc (Ωⁿ-suspend (suc n) (Sⁿ (suc n)) · l)
+    : ∀ n (l : ⌞ Ωⁿ (suc n) (S∙ (suc n)) ⌟)
+    → πₙSⁿ≃Int (suc n) · inc (Ωⁿ-suspend (suc n) (S∙ (suc n)) · l)
     ≡ πₙSⁿ≃Int n · inc l
   πₙSⁿ≃Int-suspend zero l =
-    ΩS¹≃Int · (Ω²ΣG≃ΩG · ∥_∥₀.inc ⌜ Ωⁿ-map 2 (Susp-map∙ SuspS⁰→∙S¹) · (Ωⁿ-suspend 1 (Sⁿ 1) · l) ⌝)
+    ΩS¹≃Int · (Ω²ΣG≃ΩG · ∥_∥₀.inc ⌜ Ωⁿ-map 2 (Susp-map∙ SuspS⁰→∙S¹) · (Ωⁿ-suspend 1 (S∙ 1) · l) ⌝)
       ≡⟨ ap! (Ωⁿ-suspend-natural 1 SuspS⁰→∙S¹ ·ₚ l) ⟩
     ΩS¹≃Int · (Ω²ΣG≃ΩG · ∥_∥₀.inc ⌜ Ωⁿ-suspend 1 _ · (Ω¹-map SuspS⁰→∙S¹ · l) ⌝)
       ≡⟨ ap! (transport-refl _) ⟩

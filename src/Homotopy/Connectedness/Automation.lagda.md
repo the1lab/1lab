@@ -25,33 +25,33 @@ other way, since connectedness is *downwards*-closed.
 record Connected {ℓ} (T : Type ℓ) (n : Nat) : Type ℓ where
   constructor conn-instance
   field
-    has-n-connected : is-n-connected T n
+    has-connectedʰ : is-connectedʰ T n
 
-n-connected : ∀ {ℓ} {T : Type ℓ} n ⦃ x : Connected T n ⦄ → is-n-connected T n
-n-connected n ⦃ c ⦄ = Connected.has-n-connected c
+connectedʰ : ∀ {ℓ} {T : Type ℓ} n ⦃ x : Connected T n ⦄ → is-connectedʰ T n
+connectedʰ n ⦃ c ⦄ = Connected.has-connectedʰ c
 
 connected∙ : ∀ {ℓ} {T : Type∙ ℓ} ⦃ x : Connected ⌞ T ⌟ 2 ⦄ → is-connected∙ T
-connected∙ = is-connected→is-connected∙ (n-connected 2)
+connected∙ = is-connected→is-connected∙ (connectedʰ 2)
 
 basic-conn-instance
   : ∀ {ℓ} {T : Type ℓ} n {k}
-  → is-n-connected T (n + k) → Connected T n
+  → is-connectedʰ T (n + k) → Connected T n
 basic-conn-instance {T = T} n {k} c = conn-instance (is-connected-+ n k
-  (subst (is-n-connected T) (+-commutative n k) c))
+  (subst (is-connectedʰ T) (+-commutative n k) c))
 
 connected : ∀ {ℓ} {T : Type ℓ} → ⦃ Connected T 2 ⦄
   → ∀ (a b : T) → ∥ a ≡ b ∥
 connected ⦃ conn-instance c ⦄ a b =
-  n-connected-∥-∥.to 2 c .snd a b .fst
+  connectedʰ-∥-∥.to 2 c .snd a b .fst
 
 simply-connected : ∀ {ℓ} {T : Type ℓ} → ⦃ Connected T 3 ⦄
   → ∀ {a b : T} (p q : a ≡ b) → ∥ p ≡ q ∥
 simply-connected ⦃ conn-instance c ⦄ {a} {b} p q =
-  n-connected-∥-∥.to 3 c .snd a b .snd p q .fst
+  connectedʰ-∥-∥.to 3 c .snd a b .snd p q .fst
 
 is-contr→is-connected
   : ∀ {ℓ} {A : Type ℓ} → is-contr A
-  → ∀ {n} → is-n-connected-∥-∥ A n
+  → ∀ {n} → is-connectedʰ-∥-∥ A n
 is-contr→is-connected c {zero} = _
 is-contr→is-connected c {suc n} .fst = inc (c .centre)
 is-contr→is-connected c {suc n} .snd _ _ =
@@ -64,7 +64,7 @@ instance
   0-Connected = _
 
   Connected-⊤ : ∀ {n} → Connected ⊤ n
-  Connected-⊤ {n} = conn-instance (n-connected-∥-∥.from n
+  Connected-⊤ {n} = conn-instance (connectedʰ-∥-∥.from n
     (is-contr→is-connected (hlevel 0)))
 
   Connected-Σ
@@ -72,7 +72,7 @@ instance
     → ⦃ Connected A n ⦄ → ⦃ ∀ {a} → Connected (B a) n ⦄
     → Connected (Σ A B) n
   Connected-Σ {n = n} ⦃ conn-instance ac ⦄ ⦃ bc ⦄ = conn-instance
-    (Σ-is-n-connected n ac λ _ → Connected.has-n-connected bc)
+    (Σ-is-connectedʰ n ac λ _ → Connected.has-connectedʰ bc)
 
   Connected-Path
     : ∀ {ℓ} {A : Type ℓ} {x y : A} {n}
@@ -86,5 +86,5 @@ instance
     → ⦃ Connected A n ⦄
     → Connected (Lift ℓ' A) n
   Connected-Lift {n = n} ⦃ conn-instance ac ⦄ = conn-instance
-    (is-n-connected-≃ n (Lift-≃ e⁻¹) ac)
+    (is-connectedʰ-≃ n (Lift-≃ e⁻¹) ac)
 ```

@@ -92,20 +92,20 @@ observation.
 ```
 
 To generalise our proof from `Set lzero`{.Agda} to `Set`{.Agda} at an
-arbitrary universe level $\ell$, we recall that `n-Lift`{.Agda} provides
-an embedding between the two (see `n-Lift-is-embedding`{.Agda}), and
+arbitrary universe level $\ell$, we recall that `Liftʰ`{.Agda} provides
+an embedding between the two (see `Liftʰ-is-embedding`{.Agda}), and
 that embeddings reflects homotopy levels by
 `embedding→is-hlevel`{.Agda}.
 
 <!--
 ```agda
-_ = n-Lift
+_ = Liftʰ
 ```
 -->
 
 ```agda
 ¬Set-is-set : ∀ {ℓ} → ¬ is-set (Set ℓ)
-¬Set-is-set = ¬Set₀-is-set ∘ embedding→is-hlevel 1 (n-Lift-is-embedding 2 _)
+¬Set-is-set = ¬Set₀-is-set ∘ embedding→is-hlevel 1 (Liftʰ-is-embedding 2 _)
 ```
 
 We also prove the weaker statement from example 3.1.9 in the HoTT book
@@ -170,7 +170,7 @@ universe.
 ```agda
 ¬Groupoid-is-groupoid : ∀ {ℓ} → ¬ is-groupoid (Groupoid ℓ)
 ¬Groupoid-is-groupoid = ¬Groupoid₀-is-groupoid ∘
-  embedding→is-hlevel 2 (n-Lift-is-embedding 3 _)
+  embedding→is-hlevel 2 (Liftʰ-is-embedding 3 _)
 ```
 
 ### Necessity of higher inductive types

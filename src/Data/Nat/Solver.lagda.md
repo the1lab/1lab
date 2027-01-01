@@ -46,7 +46,7 @@ this, we exploit the isomorphism between $A[X_0, \cdots, X_n]$ and
 $A[X_0][X_1]\cdots[X_n]$. This allows us to define the normal form of a
 multivariate polynomial as (essentially) a product of univariate ones.
 
-We start by defining the type of n-ary multivariate polynomials.
+We start by defining the type of $n$-ary multivariate polynomials.
 
 ```agda
 data Poly {a} (A : Type a) : Nat → Type a where

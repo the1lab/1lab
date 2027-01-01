@@ -1053,7 +1053,7 @@ _ = is-idempotent-complete
 
 ### 7.2 2-functors and 2-natural transformations
 
-### 7.3 Modifications and n-categories
+### 7.3 Modifications and $n$-categories
 
 ### 7.4 2-limits and bilimits
 

@@ -15,6 +15,9 @@ module Data.Power where
 private variable
   ℓ : Level
   X : Type ℓ
+
+_ = Typeʰ-is-hlevel
+_ = fun-is-hlevel
 ```
 -->
 
@@ -23,7 +26,7 @@ private variable
 The **power set** of a type $X$ is the collection of all maps from $X$
 into the universe of `propositional types`{.Agda ident=Ω}. Since
 the universe of all $n$-types is a $(n+1)$-type (by
-`n-Type-is-hlevel`{.Agda}), and function types have the same h-level as
+`Typeʰ-is-hlevel`{.Agda}), and function types have the same h-level as
 their codomain (by `fun-is-hlevel`{.Agda}), the power set of a type $X$ is
 always `a set`{.Agda ident=is-set}. We denote the power set of $X$ by
 $\bb{P}(X)$.

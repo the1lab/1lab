@@ -165,7 +165,7 @@ we have $g c = b$ by assumption.
           {Y = el! (Lift (ℓ ⊔ ℓ'') (b ≡ g x))}
           (prop-ext! to from) i
 
-    code (squash x y p q i j) = n-Type-is-hlevel 1
+    code (squash x y p q i j) = Typeʰ-is-hlevel 1
       (code x) (code y) (λ i → code (p i)) (λ i → code (q i)) i j
 ```
 -->

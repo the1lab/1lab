@@ -828,7 +828,7 @@ anything for which this concept makes sense: `⌞ T ⌟`; see
 instances are available for things like:
 
 - `Type` (no effect)
-- `n-Type` and `Ω` (projects the underlying type)
+- `Typeʰ` and `Ω` (projects the underlying type)
 - A type like `Σ U ...` (projects the underlying type of the first component)
 - Concrete groups (projects the delooping)
 - ... probably others ...
@@ -863,7 +863,7 @@ You can use [`prop!`] to summon a `PathP` in any propositional type, and
 
 Definitions which take [`is-hlevel`] arguments often have a version
 which take [`H-Level`] instances, having the same name, but suffixed
-with a `!`: [`el!`], [`n-Tr-elim!`], [`injection→extensional!`]. Use
+with a `!`: [`el!`], [`Trʰ-elim!`], [`injection→extensional!`]. Use
 sites **should** prefer the instance-argument version. You **should**
 provide these versions for any definitions you make. If the `is-hlevel`
 arguments are for level two and above, you **may** write *only* the
@@ -871,7 +871,7 @@ version taking an instance argument.
 
 [`is-hlevel`]: https://1lab.dev/1Lab.HLevel.html#is-hlevel
 [`el!`]: https://1lab.dev/1Lab.Reflection.HLevel.html#el!
-[`n-Tr-elim!`]: https://1lab.dev/Homotopy.Truncation.html#n-Tr-elim!
+[`Trʰ-elim!`]: https://1lab.dev/Homotopy.Truncation.html#Trʰ-elim!
 [`injection→extensional!`]: https://1lab.dev/1Lab.Extensionality.html#injection→extensional!
 
 Instances of `H-Level` **must not** appear as instance *fields* in a

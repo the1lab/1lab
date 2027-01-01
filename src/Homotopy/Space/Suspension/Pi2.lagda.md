@@ -43,7 +43,7 @@ private
   ΣG = Susp G
 
   ∥_∥₁ : Type ℓ → Type ℓ
-  ∥ X ∥₁ = n-Tr X 3
+  ∥ X ∥₁ = Trʰ X 3
 
   μr : ∀ a → ⌞ G ⌟ ≃ ⌞ G ⌟
   μr a = _ , μ-invr a
@@ -84,7 +84,7 @@ $\rm{north} \is x$ to get a point in an arbitrary fibre.
 
 ```agda
 encode' : ∀ x → ∥ north ≡ x ∥₁ → Hopf x
-encode' x = n-Tr-rec (tr x) λ p → subst Hopf p G₀ where
+encode' x = Trʰ-rec (tr x) λ p → subst Hopf p G₀ where
   tr : ∀ x → is-groupoid (Hopf x)
   tr = Susp-elim-prop (λ s → hlevel 1) (grp .has-is-groupoid) (grp .has-is-groupoid)
 ```
@@ -98,9 +98,9 @@ meridians and the H-space multiplication.
 
 ```agda
 decode' : ∀ x → Hopf x → ∥ north ≡ x ∥₁
-decode' = Susp-elim _ (n-Tr.inc ∘ suspend BG) (n-Tr.inc ∘ merid) λ x → ua→ λ a → to-pathp $
-  inc (subst (north ≡_) (merid x) (suspend BG a)) ≡⟨ ap n-Tr.inc (subst-path-right (suspend BG a) (merid x)) ⟩
-  inc ((merid a ∙ sym (merid G₀)) ∙ merid x)      ≡˘⟨ ap n-Tr.inc (∙-assoc _ _ _) ⟩
+decode' = Susp-elim _ (Trʰ.inc ∘ suspend BG) (Trʰ.inc ∘ merid) λ x → ua→ λ a → to-pathp $
+  inc (subst (north ≡_) (merid x) (suspend BG a)) ≡⟨ ap Trʰ.inc (subst-path-right (suspend BG a) (merid x)) ⟩
+  inc ((merid a ∙ sym (merid G₀)) ∙ merid x)      ≡˘⟨ ap Trʰ.inc (∙-assoc _ _ _) ⟩
   inc (merid a ∙ sym (merid G₀) ∙ merid x)        ≡⟨ merid-μ a x ⟩
   inc (merid (μ a x))                             ∎
   where
@@ -125,13 +125,13 @@ which is easy to do with the pre-existing coherence lemmas
       P a b = Path ∥ north ≡ south ∥₁ (inc (merid a ∙ sym α ∙ merid b)) (inc (merid (μ a b)))
 
       p1 : ∀ a → P a G₀
-      p1 a = ap n-Tr.inc $
+      p1 a = ap Trʰ.inc $
            sym (double-composite _ _ _)
         ∙∙ sym (∙∙-intror (merid a) (sym α))
         ∙∙ ap merid (sym (idr a))
 
       p2 : ∀ b → P G₀ b
-      p2 b = ap n-Tr.inc $
+      p2 b = ap Trʰ.inc $
            sym (double-composite _ _ _)
         ∙∙ sym (∙∙-introl (merid b) α)
         ∙∙ ap merid (sym (idl b))
@@ -144,7 +144,7 @@ path is refl; In that case, they agree definitionally.
 
 ```agda
       coh : p1 G₀ ≡ p2 G₀
-      coh = ap (ap n-Tr.inc) $ ap₂ (_∙∙_∙∙_ (sym (double-composite α (sym α) α)))
+      coh = ap (ap Trʰ.inc) $ ap₂ (_∙∙_∙∙_ (sym (double-composite α (sym α) α)))
         (ap sym (J (λ y p → ∙∙-intror p (sym p) ≡ ∙∙-introl p p) refl α))
         (ap (ap merid ∘ sym) (sym id-coh))
 
@@ -181,9 +181,9 @@ afforded by the $x$ parameter to apply path induction.
 
 ```agda
     invr : (x : ΣG) (p : ∥ north ≡ x ∥₁) → decode' x (encode' x p) ≡ p
-    invr x = n-Tr-elim! _ $ J
+    invr x = Trʰ-elim! _ $ J
       (λ x p → decode' x (encode' x (inc p)) ≡ inc p)
-      (ap n-Tr.inc
+      (ap Trʰ.inc
         ( ap₂ _∙_ (ap merid (transport-refl _)) refl
         ∙ ∙-invr (merid G₀)))
 ```
@@ -192,7 +192,7 @@ afforded by the $x$ parameter to apply path induction.
 This equivalence is pointed, almost by definition.
 
 ```agda
-  ΩΣG≃∙G : n-Tr∙ (Ω¹ (Σ¹ BG)) 3 ≃∙ BG
+  ΩΣG≃∙G : Trʰ∙ (Ω¹ (Σ¹ BG)) 3 ≃∙ BG
   ΩΣG≃∙G = ΩΣG≃G , transport-refl _
 ```
 
@@ -216,10 +216,10 @@ expected suspension map $\Loop \sigma$ up to truncation.
 ```agda
 Ω²ΣG≃ΩG : ∥ ⌞ Ωⁿ 2 (Σ¹ BG) ⌟ ∥₀ ≃ ⌞ Ω¹ BG ⌟
 Ω²ΣG≃ΩG =
-  ⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟            ≃⟨ n-Tr-set ⟩
-  ⌞ n-Tr∙ (Ωⁿ 2 (Σ¹ BG)) 2 ⌟    ≃⟨ n-Tr-Ω¹ (Ω¹ (Σ¹ BG)) 1 .fst ⟩
-  ⌞ Ω¹ (n-Tr∙ (Ω¹ (Σ¹ BG)) 3) ⌟ ≃⟨ Ω¹-ap ΩΣG≃∙G .fst ⟩
-  ⌞ Ω¹ BG ⌟                     ≃∎
+  ⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟           ≃⟨ Trʰ-set ⟩
+  ⌞ Trʰ∙ (Ωⁿ 2 (Σ¹ BG)) 2 ⌟    ≃⟨ Trʰ-Ω¹ (Ω¹ (Σ¹ BG)) 1 .fst ⟩
+  ⌞ Ω¹ (Trʰ∙ (Ω¹ (Σ¹ BG)) 3) ⌟ ≃⟨ Ω¹-ap ΩΣG≃∙G .fst ⟩
+  ⌞ Ω¹ BG ⌟                    ≃∎
 
 opaque
   unfolding Ω¹-ap
@@ -244,18 +244,18 @@ opaque
 
     trace : (p q : refl ≡ refl) → (∥ ⌞ Ωⁿ 2 (Σ¹ BG) ⌟ ∥₀ , inc (p ∙ q)) ≃∙ (⌞ Ω¹ BG ⌟ , f0 (inc p) ∙ f0 (inc q))
     trace p q =
-      ⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟ , inc (p ∙ q)         ≃∙⟨ n-Tr-set , refl ⟩
-      ⌞ n-Tr∙ (Ωⁿ 2 (Σ¹ BG)) 2 ⌟ , inc (p ∙ q) ≃∙⟨ n-Tr-Ω¹ _ 1 .fst , n-Tr-Ω¹-∙ _ 1 p q ⟩
-      ⌞ Ω¹ (n-Tr∙ (Ω¹ (Σ¹ BG)) 3) ⌟ , _        ≃∙⟨ Ω¹-ap ΩΣG≃∙G .fst , Ω¹-map-∙ (Equiv∙.to∙ ΩΣG≃∙G) (n-Tr-Ω¹ _ 1 · inc p) (n-Tr-Ω¹ _ 1 · inc q) ⟩
-      ⌞ Ω¹ BG ⌟ , f0 (inc p) ∙ f0 (inc q)      ≃∙∎
+      ⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟ , inc (p ∙ q)        ≃∙⟨ Trʰ-set , refl ⟩
+      ⌞ Trʰ∙ (Ωⁿ 2 (Σ¹ BG)) 2 ⌟ , inc (p ∙ q) ≃∙⟨ Trʰ-Ω¹ _ 1 .fst , Trʰ-Ω¹-∙ _ 1 p q ⟩
+      ⌞ Ω¹ (Trʰ∙ (Ω¹ (Σ¹ BG)) 3) ⌟ , _        ≃∙⟨ Ω¹-ap ΩΣG≃∙G .fst , Ω¹-map-∙ (Equiv∙.to∙ ΩΣG≃∙G) (Trʰ-Ω¹ _ 1 · inc p) (Trʰ-Ω¹ _ 1 · inc q) ⟩
+      ⌞ Ω¹ BG ⌟ , f0 (inc p) ∙ f0 (inc q)     ≃∙∎
 
   Ω²ΣG≃ΩG-inv l = trace .snd where
     trace : (⌞ Ω¹ BG ⌟ , l) ≃∙ (⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟ , inc (Ω¹-map (suspend∙ BG) · l))
     trace =
-      ⌞ Ω¹ BG ⌟                     , l                                ≃∙⟨ Ω¹-ap ΩΣG≃∙G .fst e⁻¹ , (Ω¹-ap-inv ΩΣG≃∙G ·ₚ l) ∙ ap (λ x → Ω¹-map x · l) ΩΣG≃∙G-inv ⟩
-      ⌞ Ω¹ (n-Tr∙ (Ω¹ (Σ¹ BG)) 3) ⌟ , Ω¹-map (inc∙ ∘∙ suspend∙ BG) · l ≃∙˘⟨ n-Tr-Ω¹ _ 1 .fst , (n-Tr-Ω¹-inc _ 1 ·ₚ _) ∙ (Ω¹-map-∘ inc∙ (suspend∙ BG) ·ₚ l) ⟩
-      ⌞ n-Tr∙ (Ωⁿ 2 (Σ¹ BG)) 2 ⌟    , inc (Ω¹-map (suspend∙ BG) · l)   ≃∙˘⟨ n-Tr-set , refl ⟩
-      ⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟            , inc (Ω¹-map (suspend∙ BG) · l)   ≃∙∎
+      ⌞ Ω¹ BG ⌟                     , l                               ≃∙⟨ Ω¹-ap ΩΣG≃∙G .fst e⁻¹ , (Ω¹-ap-inv ΩΣG≃∙G ·ₚ l) ∙ ap (λ x → Ω¹-map x · l) ΩΣG≃∙G-inv ⟩
+      ⌞ Ω¹ (Trʰ∙ (Ω¹ (Σ¹ BG)) 3) ⌟ , Ω¹-map (inc∙ ∘∙ suspend∙ BG) · l ≃∙˘⟨ Trʰ-Ω¹ _ 1 .fst , (Trʰ-Ω¹-inc _ 1 ·ₚ _) ∙ (Ω¹-map-∘ inc∙ (suspend∙ BG) ·ₚ l) ⟩
+      ⌞ Trʰ∙ (Ωⁿ 2 (Σ¹ BG)) 2 ⌟    , inc (Ω¹-map (suspend∙ BG) · l)   ≃∙˘⟨ Trʰ-set , refl ⟩
+      ⌞ πₙ₊₁ 1 (Σ¹ BG) ⌟            , inc (Ω¹-map (suspend∙ BG) · l)  ≃∙∎
 ```
 -->
 

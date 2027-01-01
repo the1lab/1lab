@@ -54,7 +54,7 @@ data List {ℓ} (A : Type ℓ) : Type ℓ where
 
 One of the first things we set up is list literal syntax (the
 `From-product`{.Agda} class) for lists. The list corresponding to an
-n-ary product is the list of its elements.
+$n$-ary product is the list of its elements.
 
 ```agda
 instance

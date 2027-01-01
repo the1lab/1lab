@@ -92,7 +92,7 @@ strict-category→span-monad
   → Monad Spans[Sets] (el _ cset)
 strict-category→span-monad C cset = m where
   open Monad
-  open n-Type (el {n = 2} _ cset) using (H-Level-n-type)
+  open Typeʰ (el {n = 2} _ cset) using (H-Level-n-type)
   module C = Precategory C
 
   homs : Span (Sets ℓ) (el _ cset) (el _ cset)
@@ -172,8 +172,8 @@ span-monad→strict-category : ∀ (C : Set ℓ) → Monad Spans[Sets] C → Pre
 span-monad→strict-category C monad = precat where
   open Monad monad
 
-  open n-Type C using (H-Level-n-type)
-  open n-Type (M .apex) using (H-Level-n-type)
+  open Typeʰ C using (H-Level-n-type)
+  open Typeʰ (M .apex) using (H-Level-n-type)
 
   precat : Precategory _ _
   precat .Ob = ∣ C ∣

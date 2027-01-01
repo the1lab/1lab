@@ -199,7 +199,7 @@ algebraic calculation on paths:
     go (path x i) = path-case x i
     go (pathᵀ x y i j) = coh x y i j
     go (squash x y p q α β i j k) =
-      n-Type-is-hlevel 2 (Code x) (Code y)
+      Typeʰ-is-hlevel 2 (Code x) (Code y)
         (λ i → Code (p i))     (λ i → Code (q i))
         (λ i j → Code (α i j)) (λ i j → Code (β i j))
         i j k

@@ -35,7 +35,7 @@ module _ {o ℓ} {P : Poset o ℓ} (l : is-meet-semilattice P) where
 ```
 -->
 
-# n-Ary meets
+# $n$-Ary meets
 
 Let $P$ be a [[meet semilattice]], and let $f$ be a finite family of
 elements of $P$. We can compute meets of $f$ in $P$ via induction on the

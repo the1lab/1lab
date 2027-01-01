@@ -440,7 +440,7 @@ establish effectivity of the quotient.
   private
     Code : A → quotient → Prop ℓ'
     Code x = Quot-elim
-      (λ x → n-Type-is-hlevel 1)
+      (λ x → Typeʰ-is-hlevel 1)
       (λ y → el (x ∼ y) (has-is-prop x y) {- 1 -})
       λ y z r →
         n-ua (prop-ext (has-is-prop _ _) (has-is-prop _ _)
@@ -449,7 +449,7 @@ establish effectivity of the quotient.
 ```
 
 We do quotient induction into the `type of propositions`{.Agda
-ident=Prop}, which by univalence `is a set`{.Agda ident=n-Type-is-hlevel}.
+ident=Prop}, which by univalence `is a set`{.Agda ident=Typeʰ-is-hlevel}.
 Since the fibre over $\rm{inc}(y)$ must be $R(x, y)$, that's what we
 give for the `inc`{.Agda} constructor (`{- 1 -}`{.Agda}, above). For
 this to respect the quotient, it suffices to show that, given $R(y,z)$,

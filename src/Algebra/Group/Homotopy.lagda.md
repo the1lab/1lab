@@ -77,18 +77,18 @@ opaque
 
   πₙ-def
     : ∀ {ℓ} (A : Type∙ ℓ) n
-    → (⌞ πₙ₊₁ n A ⌟ , inc refl) ≃∙ Ωⁿ (suc n) (n-Tr∙ A (suc (n + 2)))
-  πₙ-def A n = n-Tr-set ∙e n-Tr-Ωⁿ A 1 (suc n) .fst , n-Tr-Ωⁿ A 1 (suc n) .snd
+    → (⌞ πₙ₊₁ n A ⌟ , inc refl) ≃∙ Ωⁿ (suc n) (Trʰ∙ A (suc (n + 2)))
+  πₙ-def A n = Trʰ-set ∙e Trʰ-Ωⁿ A 1 (suc n) .fst , Trʰ-Ωⁿ A 1 (suc n) .snd
 
   πₙ-def-inc
     : ∀ {ℓ} (A : Type∙ ℓ) n l
     → πₙ-def A n · inc l ≡ Ωⁿ-map (1 + n) inc∙ · l
-  πₙ-def-inc A n l = n-Tr-Ωⁿ-inc A 1 (suc n) ·ₚ l
+  πₙ-def-inc A n l = Trʰ-Ωⁿ-inc A 1 (suc n) ·ₚ l
 
   πₙ-def-∙
     : ∀ {ℓ} (A : Type∙ ℓ) n p q
     → πₙ-def A n · inc (p ∙ q) ≡ πₙ-def A n · inc p ∙ πₙ-def A n · inc q
-  πₙ-def-∙ A = n-Tr-Ωⁿ-∙ A 1
+  πₙ-def-∙ A = Trʰ-Ωⁿ-∙ A 1
 ```
 -->
 

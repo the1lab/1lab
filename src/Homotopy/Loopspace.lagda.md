@@ -284,11 +284,11 @@ abstract
 ```
 -->
 
-## Truncation in terms of loopspaces
+## Truncation in terms of loop spaces {defines="truncation-in-terms-of-loop-spaces"}
 
-When showing that a type $A$ is of [[h-level]] $(n+1)$, it suffices to
+When showing that a type $A$ is of [[h-level]] $n+1$, it suffices to
 show that its $n$-fold iterated loop spaces $\Omega^n (A, a)$ are
-[[contractible]], at every choice of base point. At higher levels, we
+[[contractible]], at every choice of base point $a$. At higher levels, we
 can show that parallel paths $p, q : a = b$ are identical under the
 assumption that loops are trivial either by path induction (e.g. on $p$,
 leaving us to show $\refl = q$ for $q : a = a$) or by a simple

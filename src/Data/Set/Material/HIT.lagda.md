@@ -151,7 +151,7 @@ The other half of the equivalence is symmetric.
 <!--
 ```agda
 is-member e (squash x y p q i j) =
-  n-Type-is-hlevel 1 (is-member e x) (is-member e y)
+  Typeʰ-is-hlevel 1 (is-member e x) (is-member e y)
     (λ j → is-member e (p j))
     (λ j → is-member e (q j)) i j
 ```

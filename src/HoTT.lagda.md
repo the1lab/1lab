@@ -252,7 +252,7 @@ _ = Σ-assoc
 
 ## Chapter 3: Sets and Logic
 
-### 3.1: Sets and n-types
+### 3.1: Sets and $n$-types
 
 <!--
 ```agda
@@ -689,16 +689,16 @@ _ = T²≃S¹×S¹
 
 * Exercise 6.3: `T²≃S¹×S¹`{.Agda}
 
-## Chapter 7: Homotopy n-types
+## Chapter 7: Homotopy $n$-types
 
-### 7.1: Definition of n-types
+### 7.1: Definition of $n$-types
 
 <!--
 ```agda
 _ = is-hlevel
 _ = retract→is-hlevel
 _ = Π-is-hlevel
-_ = n-Type-is-hlevel
+_ = Typeʰ-is-hlevel
 ```
 -->
 
@@ -709,7 +709,7 @@ _ = n-Type-is-hlevel
 * Theorem 7.1.8: `Σ-is-hlevel`{.Agda}
 * Theorem 7.1.9: `Π-is-hlevel`{.Agda}
 * Theorem 7.1.10: `is-hlevel-is-prop`{.Agda}
-* Theorem 7.1.11: `n-Type-is-hlevel`{.Agda}
+* Theorem 7.1.11: `Typeʰ-is-hlevel`{.Agda}
 
 ### 7.2: Uniqueness of identity proofs and Hedberg's theorem
 
@@ -733,44 +733,44 @@ _ = hlevel→hubs-and-spokes
 
 <!--
 ```agda
-_ = n-Tr-is-hlevel
-_ = n-Tr-elim
-_ = n-Tr-path-equiv
+_ = Trʰ-is-hlevel
+_ = Trʰ-elim
+_ = Trʰ-path-equiv
 ```
 -->
 
-* Lemma 7.3.1: `n-Tr-is-hlevel`{.Agda}
-* Lemma 7.3.2: `n-Tr-elim`{.Agda}
-* Theorem 7.3.12: `n-Tr-path-equiv`{.Agda}
+* Lemma 7.3.1: `Trʰ-is-hlevel`{.Agda}
+* Lemma 7.3.2: `Trʰ-elim`{.Agda}
+* Theorem 7.3.12: `Trʰ-path-equiv`{.Agda}
 
 ### 7.5: Connectedness
 
 <!--
 ```agda
-_ = is-n-connected
-_ = is-n-connected-Tr
+_ = is-connectedʰ
+_ = is-connectedʰ-Tr
 _ = relative-n-type-const
-_ = is-n-connected→n-type-const
-_ = n-type-const→is-n-connected
-_ = is-n-connected-point
-_ = point-is-n-connected
+_ = n-connected→n-type-const
+_ = n-type-const→n-connected
+_ = is-connectedʰ-point
+_ = point-is-connectedʰ
 ```
 -->
 
-* Definition 7.5.1: `is-n-connected`{.Agda}, `is-n-connected-Tr`{.Agda}
+* Definition 7.5.1: `is-connectedʰ`{.Agda}, `is-connectedʰ-Tr`{.Agda}
 * Lemma 7.5.7: `relative-n-type-const`{.Agda}
-* Corollary 7.5.9: `is-n-connected→n-type-const`{.Agda}, `n-type-const→is-n-connected`{.Agda}
-* Lemma 7.5.11: `is-n-connected-point`{.Agda}, `point-is-n-connected`{.Agda}
+* Corollary 7.5.9: `n-connected→n-type-const`{.Agda}, `n-type-const→n-connected`{.Agda}
+* Lemma 7.5.11: `is-connectedʰ-point`{.Agda}, `point-is-connectedʰ`{.Agda}
 
 ### Exercises
 
 <!--
 ```agda
-_ = is-n-connected≃∥-∥
+_ = is-connectedʰ≃∥-∥
 ```
 -->
 
-* Exercise 7.6: `is-n-connected≃∥-∥`{.Agda}
+* Exercise 7.6: `is-connectedʰ≃∥-∥`{.Agda}
 
 # Part 2: Mathematics
 
@@ -810,7 +810,7 @@ _ = Sⁿ⁻¹-is-connected
 ```agda
 _ = relative-n-type-const-plus
 _ = Wedge.elim
-_ = suspend-is-n-connected
+_ = suspend-is-connectedʰ
 _ = freudenthal.code
 _ = freudenthal-equivalence
 _ = Sⁿ-stability
@@ -820,7 +820,7 @@ _ = πₙSⁿ≃Int
 
 * Lemma 8.6.1: `relative-n-type-const-plus`{.Agda}
 * Lemma 8.6.2: `Wedge.elim`{.Agda}
-* Theorem 8.6.4: `suspend-is-n-connected`{.Agda}
+* Theorem 8.6.4: `suspend-is-connectedʰ`{.Agda}
 * Definition 8.6.5: `freudenthal.code`{.Agda}
 * Corollary 8.6.14: `freudenthal-equivalence`{.Agda}
 * Corollary 8.6.15: `Sⁿ-stability`{.Agda}
